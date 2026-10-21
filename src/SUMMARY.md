@@ -1,8 +1,8 @@
 # Summary
 
-[👋 Introduction](./README.md)
+[Introduction](./README.md)
 
-# ⏳ 2026 goal process
+# 2026 goal process
 
 - [Overview](./2026/README.md)
 - [Highlights](./2026/highlights.md)
@@ -12,14 +12,14 @@
 - [Goals](./2026/goals.md)
 - [Frequently asked questions](./2026/faq.md)
 
-# ⚙️ 2025H2 goal process
+# 2025H2 goal process
 
 - [Overview](./2025h2/README.md)
 - [Goals](./2025h2/goals.md)
 - [Goals not accepted](./2025h2/not_accepted.md)
 - [Reports](./2025h2/reports.md)
 
-# 📖 Learn about
+# Learn about
 
 - [Goal format](./about/goal-format.md)
 - [Goal motivations](./about/motivation.md)
@@ -39,13 +39,13 @@
         * [Goals not accepted](./2024h2/not_accepted.md)
         * [General notes](./2024h2/notes.md)
 
-# ❓ How to
+# How to
 
 - [Propose a new goal](./how_to/propose_a_goal.md)
     - [Template for new goals](./TEMPLATE.md)
 - [Report status on active goal](./how_to/report_status.md)
 
-# 🔧 Running the goals program
+# Running the goals program
 
 * [The goals team](./admin/team.md)
 * [Running the program](./admin/running-the-program.md)
