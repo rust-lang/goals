@@ -35,12 +35,7 @@ fn validate_path(path: &Path) -> Result<String> {
     Ok(timeframe.to_string())
 }
 
-pub fn generate_issues(
-    repository: &Repository,
-    path: &Path,
-    commit: bool,
-    sleep: u64,
-) -> Result<()> {
+pub fn generate(repository: &Repository, path: &Path, commit: bool, sleep: u64) -> Result<()> {
     // Verify the `gh` client is installed to compute which actions need to be taken in the repo.
     let sanity_check = Command::new("gh").arg("--version").output();
     if sanity_check.is_err() {

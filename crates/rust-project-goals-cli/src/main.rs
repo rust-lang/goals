@@ -11,8 +11,8 @@ use std::process::{Command as ProcessCommand, Stdio};
 use walkdir::WalkDir;
 
 mod csv_reports;
+mod issues;
 mod review;
-mod rfc;
 mod team_repo;
 mod updates;
 
@@ -130,7 +130,7 @@ fn main() -> Result<()> {
             commit,
             sleep,
         } => {
-            rfc::generate_issues(&opt.repository, path, *commit, *sleep).map_err(|e| {
+            issues::generate(&opt.repository, path, *commit, *sleep).map_err(|e| {
                 e.wrap_str(Spanned::here(
                     "failed to adjust issues; rerun command to resume",
                 ))
