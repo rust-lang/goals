@@ -30,9 +30,6 @@ struct Opt {
 #[derive(clap::Subcommand, Debug)]
 #[allow(dead_code)]
 enum Command {
-    /// Print the RFC text to stdout
-    RFC { path: PathBuf },
-
     /// Use `gh` CLI tool to create issues on the rust-lang/goals repository
     Issues {
         path: PathBuf,
@@ -126,10 +123,6 @@ fn main() -> Result<()> {
     match &opt.cmd {
         Command::Check {} => {
             check()?;
-        }
-
-        Command::RFC { path } => {
-            rfc::generate_rfc(path)?;
         }
 
         Command::Issues {
