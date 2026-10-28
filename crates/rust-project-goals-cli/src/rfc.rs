@@ -43,30 +43,6 @@ fn validate_path(path: &Path) -> Result<String> {
     Ok(timeframe.to_string())
 }
 
-pub fn generate_comment(path: &Path) -> Result<()> {
-    let _ = validate_path(path)?;
-    let goal_documents = goal::goals_in_dir(path)?;
-    let teams_with_asks = teams_with_asks(&goal_documents);
-
-    for team_name in teams_with_asks {
-        let team_data = team_name.data();
-
-        println!("\n## {}\n", team_data.name);
-
-        let (leads, members): (Vec<_>, Vec<_>) = team_data.members.iter().partition(|m| m.is_lead);
-
-        for lead in leads {
-            println!("* [ ] @{} (required, lead)", lead.github);
-        }
-
-        for member in members {
-            println!("* [ ] {} (optional)", member.github);
-        }
-    }
-
-    Ok(())
-}
-
 /// Split markdown content into body text and reference link definitions.
 /// Reference links are lines matching `[label]: URL`.
 fn separate_reference_links(text: &str) -> (String, Vec<String>) {

@@ -31,9 +31,6 @@ struct Opt {
 #[derive(clap::Subcommand, Debug)]
 #[allow(dead_code)]
 enum Command {
-    /// Print the comment required to initiate FCP
-    FCP { path: PathBuf },
-
     /// Print the RFC text to stdout
     RFC { path: PathBuf },
 
@@ -142,10 +139,6 @@ fn main() -> Result<()> {
     let opt: Opt = Opt::parse();
 
     match &opt.cmd {
-        Command::FCP { path } => {
-            rfc::generate_comment(path)?;
-        }
-
         Command::CFP {
             timeframe,
             force,
