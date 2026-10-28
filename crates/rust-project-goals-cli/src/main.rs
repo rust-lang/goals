@@ -10,7 +10,6 @@ use std::path::{Path, PathBuf};
 use std::process::{Command as ProcessCommand, Stdio};
 use walkdir::WalkDir;
 
-mod cfp;
 mod csv_reports;
 mod review;
 mod rfc;
@@ -33,20 +32,6 @@ struct Opt {
 enum Command {
     /// Print the RFC text to stdout
     RFC { path: PathBuf },
-
-    /// Set up a new Call For Proposals (CFP) period
-    CFP {
-        /// Timeframe for the new CFP period (e.g., 2025h1)
-        timeframe: String,
-
-        /// Force overwrite without asking for confirmation
-        #[arg(short = 'f', long = "force")]
-        force: bool,
-
-        /// Dry run - don't make any changes, just show what would be done
-        #[arg(short = 'n', long = "dry-run")]
-        dry_run: bool,
-    },
 
     /// Use `gh` CLI tool to create issues on the rust-lang/goals repository
     Issues {
@@ -139,14 +124,6 @@ fn main() -> Result<()> {
     let opt: Opt = Opt::parse();
 
     match &opt.cmd {
-        Command::CFP {
-            timeframe,
-            force,
-            dry_run,
-        } => {
-            cfp::create_cfp(timeframe, *force, *dry_run)?;
-        }
-
         Command::Check {} => {
             check()?;
         }
