@@ -10,7 +10,6 @@ use std::path::{Path, PathBuf};
 use std::process::{Command as ProcessCommand, Stdio};
 use walkdir::WalkDir;
 
-mod csv_reports;
 mod issues;
 mod team_repo;
 mod updates;
@@ -89,21 +88,6 @@ enum Command {
         #[arg(long)]
         with_champion_from: Option<String>,
     },
-
-    /// Generate various CSV reports
-    CSV {
-        #[command(subcommand)]
-        cmd: CSVReports,
-    },
-}
-
-#[derive(clap::Subcommand, Debug)]
-#[allow(dead_code)]
-enum CSVReports {
-    Champions {
-        /// Milestone for which we generate tracking issue data (e.g., `2024h2`).
-        milestone: String,
-    },
 }
 
 fn main() -> Result<()> {
@@ -149,8 +133,6 @@ fn main() -> Result<()> {
             *vscode,
             with_champion_from.as_deref(),
         )?,
-
-        Command::CSV { cmd } => csv_reports::csv(&opt.repository, cmd)?,
     }
 
     Ok(())
