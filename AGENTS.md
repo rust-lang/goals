@@ -178,7 +178,6 @@ The preprocessor replaces `(((DIRECTIVE)))` markers in markdown files with gener
 | `(((#GOALS)))`                 | Count of goals                                      |
 | `(((#ROADMAP GOALS)))`         | Count of roadmap-tagged goals                       |
 | `(((VALID TEAM ASKS)))`        | Table of valid team ask types                       |
-| `(((REPORTS)))`                | Blog post and champion report subchapters           |
 | `(((GOALS NOT ACCEPTED)))`     | Table of not-accepted goals                         |
 
 **Legacy synonyms:** For backward compatibility with pre-2026 files, `FLAGSHIP GOALS` is accepted wherever `ROADMAP GOALS` appears (including the filtered and count variants).

@@ -2,17 +2,14 @@ use clap::Parser;
 use regex::Regex;
 use rust_project_goals::{
     gh::issue_id::Repository,
-    spanned::{Context as _, Result, Spanned},
+    spanned::{Result, Spanned},
     util::MILESTONE_REGEX,
 };
-use std::io::Write;
-use std::path::{Path, PathBuf};
-use std::process::{Command as ProcessCommand, Stdio};
+use std::path::PathBuf;
 use walkdir::WalkDir;
 
 mod issues;
 mod team_repo;
-mod updates;
 
 #[derive(clap::Parser, Debug)]
 #[structopt(about = "Project goal preprocessor")]
@@ -55,39 +52,6 @@ enum Command {
 
     /// Checks that the goal documents are well-formed, intended for use within CI
     Check {},
-
-    /// Generate markdown with the list of updates for each tracking issue.
-    /// Collects goal updates.
-    ///
-    /// The start date is inclusive and the end date is exclusive.
-    /// E.g. to generate the blog for the month of July, you'd specify: `2025-07-01 2025-08-01`.
-    /// This would not include the August date.
-    Updates {
-        /// Milestone for which we generate tracking issue data (e.g., `2024h2`).
-        milestone: String,
-
-        /// Open the generated summary in vscode.
-        #[arg(long)]
-        vscode: bool,
-
-        /// If specified, write the output into the given file.
-        #[arg(long)]
-        output_file: Option<PathBuf>,
-
-        /// Start date for comments.
-        /// This is the first date from which comments will be picked up.
-        /// If not given, defaults to 1 week before the start of this month.
-        start_date: Option<chrono::NaiveDate>,
-
-        /// End date for comments.
-        /// Comments from this day onward will NOT be picked up.
-        /// If not given, no end date.
-        end_date: Option<chrono::NaiveDate>,
-
-        /// Filter to only include goals that have a champion from the specified team.
-        #[arg(long)]
-        with_champion_from: Option<String>,
-    },
 }
 
 fn main() -> Result<()> {
@@ -116,23 +80,6 @@ fn main() -> Result<()> {
         } => {
             team_repo::generate_team_repo(path, team_repo_path)?;
         }
-
-        Command::Updates {
-            milestone,
-            vscode,
-            output_file,
-            start_date,
-            end_date,
-            with_champion_from,
-        } => generate_updates(
-            &opt.repository,
-            milestone,
-            output_file.as_deref(),
-            start_date.as_ref(),
-            end_date.as_ref(),
-            *vscode,
-            with_champion_from.as_deref(),
-        )?,
     }
 
     Ok(())
@@ -163,70 +110,6 @@ fn check() -> Result<()> {
         rust_project_goals::goal::validate_username_consistency(&goals)?;
         rust_project_goals::goal::validate_unique_tracking_issues(&goals)?;
         rust_project_goals::goal::validate_roadmap_references(&goals, &roadmaps)?;
-    }
-
-    Ok(())
-}
-
-fn generate_updates(
-    repository: &Repository,
-    milestone: &str,
-    output_file: Option<&Path>,
-    start_date: Option<&chrono::NaiveDate>,
-    end_date: Option<&chrono::NaiveDate>,
-    vscode: bool,
-    with_champion_from: Option<&str>,
-) -> Result<()> {
-    if output_file.is_none() && !vscode {
-        rust_project_goals::spanned::bail_here!(
-            "either `--output-file` or `--vscode` must be specified"
-        );
-    }
-
-    // Load milestone issues first (Step 2: Update CLI to use new API)
-    let issues = rust_project_goals::gh::issues::list_issues_in_milestone(repository, milestone)?;
-
-    // Generate the updates content using the library function with progress bar
-    let output = updates::render_updates(
-        &issues,
-        repository,
-        milestone,
-        start_date,
-        end_date,
-        with_champion_from,
-        true,
-        updates::Order::default(),
-    )?;
-
-    // Make sure the `<pre>` code blocks have at least one empty line
-    // before any preceding content. Without that, the blog post (as
-    // rendered in the Rust blog repo) attempts to format the block as
-    // markdown rather than passing it through as HTML.
-    //
-    // See the analogous change in
-    // `MarkdownProcessor::process_markdown`.
-    let output = output.replace("<pre>", "\n\n<pre>");
-
-    if let Some(output_file) = output_file {
-        std::fs::write(output_file, output).with_path_context(output_file, "failed to write")?;
-    } else if vscode {
-        let mut child = ProcessCommand::new("code")
-            .arg("-")
-            .stdin(Stdio::piped())
-            .spawn()
-            .with_str_context("failed to spawn `code` process")?;
-
-        if let Some(stdin) = child.stdin.as_mut() {
-            stdin
-                .write_all(output.as_bytes())
-                .with_str_context("failed to write to `code` stdin")?;
-        }
-
-        child
-            .wait()
-            .with_str_context("failed to wait on `code` process")?;
-    } else {
-        println!("{output}");
     }
 
     Ok(())

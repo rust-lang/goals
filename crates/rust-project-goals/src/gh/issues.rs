@@ -1,6 +1,5 @@
 use std::{collections::BTreeSet, fs, process::Command, str::FromStr, time::SystemTime};
 
-use chrono::NaiveDate;
 use rust_project_goals_json::{GithubIssueState, Progress};
 use serde::{Deserialize, Serialize};
 use spanned::{Context, Error, Result};
@@ -479,28 +478,6 @@ pub fn lock_issue(repository: &Repository, number: u64) -> Result<()> {
         }
 
     Ok(())
-}
-
-impl ExistingGithubComment {
-    /// Some comments are not actually updates we want to use in progress reports. For example,
-    /// automated comments when rotating goal periods, or random comments on the tracking issues.
-    /// The former are kinda possible to detect (this tool generates them in the first place) and to
-    /// support filtering out the other cases, we'll just ignore comments that were marked as hidden
-    /// on github.
-    pub fn should_hide_from_reports(&self) -> bool {
-        self.is_automated_comment() || self.hidden
-    }
-
-    /// True if this is one of the special comments that we put on issues.
-    fn is_automated_comment(&self) -> bool {
-        let trimmed_body = self.body.trim();
-        trimmed_body.starts_with(LOCK_TEXT) || trimmed_body.starts_with(CONTINUING_GOAL_PREFIX)
-    }
-
-    pub fn created_at_date(&self) -> NaiveDate {
-        NaiveDate::parse_from_str(&self.created_at, "%Y-%m-%dT%H:%M:%SZ")
-            .expect("failed to parse date")
-    }
 }
 
 impl From<ExistingGithubIssueJson> for ExistingGithubIssue {
