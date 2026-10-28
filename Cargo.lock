@@ -1010,7 +1010,6 @@ dependencies = [
  "mdbook-preprocessor",
  "regex",
  "rust-project-goals",
- "rust-project-goals-cli",
  "semver",
  "serde_json",
 ]
@@ -1461,7 +1460,6 @@ dependencies = [
  "lazy_static",
  "regex",
  "reqwest",
- "rust-project-goals-json",
  "rust_team_data",
  "serde",
  "serde_json",
@@ -1483,17 +1481,9 @@ dependencies = [
  "progress_bar",
  "regex",
  "rust-project-goals",
- "rust-project-goals-json",
  "serde",
  "serde_json",
  "walkdir",
-]
-
-[[package]]
-name = "rust-project-goals-json"
-version = "0.1.0"
-dependencies = [
- "serde",
 ]
 
 [[package]]

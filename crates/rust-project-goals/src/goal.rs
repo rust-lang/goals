@@ -6,13 +6,12 @@ use spanned::{Error, Result, Spanned};
 
 use crate::config::{Configuration, TeamAskDetails};
 use crate::gh::issue_id::{IssueId, Repository};
-use crate::gh::issues::{checkboxes, ExistingGithubIssue};
+use crate::gh::issues::{checkboxes, ExistingGithubIssue, GithubIssueState, Progress};
 use crate::markwaydown::{self, Section, Table};
 use crate::re::{self, CHAMPION_METADATA};
 use crate::team::{self, TeamName};
 use crate::title::Title;
 use crate::util::{self, commas, markdown_files};
-use rust_project_goals_json::{GithubIssueState, Progress};
 
 /// A parsed funding cost value.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]

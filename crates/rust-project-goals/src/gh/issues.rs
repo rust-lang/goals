@@ -1,12 +1,49 @@
-use std::{collections::BTreeSet, fs, process::Command, str::FromStr, time::SystemTime};
+use std::{collections::BTreeSet, fmt, fs, process::Command, str::FromStr, time::SystemTime};
 
-use rust_project_goals_json::{GithubIssueState, Progress};
 use serde::{Deserialize, Serialize};
 use spanned::{Context, Error, Result};
 
-use crate::{gh::issue_id::IssueId, re, util::comma};
+use super::{
+    issue_id::{IssueId, Repository},
+    labels::GhLabel,
+    milestone::GhMilestone,
+};
+use crate::{re, util::comma};
 
-use super::{issue_id::Repository, labels::GhLabel, milestone::GhMilestone};
+#[derive(Copy, Clone, Debug, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(rename_all = "UPPERCASE")]
+pub enum GithubIssueState {
+    Open,
+    Closed,
+}
+
+impl fmt::Display for GithubIssueState {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            GithubIssueState::Open => write!(f, "open"),
+            GithubIssueState::Closed => write!(f, "closed"),
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub enum Progress {
+    /// We could not find any checkboxes or other details on the tracking issue.
+    /// So all we have is "open" or "closed".
+    Binary {
+        is_closed: bool,
+    },
+
+    /// We found checkboxes or issue listing.
+    Tracked {
+        completed: u32,
+        total: u32,
+    },
+
+    Error {
+        message: String,
+    },
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
 pub struct ExistingGithubIssue {
