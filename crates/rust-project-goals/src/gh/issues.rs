@@ -484,16 +484,6 @@ impl ExistingGithubIssue {
                 .iter()
                 .any(|c| c.body.trim().starts_with(LOCK_TEXT))
     }
-
-    /// True if we have a label with the given name.
-    pub fn has_label(&self, name: &str) -> bool {
-        self.labels.iter().any(|label| label.name == name)
-    }
-
-    /// True if the issue has the label for a roadmap goal.
-    pub fn has_roadmap_label(&self) -> bool {
-        self.has_label(ROADMAP_LABEL)
-    }
 }
 
 pub fn lock_issue(repository: &Repository, number: u64) -> Result<()> {

@@ -50,12 +50,6 @@ lazy_static! {
     pub static ref GOAL_CHAPTERS: Regex = Regex::new(r"\(\(\(GOAL CHAPTERS\)\)\)").unwrap();
 }
 
-// List of highlight goals filtered by theme (accepted or pending)
-lazy_static! {
-    pub static ref HIGHLIGHT_GOALS_LIST_FILTERED: Regex =
-        Regex::new(r"\(\(\(HIGHLIGHT GOALS:\s*(.+?)\s*\)\)\)").unwrap();
-}
-
 // Highlight table (header + rows) filtered by theme
 lazy_static! {
     pub static ref HIGHLIGHT_TABLE_FILTERED: Regex =
@@ -68,10 +62,10 @@ lazy_static! {
         Regex::new(r"\(\(\(HIGHLIGHT CREDITS:\s*(.+?)\s*\)\)\)").unwrap();
 }
 
-// List of goals with needs filtered by need (e.g. Funding, Contributor)
+// Help requests from goals with a "Help wanted" section
 lazy_static! {
-    pub static ref GOALS_WITH_NEEDS_LIST_FILTERED: Regex =
-        Regex::new(r"\(\(\(GOALS WITH NEEDS:\s*(.+?)\s*\)\)\)").unwrap();
+    pub static ref HELP_WANTED_TABLE: Regex =
+        Regex::new(r"\(\(\(HELP WANTED TABLE\)\)\)").unwrap();
 }
 
 lazy_static! {
@@ -92,11 +86,6 @@ lazy_static! {
     pub static ref ROADMAP_CHAPTERS: Regex = Regex::new(r"\(\(\(ROADMAP CHAPTERS\)\)\)").unwrap();
 }
 
-// Summary table of goals needing funding with their total cost and what-and-why
-lazy_static! {
-    pub static ref FUNDING_TABLE: Regex = Regex::new(r"\(\(\(FUNDING TABLE\)\)\)").unwrap();
-}
-
 // Summary table of goals needing funding, filtered by roadmap theme
 lazy_static! {
     pub static ref FUNDING_TABLE_FILTERED: Regex =
@@ -104,12 +93,6 @@ lazy_static! {
 }
 
 // Summary table of goals needing funding, grouped by roadmap with header rows
-lazy_static! {
-    pub static ref FUNDING_TABLE_GROUPED: Regex =
-        Regex::new(r"\(\(\(FUNDING TABLE GROUPED\)\)\)").unwrap();
-}
-
-// Summary table of goals needing funding, grouped by roadmap (alias)
 lazy_static! {
     pub static ref FUNDING_TABLE_GROUPED_BY_GOAL: Regex =
         Regex::new(r"\(\(\(FUNDING TABLE GROUPED BY GOAL\)\)\)").unwrap();

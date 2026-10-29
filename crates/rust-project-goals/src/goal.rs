@@ -326,9 +326,6 @@ pub struct Metadata {
     /// Highlight themes this goal belongs to (zero or more)
     pub highlight: Themes,
 
-    /// Needs of this goal (zero or more), e.g. "Funding", "Contributor"
-    pub needs: Themes,
-
     /// Optional "What and why" description from metadata table
     pub what_and_why: Option<String>,
 
@@ -338,13 +335,6 @@ pub struct Metadata {
     /// Optional funding contact (freeform markdown).
     /// Defaults to the Rust Funding team link when absent.
     pub funding_contact: Option<String>,
-}
-
-impl Metadata {
-    /// True if this goal needs a contributor (i.e. is "help wanted").
-    pub fn is_help_wanted(&self) -> bool {
-        self.needs.contains("Contributor")
-    }
 }
 
 /// A set of theme names parsed from metadata rows.
@@ -368,11 +358,6 @@ impl Themes {
     /// Returns true if the set contains a theme matching the given value (trimmed comparison).
     pub fn contains(&self, value: &str) -> bool {
         self.themes.iter().any(|t| t.content.trim() == value.trim())
-    }
-
-    /// Returns the first theme name, if any.
-    pub fn first(&self) -> Option<&str> {
-        self.themes.first().map(|t| t.content.as_str())
     }
 
     /// Iterate over all theme entries with their spans.
@@ -807,7 +792,7 @@ impl GoalDocument {
 
     /// In goal lists, we render our contact as "Help Wanted" if this goal needs a contributor.
     pub fn contact_for_goal_list(&self) -> String {
-        if self.needs_contributor() || self.metadata.is_help_wanted() {
+        if self.needs_contributor() {
             "![Help Wanted][]".to_string()
         } else {
             self.metadata.contacts.clone()
@@ -969,54 +954,6 @@ pub fn format_goal_table(
     Ok(util::format_table(&table))
 }
 
-/// Format highlight goals as sections with people and summary at the given heading level.
-pub fn format_highlight_goal_sections(
-    goals: &[&GoalDocument],
-    heading_level: usize,
-) -> Result<String> {
-    let mut output = String::new();
-    let hashes = "#".repeat(heading_level);
-
-    for goal in goals {
-        if goal.needs_contributor() || goal.metadata.is_help_wanted() {
-            output.push_str(&format!(
-                "{hashes} [{}]({}) ![Help wanted][]\n\n",
-                goal.title_with_status(),
-                goal.link_path.display()
-            ));
-        } else {
-            output.push_str(&format!(
-                "{hashes} [{}]({})\n\n",
-                goal.title_with_status(),
-                goal.link_path.display()
-            ));
-        }
-
-        // Build people list: contact first (with role), then task owners (no role), then champions (with team role)
-        let mut people: Vec<String> = Vec::new();
-
-        people.push(format!("{} (contact)", goal.metadata.contacts));
-
-        for owner in &goal.task_owners {
-            if !goal.metadata.contacts.contains(owner.as_str()) {
-                people.push(owner.clone());
-            }
-        }
-
-        for (team, champion) in &goal.metadata.champions {
-            people.push(format!("{} ({} champion)", champion.content, team));
-        }
-
-        if !people.is_empty() {
-            output.push_str(&format!("*{}*\n\n", people.join(", ")));
-        }
-        output.push_str(goal.summary.trim());
-        output.push_str("\n\n");
-    }
-
-    Ok(output)
-}
-
 /// Format a summary table of goals needing funding.
 /// Columns: status emoji, Goal, Cost, Funding contact, Sponsor(s).
 pub fn format_funding_table(goals: &[&GoalDocument]) -> String {
@@ -1149,107 +1086,25 @@ fn format_funding_table_row(output: &mut String, goal: &GoalDocument, include_co
     output.push_str(&format!(" {} |\n", goal.sponsors_display()));
 }
 
-/// Format goals that need funding as sections with people, summary, and funding table.
-pub fn format_funding_goal_sections(
-    goals: &[&GoalDocument],
-    heading_level: usize,
-) -> Result<String> {
+/// Format a combined table with one row per help wanted task.
+pub fn format_help_wanted_table(goals: &[&GoalDocument]) -> String {
     let mut output = String::new();
-    let hashes = "#".repeat(heading_level);
-
+    output.push_str("| Goal | Task | Experience level | Time investment | Contact |\n");
+    output.push_str("| --- | --- | --- | --- | --- |\n");
     for goal in goals {
-        output.push_str(&format!(
-            "{hashes} [{}]({})\n\n",
-            goal.title_with_status(),
-            goal.link_path.display()
-        ));
-
-        // Build people list
-        let mut people: Vec<String> = Vec::new();
-        people.push(format!("{} (contact)", goal.metadata.contacts));
-        for owner in &goal.task_owners {
-            if !goal.metadata.contacts.contains(owner.as_str()) {
-                people.push(owner.clone());
-            }
-        }
-        for (team, champion) in &goal.metadata.champions {
-            people.push(format!("{} ({} champion)", champion.content, team));
-        }
-        if !people.is_empty() {
-            output.push_str(&format!("*{}*\n\n", people.join(", ")));
-        }
-
-        output.push_str(goal.summary.trim());
-        output.push_str("\n\n");
-
-        // Render funding contact and table
-        if !goal.funding.is_empty() {
-            output.push_str(&format!("**Contact:** {}\n\n", goal.funding_contact()));
-            output.push_str("| Purpose | Cost | Funded |\n");
-            output.push_str("|---------|------|--------|\n");
-            for item in &goal.funding {
-                output.push_str(&format!(
-                    "| {} | {} | {} |\n",
-                    item.purpose,
-                    item.cost.display(),
-                    item.status.display()
-                ));
-            }
-            output.push('\n');
+        for item in &goal.help_wanted {
+            output.push_str(&format!(
+                "| [{}]({}#help-wanted) | {} | {} | {} | {} |\n",
+                goal.title_with_status(),
+                goal.link_path.display(),
+                item.task,
+                item.experience_level,
+                item.time_investment,
+                goal.metadata.contacts,
+            ));
         }
     }
-
-    Ok(output)
-}
-
-/// Format goals that need a contributor as sections with people, summary, and help wanted table.
-pub fn format_help_wanted_goal_sections(
-    goals: &[&GoalDocument],
-    heading_level: usize,
-) -> Result<String> {
-    let mut output = String::new();
-    let hashes = "#".repeat(heading_level);
-
-    for goal in goals {
-        output.push_str(&format!(
-            "{hashes} [{}]({})\n\n",
-            goal.title_with_status(),
-            goal.link_path.display()
-        ));
-
-        // Build people list
-        let mut people: Vec<String> = Vec::new();
-        people.push(format!("{} (contact)", goal.metadata.contacts));
-        for owner in &goal.task_owners {
-            if !goal.metadata.contacts.contains(owner.as_str()) {
-                people.push(owner.clone());
-            }
-        }
-        for (team, champion) in &goal.metadata.champions {
-            people.push(format!("{} ({} champion)", champion.content, team));
-        }
-        if !people.is_empty() {
-            output.push_str(&format!("*{}*\n\n", people.join(", ")));
-        }
-
-        output.push_str(goal.summary.trim());
-        output.push_str("\n\n");
-
-        // Render help wanted table
-        if !goal.help_wanted.is_empty() {
-            output.push_str("| Task | Experience level | Time investment |\n");
-            output.push_str("|------|-----------------|------------------|\n");
-            for item in &goal.help_wanted {
-                output.push_str(&format!(
-                    "| {} | {} | {} |\n",
-                    item.task, item.experience_level, item.time_investment
-                ));
-            }
-            output.push('\n');
-        }
-    }
-
-    Ok(output)
+    output
 }
 
 /// Format highlight goals as a table with "Goal" and "What and why" columns.
@@ -1601,8 +1456,7 @@ fn extract_metadata(sections: &[Section]) -> Result<Option<Metadata>> {
     // Parse roadmap and highlight theme rows
     let roadmap = parse_themed_rows(first_table, "Roadmap");
     let highlight = parse_themed_rows(first_table, "Highlight");
-    let needs = parse_themed_rows(first_table, "Needs");
-
+    
     let what_and_why = first_table
         .rows
         .iter()
@@ -1641,7 +1495,6 @@ fn extract_metadata(sections: &[Section]) -> Result<Option<Metadata>> {
         champions,
         roadmap,
         highlight,
-        needs,
         what_and_why,
         timespan,
         funding_contact,
@@ -2227,11 +2080,6 @@ fn extract_identifiers(s: &str) -> Vec<&str> {
 }
 
 impl Metadata {
-    /// Returns true if this goal has any highlight themes.
-    pub fn is_highlight(&self) -> bool {
-        self.highlight.is_some()
-    }
-
     /// Extracts the `@abc` usernames found in the owner listing.
     pub fn owner_usernames(&self) -> Vec<&str> {
         owner_usernames(&self.contacts)

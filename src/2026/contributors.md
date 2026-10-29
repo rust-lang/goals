@@ -4,4 +4,4 @@ The goals below are looking for a contributor to do the implementation work. The
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/546987-goals.2Fproposed
 
-(((GOALS WITH NEEDS: Contributor)))
+(((HELP WANTED TABLE)))
