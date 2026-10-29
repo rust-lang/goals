@@ -21,7 +21,6 @@ struct Opt {
 }
 
 #[derive(clap::Subcommand, Debug)]
-#[allow(dead_code)]
 enum Command {
     /// Use `gh` CLI tool to create issues on the rust-lang/goals repository
     Issues {

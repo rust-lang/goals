@@ -14,7 +14,6 @@ struct Opt {
 }
 
 #[derive(clap::Subcommand, Debug)]
-#[allow(dead_code)]
 enum Command {
     /// Command used by mdbook to check if the preprocessor supports a renderer
     Supports { renderer: String },
