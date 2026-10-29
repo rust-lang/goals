@@ -2,13 +2,15 @@
 
 | Metadata            |                                                                                  |
 | :--                 | :--                                                                              |
-| Contact    | @aapoalas                                                                        |
-| Status              | Proposed                                                                         |
+| Contact    | [Aapo Alasuutari][]                                                                        |
+| Status              | Accepted                                                                         |
 | Flagship            | Beyond the `&`                                                                   |
-| Tracking issue      | [rust-lang/goals#399]                                               |
+| Tracking issue      | [rust-lang/goals#399](https://github.com/rust-lang/goals/issues/399)                                               |
 | Zulip channel       | N/A (an existing stream can be re-used or new streams can be created on request) |
-| [compiler] champion | @oli-obk                                                                         |
-| [lang] champion     | @tmandry                                                                         |
+| [compiler] champion | [Oli Scherer][]                                                                         |
+| [lang] champion     | [Tyler Mandry][]                                                                         |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [Aapo Alasuutari][] |
 
 
 ## Summary
@@ -116,6 +118,17 @@ Users of `reborrow` crate and similar should be enabled to move to core solution
 | Discussion and moral support | ![Team][] [lang]     | Normal RFC process                                                 |
 | Standard reviews             | ![Team][] [compiler] | Trait-impl querying in rustc to replace `Pin<&mut T>` special case |
 | Lang-team experiment         | ![Team][] [lang]     | allows coding pre-RFC; only for trusted contributors               |
-| Do the work                  | @aapoalas            |                                                                    |
+| Do the work                  | [Aapo Alasuutari][]            |                                                                    |
 
-## Frequently asked questions
+
+
+[Aapo Alasuutari]: https://github.com/aapoalas
+[Oli Scherer]: https://github.com/oli-obk
+[Tyler Mandry]: https://github.com/tmandry
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

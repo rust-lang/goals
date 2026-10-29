@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @m-ou-se                           |
+| Contact   | [Mara Bos][]                           |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#254] |
+| Tracking issue     | [rust-lang/goals#254](https://github.com/rust-lang/goals/issues/254) |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | *Jana and Mara*, *Jana*, [compiler], [lang] |
 
 ## Summary
 
@@ -100,7 +102,7 @@ The experimental feature we implement should:
 
 ## Ownership and team asks
 
-**Owner:** @Jdonszelmann and @m-ou-se
+**Owner:** [Jana Dönszelmann][] and [Mara Bos][]
 
 | Task                             | Owner(s) or team(s)  | Notes                        |
 |----------------------------------|----------------------|------------------------------|
@@ -113,6 +115,14 @@ The experimental feature we implement should:
 | Blog post inviting feedback      | *Jana and Mara*      |                              |
 | Update RFC with new findings     | *Jana and Mara*      |                              |
 
-## Frequently asked questions
 
-- None yet.
+[Jana Dönszelmann]: https://github.com/Jdonszelmann
+[Mara Bos]: https://github.com/m-ou-se
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

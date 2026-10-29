@@ -2,17 +2,17 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @GuillaumeGomez                    |
+| Contact | [Guillaume Gomez][]                    |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#111] |
+| Tracking issue | [rust-lang/goals#111](https://github.com/rust-lang/goals/issues/111) |
 | Zulip channel  | N/A                                |
-@GuillaumeGomez: https://github.com/GuillaumeGomez
+| Teams            | [rustdoc][] |
+| Task owners      | [Guillaume Gomez][] |
+[Guillaume Gomez][]: https://github.com/GuillaumeGomez
 
 ## Motivation
 
 Most of the time in doctests is spent in compilation. Merging doctests and compiling them together allows to greatly reduce the overall amount of time.
-
-### The status quo
 
 ### The next six months
 
@@ -30,13 +30,21 @@ N/A
 
 ## Ownership and team asks
 
-**Owner:** @GuillaumeGomez
+**Owner:** [Guillaume Gomez][]
 
 | Task             | Owner(s) or team(s) | Notes |
 | ---------------- | ------------------- | ----- |
-| Implementation   | @GuillaumeGomez     |       |
+| Implementation   | [Guillaume Gomez][]     |       |
 | Standard reviews | ![Team][] [rustdoc] |       |
 
 ## Frequently asked questions
 
 None yet.
+
+[Guillaume Gomez]: https://github.com/GuillaumeGomez
+
+
+[rustdoc]: https://github.com/rust-lang/rust
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

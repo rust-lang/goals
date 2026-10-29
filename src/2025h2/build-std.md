@@ -2,14 +2,16 @@
 
 | Metadata            |                                    |
 | :------------------ | :--------------------------------- |
-| Contact    | @davidtwco                         |
-| Status              | Proposed                           |
+| Contact    | [David Wood][]                         |
+| Status              | Accepted                           |
 | Flagship            | Flexible, fast(er) compilation     |
 | Zulip channel       | N/A                                |
-| Tracking issue      | [rust-lang/goals#274] |
-| [cargo] champion    | @ehuss                             |
-| [compiler] champion | @davidtwco                         |
-| [libs] champion     | @Amanieu                           |
+| Tracking issue      | [rust-lang/goals#274](https://github.com/rust-lang/goals/issues/274) |
+| [cargo] champion    | [Eric Huss][]                             |
+| [compiler] champion | [David Wood][]                         |
+| [libs] champion     | [Amanieu d'Antras][]                           |
+| Teams            | [cargo][], [compiler][], [libs][] |
+| Task owners      | [Adam Gemmell][], [David Wood][] |
 
 ## Summary
 
@@ -117,11 +119,11 @@ build-std feature.
 
 | Task                         | Owner(s) or team(s)                   | Notes                                                               |
 | ---------------------------- | ------------------------------------- | ------------------------------------------------------------------- |
-| Discussion and moral support | ![Team][] [cargo], [libs], [compiler] | @ehuss, @joshtriplett and @wesleywiser already regularly contribute |
-| Author RFC                   | @davidtwco, @adamgemmell              | Continue draft produced in 2025H1                                   |
+| Discussion and moral support | ![Team][] [cargo], [libs], [compiler] | [Eric Huss][], [Josh Triplett][] and [Wesley Wiser][] already regularly contribute |
+| Author RFC                   | [David Wood][], [Adam Gemmell][]              | Continue draft produced in 2025H1                                   |
 | Design meeting               | ![Team][] [cargo], [libs], [compiler] | Review initial RFC draft                                            |
 | RFC decision                 | ![Team][] [cargo], [libs], [compiler] |                                                                     |
-| Implementation               | @davidtwco, @adamgemmell              |                                                                     |
+| Implementation               | [David Wood][], [Adam Gemmell][]              |                                                                     |
 | Standard reviews             | ![Team][] [cargo], [libs], [compiler] |                                                                     |
 
 ### Definitions
@@ -166,3 +168,19 @@ Definitions for terms used above:
 ## Frequently asked questions
 
 None yet.
+
+
+[Amanieu d'Antras]: https://github.com/Amanieu
+[Adam Gemmell]: https://github.com/adamgemmell
+[David Wood]: https://github.com/davidtwco
+[Eric Huss]: https://github.com/ehuss
+[Josh Triplett]: https://github.com/joshtriplett
+[Wesley Wiser]: https://github.com/wesleywiser
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[compiler]: http://github.com/rust-lang/compiler-team
+[libs]: https://github.com/rust-lang/libs-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

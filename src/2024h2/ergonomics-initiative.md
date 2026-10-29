@@ -198,11 +198,6 @@ The work here is proposed by @jkelleyrtp on behalf of Dioxus Labs. We have fundi
 
 * The ![Team][] badge indicates a requirement where Team support is needed.
 
-[Not funded]: https://img.shields.io/badge/Not%20yet%20funded-red
-[Approved]: https://img.shields.io/badge/Approved-green
-[Not approved]: https://img.shields.io/badge/Not%20yet%20approved-red
-[Complete]: https://img.shields.io/badge/Complete-green
-[TBD]: https://img.shields.io/badge/TBD-red
 [Team]: https://img.shields.io/badge/Team%20ask-red
 
 ### Support needed from the project
@@ -212,19 +207,8 @@ The work here is proposed by @jkelleyrtp on behalf of Dioxus Labs. We have fundi
 - We are happy to author code or fund the work for an experienced Rustlang contributor to do the implementation. For the language goals, we expect more design required than actual implementation. For cargo-related goals, we expected more engineering required than design. We are also happy to back any existing efforts as there is ongoing work in cargo itself to add various types of caching.
 - We would be excited to write blog posts about this effort. This goals program is a great avenue for us to get more corporate support and see more Rust adoption for higher-level paradigms. Having a blog post talking about this work would be a significant step in changing the perception of Rust for use in high-level codebases.
 
-## Outputs and milestones
-
-### Outputs
-
-*Final outputs that will be produced*
-
-### Milestones
-
-*Milestones you will reach along the way*
-
 ## Frequently asked questions
 
-[jkelleyrtp]: https://github.com/jkelleyrtp
 
 ### After these two items, are we done? What comes next?
 
@@ -336,3 +320,10 @@ We don't want to specify any particular solution:
 - Anonymous structs would be useful outside of replacing builders
 
 Generally though, we feel like this is another core problem that needs to be solved for Rust to see more traction in higher-level programming paradigms.
+
+
+
+
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

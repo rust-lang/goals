@@ -219,11 +219,13 @@ Definitions for terms used above:
       (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a
       change to the standard library.
 
-## Frequently asked questions
 
-### What do I do with this space?
 
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the
-design axioms in the order that you did? It's also a good place to put the answers to any questions
-that come up during discussion. The expectation is that this FAQ section will grow as the goal is
-discussed and eventually should contain a complete summary of the points raised along the way.*
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

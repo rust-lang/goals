@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @m-ou-se                           |
+| Contact   | [Mara Bos][]                           |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#267] |
+| Tracking issue     | [rust-lang/goals#267](https://github.com/rust-lang/goals/issues/267) |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [Jana Dönszelmann][], [Mara Bos][], Hexcat (= [Mara Bos][] + [Jana Dönszelmann][]), MSc student, Msc student, Research team (MSc student, etc.), professor |
 
 ## Summary
 
@@ -100,18 +102,18 @@ safe cross-language linking.
 
 ## Ownership and team asks
 
-**Owner:** @m-ou-se and/or @Jdonszelmann
+**Owner:** [Mara Bos][] and/or [Jana Dönszelmann][]
 
 | Task                                        | Owner(s) or team(s)                          | Notes                          |
 |---------------------------------------------|----------------------------------------------|--------------------------------|
 | Discussion and moral support                | ![Team][] [lang]                             |                                |
-| Coordination with university                | @Jdonszelmann                                | Delft University of Technology |
-| Acquire funding                             | Hexcat (= @m-ou-se + @Jdonszelmann)          |                                |
+| Coordination with university                | [Jana Dönszelmann][]                                | Delft University of Technology |
+| Acquire funding                             | Hexcat (= [Mara Bos][] + [Jana Dönszelmann][])          |                                |
 | Research                                    | Research team (MSc student, professor, etc.) |                                |
-| Mentoring and interfacing with Rust project | @m-ou-se, @Jdonszelmann                      |                                |
-| Blog post (author, review)                  | MSc student, @Jdonszelmann, @m-ou-se         |                                |
+| Mentoring and interfacing with Rust project | [Mara Bos][], [Jana Dönszelmann][]                      |                                |
+| Blog post (author, review)                  | MSc student, [Jana Dönszelmann][], [Mara Bos][]         |                                |
 | Experimental implementation                 | Msc student                                  |                                |
-| Lang-team experiment                        | ![Team][] [lang]                             | @nikomatsakis                  |
+| Lang-team experiment                        | ![Team][] [lang]                             | [Niko Matsakis][]                  |
 | Standard reviews                            | ![Team][] [compiler]                         |                                |
 | Thesis / Paper                              | Research team (MSc student, professor, etc.) |                                |
 
@@ -120,3 +122,15 @@ safe cross-language linking.
 ### Is there a university and professor interested in this?
 
 Yes! We've discussed this with a professor at the Delft University at Technology, who is excited and already looking for interested students.
+
+
+[Jana Dönszelmann]: https://github.com/Jdonszelmann
+[Mara Bos]: https://github.com/m-ou-se
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

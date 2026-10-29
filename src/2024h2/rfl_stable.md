@@ -3,11 +3,13 @@
 | Metadata         |                                    |
 |------------------|------------------------------------|
 | Short title      | Rust-for-Linux                     |
-| Contact | @nikomatsakis                      |
+| Contact | [Niko Matsakis][]                      |
 | Status           | Accepted                           |
 | Flagship         | Yes                                |
-| Tracking issue   | [rust-lang/goals#116] |
+| Tracking issue   | [rust-lang/goals#116](https://github.com/rust-lang/goals/issues/116) |
 | Zulip channel    | [#rust-for-linux][channel]         |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [Alice Ryhl][], [Ding Xiang Fei][], [Josh Triplett][], [Niko Matsakis][], ~~[lang]~~ |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/425075-rust-for-linux/
 
@@ -35,7 +37,6 @@ Integrating Rust into the Linux kernel means that Rust must be able to interoper
 This interop requires Rust to expose low-level capabilities that don't currently have stable interfaces.
 
 [RFL]: https://rust-for-linux.com/
-[pinned-init]: https://rust-for-linux.com/pinned-init
 [arclk]: https://rust-for-linux.com/arc-in-the-linux-kernel
 
 The dependency on unstable features is the biggest blocker to Rust exiting "experimental" status. Because unstable features have no kind of reliability guarantee, this in turn means that RFL can only be built with a specific, pinned version of the Rust compiler. This is a challenge for distributions which wish to be able to build a range of kernel sources with the same compiler, rather than having to select a particular toolchain for a particular kernel version.
@@ -71,12 +72,12 @@ The RFL project needs to integrate with the Kernel's existing reference counting
 To achieve these goals they've created their own variant of [`Arc`][arclk] (hereafter denoted as `rfl::Arc`),
 but this type cannot be used as idiomatically as the `Arc` type found in `libstd` without two features:
 
-* The ability to be used in methods (e.g., `self: rfl::Arc<Self>`), aka "arbitrary self types", specified in [RFC #3519].
+* The ability to be used in methods (e.g., `self: rfl::Arc<Self>`), aka "arbitrary self types", specified in [RFC #3519](https://github.com/rust-lang/rfcs/pull/3519).
 * The ability to be coerce to dyn types like `rfl::Arc<dyn Trait>` and then support invoking methods on `Trait` through dynamic dispatch.
     * This requires the use of two unstable traits, `CoerceUnsized` and `DynDispatch`, neither of which are close to stabilization.
-    * However, [RFC #3621] provides for a "shortcut" -- a stable interface using `derive` that expands to those traits, leaving room to evolve the underlying details.
+    * However, [RFC #3621](https://github.com/rust-lang/rfcs/pull/3621) provides for a "shortcut" -- a stable interface using `derive` that expands to those traits, leaving room to evolve the underlying details.
 
-Our goal for 2024 is to close those gaps, most likely by implementing and stabilizing [RFC #3519] and [RFC #3621].
+Our goal for 2024 is to close those gaps, most likely by implementing and stabilizing [RFC #3519](https://github.com/rust-lang/rfcs/pull/3519) and [RFC #3621](https://github.com/rust-lang/rfcs/pull/3621).
 
 [rfl2]: https://github.com/Rust-for-Linux/linux/issues/2
 
@@ -124,7 +125,7 @@ The RFL project builds the stdlib with a number of configuration options to elim
 
 #### Code-generation features and compiler options
 
-The RFL project requires various code-generation options. Some of these are related to custom features of the kernel, such as X18 support ([rust-lang/compiler-team#748]) but others are codegen options like sanitizers and the like. Some subset of the options listed on [RFL#2][] will need to be stabilized to support being built with all required configurations, but working out the precise set will require more effort.
+The RFL project requires various code-generation options. Some of these are related to custom features of the kernel, such as X18 support ([rust-lang/compiler-team#748](https://github.com/rust-lang/compiler-team/issues/748)) but others are codegen options like sanitizers and the like. Some subset of the options listed on [RFL#2][] will need to be stabilized to support being built with all required configurations, but working out the precise set will require more effort.
 
 #### Ergonomic improvements
 
@@ -143,13 +144,13 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 
 | Task                       | Owner(s) or team(s)          | Notes |
 |----------------------------|------------------------------|-------|
-| Overall program management | @nikomatsakis, @joshtriplett |       |
+| Overall program management | [Niko Matsakis][], [Josh Triplett][] |       |
 
 ### Arbitrary self types v2
 
 | Task                   | Owner(s) or team(s)  | Notes                     |
 |------------------------|----------------------|---------------------------|
-| ~~author RFC~~         |                      | ![Complete][] [RFC #3519] |
+| ~~author RFC~~         |                      | ![Complete][] [RFC #3519](https://github.com/rust-lang/rfcs/pull/3519) |
 | ~~RFC decision~~       | ~~[lang]~~           | ![Complete][]             |
 | Implementation         |                      |                           |
 | Standard reviews       | ![Team][] [compiler] |                           |
@@ -159,10 +160,10 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 
 | Task                        | Owner(s) or team(s) | Notes         |
 |-----------------------------|---------------------|---------------|
-| ~~author RFC~~              |                     | [RFC #3621]   |
+| ~~author RFC~~              |                     | [RFC #3621](https://github.com/rust-lang/rfcs/pull/3621)   |
 | RFC decision                | ![Team][] [lang]    | ![Complete][] |
-| Implementation              | @dingxiangfei2009   |               |
-| Author stabilization report | @dingxiangfei2009   |               |
+| Implementation              | [Ding Xiang Fei][]   |               |
+| Author stabilization report | [Ding Xiang Fei][]   |               |
 | Stabilization decision      | ![Team][] [lang]    |               |
 
 ### `asm_goto`
@@ -170,7 +171,7 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 | Task                             | Owner(s) or team(s) | Notes         |
 |----------------------------------|---------------------|---------------|
 | ~~implementation~~               |                     | ![Complete][] |
-| Real-world usage in Linux kernel | @Darksonn           |               |
+| Real-world usage in Linux kernel | [Alice Ryhl][]           |               |
 | Extend to cover full RFC         |                     |               |
 | Author stabilization report      |                     |               |
 | Stabilization decision           | ![Team][] [lang]    |               |
@@ -179,7 +180,7 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 
 | Task               | Owner(s) or team(s)  | Notes                   |
 |--------------------|----------------------|-------------------------|
-| ~~implementation~~ |                      | ![Complete][] [#125209] |
+| ~~implementation~~ |                      | ![Complete][] [#125209](https://github.com/rust-lang/rust/issues/125209) |
 | Policy draft       |                      |                         |
 | Policy decision    | ![Team][] [compiler] |                         |
 
@@ -194,16 +195,20 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 * Lang team:
     * Prioritize RFC and any related design questions (e.g., the unresolved questions)
 
-## Outputs and milestones
-
-### Outputs
-
-*Final outputs that will be produced*
-
-### Milestones
-
-*Milestones you will reach along the way*
-
 ## Frequently asked questions
 
 None yet.
+
+
+[Alice Ryhl]: https://github.com/Darksonn
+[Ding Xiang Fei]: https://github.com/dingxiangfei2009
+[Josh Triplett]: https://github.com/joshtriplett
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

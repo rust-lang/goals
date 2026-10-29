@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @joelmarcey                        |
+| Contact   | [Joel Marcey][]                        |
 | Status             | Accepted                           |
 | Zulip channel      | [#t-spec][channel]                 |
-| Tracking issue     | [rust-lang/goals#265] |
+| Tracking issue     | [rust-lang/goals#265](https://github.com/rust-lang/goals/issues/265) |
+| Teams            | [bootstrap][], [spec][] |
+| Task owners      | [Joel Marcey][], Ferrous Systems |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/399173-t-spec
 
@@ -47,16 +49,25 @@ The following [design axioms][da] apply:
 
 ## Ownership and team asks
 
-**Owner:** @joelmarcey, in his capacity of `t-spec` team member and Rust Foundation representative, will lead this project goal.
+**Owner:** [Joel Marcey][], in his capacity of `t-spec` team member and Rust Foundation representative, will lead this project goal.
 
 Some subgoals list an expected due/completion date. If one is omitted, completion by the end of 2025h1 is implied.
 
 | Task                               | Owner(s) or team(s)            | Notes                           |
 |------------------------------------|--------------------------------|---------------------------------|
 | Discussion and moral support       | ![Team][] [spec][]             |                                 |
-| Copyright cleanup and assignment   | @joelmarcey                    | End of February 2025            |
-| Adjust tooling, as needed          | @joelmarcey                    | Joel to find appropriate person |
+| Copyright cleanup and assignment   | [Joel Marcey][]                    | End of February 2025            |
+| Adjust tooling, as needed          | [Joel Marcey][]                    | Joel to find appropriate person |
 | Standard reviews                   | ![Team][] [bootstrap][]        | For any tooling integration     |
 | Continued updates for new releases | Ferrous Systems                |                                 |
 
-## Frequently asked questions
+
+
+[Joel Marcey]: https://github.com/joelmarcey
+
+
+[bootstrap]: https://github.com/rust-lang/rust
+[spec]: https://github.com/rust-lang/spec
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

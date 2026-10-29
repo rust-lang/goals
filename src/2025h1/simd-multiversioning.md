@@ -2,10 +2,12 @@
 
 | Metadata           |                                     |
 | :--                | :--                                 |
-| Contact   | @veluca93                           |
+| Contact   | [Luca Versari][]                           |
 | Status             | Accepted                            |
 | Zulip channel      | [#project-portable-simd][channel]   |
-| Tracking issue     | [rust-lang/goals#261]  |
+| Tracking issue     | [rust-lang/goals#261](https://github.com/rust-lang/goals/issues/261)  |
+| Teams            | [lang][] |
+| Task owners      | [Luca Versari][] |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/257879-project-portable-simd/
 ## Summary
@@ -59,14 +61,13 @@ This significantly increases the adoption of Rust in performance-critical, safet
 
 ## Ownership and team asks
 
-**Owner:** *Identify a specific person or small group of people if possible, else the group that will provide the owner. GitHub user names are commonly used to remove ambiguity.*
 
 | Task                        | Owner(s) or team(s) | Notes |
 |-----------------------------|---------------------|-------|
 | Design meeting              | ![Team][] [lang]    |       |
 | Lang-team experiment        | ![Team][] [lang]    |       |
-| Experimental implementation | @veluca93           |       |
-| Author RFC                  | @veluca93           |       |
+| Experimental implementation | [Luca Versari][]           |       |
+| Author RFC                  | [Luca Versari][]           |       |
 | RFC decision                | ![Team][] [lang]    |       |
 ### Definitions
 
@@ -87,8 +88,11 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
 
-### What do I do with this space?
+[Luca Versari]: https://github.com/veluca93
 
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the design axioms in the order that you did? It's also a good place to put the answers to any questions that come up during discussion. The expectation is that this FAQ section will grow as the goal is discussed and eventually should contain a complete summary of the points raised along the way.*
+
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

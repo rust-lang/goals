@@ -2,12 +2,14 @@
 
 | Metadata         |                                    |
 | :--              | :--                                |
-| Contact | @BennoLossin                       |
-| Status           | Proposed                           |
+| Contact | [Benno Lossin][]                       |
+| Status           | Accepted                           |
 | Flagship         | Beyond the `&`                     |
-| Tracking issue   | [rust-lang/goals#390] |
+| Tracking issue   | [rust-lang/goals#390](https://github.com/rust-lang/goals/issues/390) |
 | Zulip channel    | N/A                                |
-| [lang] champion  | @tmandry                           |
+| [lang] champion  | [Tyler Mandry][]                           |
+| Teams            | [lang][] |
+| Task owners      | [Benno Lossin][] |
 
 
 ## Summary
@@ -99,11 +101,21 @@ Have field projections available in stable Rust.
 | Task                 | Owner(s) or team(s) | Notes                                                            |
 | -------------------- | ------------------- | ---------------------------------------------------------------- |
 | Design meeting       | ![Team][] [lang]    | Possibly more than one required as well as discussions on zulip. |
-| Lang-team experiment | ![Team][] [lang]    | @dingxiangfei2009, @BennoLossin                                  |
-| Author RFC           | @BennoLossin        |                                                                  |
+| Lang-team experiment | ![Team][] [lang]    | [Ding Xiang Fei][], [Benno Lossin][]                                  |
+| Author RFC           | [Benno Lossin][]        |                                                                  |
 
 ## Frequently asked questions
 
 ### Why not push for RFC decision?
 
 [The design is still too early to expect a final decision on the RFC.](https://github.com/rust-lang/rfcs/pull/3849#discussion_r2311807884)
+
+[Benno Lossin]: https://github.com/BennoLossin
+[Ding Xiang Fei]: https://github.com/dingxiangfei2009
+[Tyler Mandry]: https://github.com/tmandry
+
+
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

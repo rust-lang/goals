@@ -2,10 +2,12 @@
 
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
-| Contact | @nikomatsakis                      |
+| Contact | [Niko Matsakis][]                      |
 | Status           | Accepted                           |
-| Tracking issue   | [rust-lang/goals#122] |
+| Tracking issue   | [rust-lang/goals#122](https://github.com/rust-lang/goals/issues/122) |
 | Zulip channel    | [#t-types/formality][channel]      |
+| Teams            | [types][] |
+| Task owners      | ![Help wanted][], [Niko Matsakis][] |
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/402470-t-types.2Fformality
 
 ## Summary
@@ -50,7 +52,6 @@ We are working towards a future where
 
 The primary "axiom" in choosing this goal is that **there's nothing like the magic of running code** -- in other words, the best way to make the shiny future come true is going to be making it easy to write tests and play with a-mir-formality. Right now the barrier to entry is still too high. 
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
@@ -62,13 +63,13 @@ The primary "axiom" in choosing this goal is that **there's nothing like the mag
 
 | Task                                 | Owner(s) or team(s) | Notes |
 |--------------------------------------|---------------------|-------|
-| Author explainer for coherence model | @nikomatsakis       |       |
+| Author explainer for coherence model | [Niko Matsakis][]       |       |
 
 ### Running Rust tests in a-mir-formality
 
 | Task           | Owner(s) or team(s) | Notes |
 |----------------|---------------------|-------|
-| Mentorship     | @nikomatsakis       |       |
+| Mentorship     | [Niko Matsakis][]       |       |
 | Implementation | ![Help wanted][]    |       |
 
 ### Stretch goal: modeling Rust borrow checker
@@ -77,7 +78,7 @@ As a stretch goal, we can extend a-mir-formality to model the bodies of function
 
 | Task           | Owner(s) or team(s) | Notes |
 |----------------|---------------------|-------|
-| Mentorship     | @nikomatsakis       |       |
+| Mentorship     | [Niko Matsakis][]       |       |
 | Implementation | ![Help wanted][]    |       |
 
 ### Definitions
@@ -99,8 +100,12 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
 
-### What do I do with this space?
+[Niko Matsakis]: https://github.com/nikomatsakis
 
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the design axioms in the order that you did? It's also a good place to put the answers to any questions that come up during discussion. The expectation is that this FAQ section will grow as the goal is discussed and eventually should contain a complete summary of the points raised along the way.*
+
+[types]: https://github.com/rust-lang/types-team
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

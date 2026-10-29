@@ -2,11 +2,13 @@
 
 | Metadata         |                                                                                  |
 | :--              | :--                                                                              |
-| Contact | @ranger-ross                                                                     |
-| Status           | Proposed                                                                         |
-| Tracking issue   | [rust-lang/goals#401]                                               |
+| Contact | [Ross Sullivan][]                                                                     |
+| Status           | Accepted                                                                         |
+| Tracking issue   | [rust-lang/goals#401](https://github.com/rust-lang/goals/issues/401)                                               |
 | Zulip channel    | N/A (an existing stream can be re-used or new streams can be created on request) |
-| [cargo] champion | @weihanglo                                                                       |
+| [cargo] champion | [Weihang Lo][]                                                                       |
+| Teams            | [cargo][] |
+| Task owners      | [Ross Sullivan][] |
 
 ## Summary
 
@@ -64,7 +66,7 @@ A cooperating CI service could provide their own plugin that, instead of caching
 | Task                         | Owner(s) or team(s) | Notes |
 |------------------------------|---------------------|-------|
 | Standard reviews             | ![Team][] [cargo]   |       |
-| Implementation               | @ranger-ross        |       |
+| Implementation               | [Ross Sullivan][]        |       |
 ### Definitions
 
 For definitions for terms used above, see the [About > Team Asks](https://goals.rust-lang.org/about/team_asks.html) page.
@@ -102,3 +104,13 @@ A build cache can be populated with pre-built packages and react to the unique c
 
 Tools like sccache try to infer inputs for hashing a cache key from command-line arguments.
 This has us reusing the extra knowledge Cargo has to get more accurate cache key generation.
+
+
+[Ross Sullivan]: https://github.com/ranger-ross
+[Weihang Lo]: https://github.com/weihanglo
+
+
+[cargo]: https://github.com/rust-lang/cargo
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

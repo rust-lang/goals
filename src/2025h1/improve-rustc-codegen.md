@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @folkertdev                        |
+| Contact   | [Folkert de Vries][]                        |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#258] |
+| Tracking issue     | [rust-lang/goals#258](https://github.com/rust-lang/goals/issues/258) |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [bjorn3][], [Folkert de Vries][] |
 
 ## Summary
 
@@ -53,28 +55,17 @@ The output will be either issues with small rust snippets that have suboptimal c
 
 The shiny future is to improve rust codegen to encourage wider adoption of rust in performance-sensitive domains.
 
-<!--
 
-## Design axioms
-
-*This section is optional, but including [design axioms][da] can help you signal how you intend to balance constraints and tradeoffs (e.g., "prefer ease of use over performance" or vice versa). Teams should review the axioms and make sure they agree. [Read more about design axioms][da].*
-
-[da]: ../about/design_axioms.md
-
--->
 
 ## Ownership and team asks
 
-**Owner:** *Identify a specific person or small group of people if possible, else the group that will provide the owner. GitHub user names are commonly used to remove ambiguity.*
-
-*This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams. The table below shows some common sets of asks and work, but feel free to adjust it as needed. Every row in the table should either correspond to something done by a contributor or something asked of a team. For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. For things asked of teams, list ![Team][] and the name of the team. The things typically asked of teams are defined in the [Definitions](#definitions) section below.*
 
 | Task                         | Owner(s) or team(s)  | Notes |
 |------------------------------|----------------------|-------|
 | Discussion and moral support | ![Team][] [compiler] |       |
 | Lang-team experiment         | ![Team][] [lang]     |       |
-| Refine RFC 3720              | @folkertdev          |       |
-| Implementation               | @folkertdev, @bjorn3 |       |
+| Refine RFC 3720              | [Folkert de Vries][]          |       |
+| Implementation               | [Folkert de Vries][], [bjorn3][] |       |
 | Standard reviews             | ![Team][] [compiler] |       |
 ### Definitions
 
@@ -95,14 +86,13 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
 
-None yet
+[bjorn3]: https://github.com/bjorn3
+[Folkert de Vries]: https://github.com/folkertdev
 
-<!-- 
 
-### What do I do with this space?
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
 
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the design axioms in the order that you did? It's also a good place to put the answers to any questions that come up during discussion. The expectation is that this FAQ section will grow as the goal is discussed and eventually should contain a complete summary of the points raised along the way.*
 
--->
+[Team]: https://img.shields.io/badge/Team%20ask-red

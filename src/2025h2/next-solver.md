@@ -2,12 +2,14 @@
 
 | Metadata         |                                           |
 | :--------------- | ----------------------------------------- |
-| Contact | @lcnr                                     |
-| Status           | Proposed                                  |
+| Contact | [lcnr][]                                     |
+| Status           | Accepted                                  |
 | Flagship         | Unblocking dormant traits                 |
-| Tracking issue   | [rust-lang/goals#113]        |
+| Tracking issue   | [rust-lang/goals#113](https://github.com/rust-lang/goals/issues/113)        |
 | Zulip channel    | [#t-types/trait-system-refactor][channel] |
-| [types] champion | @lcnr |
+| [types] champion | [lcnr][] |
+| Teams            | [types][] |
+| Task owners      | [Boxy][], [Michael Goulet][], [lcnr][] |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/364551-t-types.2Ftrait-system-refactor
 ## Summary
@@ -16,7 +18,7 @@ Continue work towards the stabilization of `-Znext-solver=globally`, collecting 
 
 ## Motivation
 
-The next-generation trait solver is intended to fully replace the existing type system components responsible for proving trait bounds, normalizing associated types, and much more. This should fix many long-standing (soundness) bugs, enable future type system improvements, and improve compile-times. It's tracking issue is [#107374](https://github.com/rust-lang/rust/issues/107374).
+The next-generation trait solver is intended to fully replace the existing type system components responsible for proving trait bounds, normalizing associated types, and much more. This should fix many long-standing (soundness) bugs, enable future type system improvements, and improve compile-times. It's tracking issue is [#107374](https://github.com/rust-lang/rust/issues/107374)(https://github.com/rust-lang/rust/issues/107374).
 
 ### The status quo
 
@@ -26,7 +28,7 @@ Fixing these issues in the existing implementation is prohibitively difficult as
 
 ### The next six months
 
-- finish and merge in-flight opaque types changes: [#139587](https://github.com/rust-lang/rust/pull/139587) and [#140497](https://github.com/rust-lang/rust/pull/140497)
+- finish and merge in-flight opaque types changes: [#139587](https://github.com/rust-lang/rust/issues/139587)(https://github.com/rust-lang/rust/pull/139587) and [#140497](https://github.com/rust-lang/rust/issues/140497)(https://github.com/rust-lang/rust/pull/140497)
     - decide and document inference guidance for unconstrained opaques in the defining scope
 - continue work on performance
     - fix last known exponential slowdown when reevaluating goals due to changed provisional results
@@ -51,18 +53,17 @@ In order of importance, the next-generation trait solver should be:
 - maintainable: the implementation is maintainable, extensible, and approachable to new contributors 
 - performant: the implementation is efficient, improving compile-times 
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
-**Owner:** @lcnr
+**Owner:** [lcnr][]
 
-Add'l implementation work: @compiler-errors
+Add'l implementation work: [Michael Goulet][]
 
 | Task                         | Owner(s) or team(s)               | Notes                      |
 | ---------------------------- | --------------------------------- | -------------------------- |
 | Discussion and moral support | ![Team][] [types]                 |                            |
-| Implementation               | @lcnr, @compiler-errors, @BoxyUwU |                            |
+| Implementation               | [lcnr][], [Michael Goulet][], [Boxy][] |                            |
 | Standard reviews             | ![Team][] [types]                 |                            |
 | FCP decision(s)              | ![Team][] [types][]               | for necessary refactorings |
 
@@ -76,10 +77,15 @@ Add'l implementation work: @compiler-errors
 
 See next few steps :3 while we don't expect to fully stabilize the new solver this year, we expect to get quite close.
 
-## Frequently asked questions
-
-### What do I do with this space?
-
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the design axioms in the order that you did? It's also a good place to put the answers to any questions that come up during discussion. The expectation is that this FAQ section will grow as the goal is discussed and eventually should contain a complete summary of the points raised along the way.*
 
 [unsoundnesses]: https://github.com/orgs/rust-lang/projects/44
+
+[Boxy]: https://github.com/BoxyUwU
+[Michael Goulet]: https://github.com/compiler-errors
+[lcnr]: https://github.com/lcnr
+
+
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

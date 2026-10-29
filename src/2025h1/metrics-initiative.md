@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @yaahc                             |
+| Contact   | [Jane Lusby][]                             |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#260] |
+| Tracking issue     | [rust-lang/goals#260](https://github.com/rust-lang/goals/issues/260) |
+| Teams            | [compiler][], [infra][] |
+| Task owners      | ![Help Wanted][], [Esteban Kuber][], [Jane Lusby][] |
 
 ## Summary
 
@@ -17,7 +19,7 @@ We're envisioning three use cases for the Metrics Initiative:
 
 1. Supporting feature development, e.g. answering specific questions such as when the old and new trait solvers diverge, showing unstable feature usage trends, or helping identify and resolve bugs.
 2. Guiding improvements to User Experience, e.g. knowing which compiler errors are causing the most confusion or are hit the most frequently, focusing on improving those first, and verifying that the improvements help.
-3. Improving perf feedback loops and insight, e.g. helping identify pathological edge cases, similar to work @nnethercote has done manually in the past
+3. Improving perf feedback loops and insight, e.g. helping identify pathological edge cases, similar to work [Nicholas Nethercote][] has done manually in the past
 
 We're focusing initially on the first use case since we see that as the most likely to have a significant impact. 
 
@@ -33,7 +35,6 @@ All together these tools give us the ability to gather information about the inn
 
 ### The next 6 months
 
-*Sketch out the specific things you are trying to achieve in this goal period. This should be short and high-level -- we don't want to see the design!*
 
 * Initial prototypes and proof of concept impls
     * initial metrics dumping in compiler e.g. unstable feature usage info
@@ -67,16 +68,26 @@ We'd like to get to the point where lang and libs can pull up a simple dashboard
   - improving user experience of reporting issues to the project
   - improving the user experience of using the compiler, measuring the impact of changes to user experience
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
 | Task                                                                                   | Owner(s) or team(s)           | Notes |
 |----------------------------------------------------------------------------------------|-------------------------------|-------|
 | Discussion and moral support                                                           | ![Team][] [compiler], [infra] |       |
-| Implementation                                                                         | @yaahc                        |       |
-| backend for storing metrics                                                            | @estebank                     |       |
-| integration with docs.rs or crates.io to gather metrics from open source rust projects | @yaahc                        |       |
+| Implementation                                                                         | [Jane Lusby][]                        |       |
+| backend for storing metrics                                                            | [Esteban Kuber][]                     |       |
+| integration with docs.rs or crates.io to gather metrics from open source rust projects | [Jane Lusby][]                        |       |
 | proof of concept dashboard visualizing unstable feature usage data                     | ![Help Wanted][]              |       |
 | Standard reviews                                                                       | ![Team][] [compiler]          |       |
-## Frequently asked questions
+
+[Esteban Kuber]: https://github.com/estebank
+[Nicholas Nethercote]: https://github.com/nnethercote
+[Jane Lusby]: https://github.com/yaahc
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[infra]: https://github.com/rust-lang/infra-team
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

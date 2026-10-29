@@ -21,13 +21,6 @@ lazy_static! {
         Regex::new(r"\(\(\((?:ROADMAP|FLAGSHIP) GOALS\)\)\)").unwrap();
 }
 
-// List of roadmap goals filtered by category (accepted or pending)
-// Accepts both "ROADMAP GOALS:" (new) and "FLAGSHIP GOALS:" (old) for backward compatibility
-lazy_static! {
-    pub static ref ROADMAP_GOALS_LIST_FILTERED: Regex =
-        Regex::new(r"\(\(\((?:ROADMAP|FLAGSHIP) GOALS:\s*(.+?)\s*\)\)\)").unwrap();
-}
-
 // List of non-roadmap goals (accepted or pending)
 lazy_static! {
     pub static ref OTHER_GOALS_LIST: Regex = Regex::new(r"\(\(\(OTHER GOALS\)\)\)").unwrap();
@@ -85,12 +78,6 @@ lazy_static! {
 
 lazy_static! {
     pub static ref GOALS_COUNT: Regex = Regex::new(r"\(\(\(#GOALS\)\)\)").unwrap();
-}
-
-// Accepts both "#ROADMAP GOALS" (new) and "#FLAGSHIP GOALS" (old) for backward compatibility
-lazy_static! {
-    pub static ref ROADMAP_GOALS_COUNT: Regex =
-        Regex::new(r"\(\(\(#(?:ROADMAP|FLAGSHIP) GOALS\)\)\)").unwrap();
 }
 
 lazy_static! {

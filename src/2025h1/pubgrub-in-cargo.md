@@ -2,10 +2,12 @@
 
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
-| Contact | @eh2406                            |
+| Contact | [Jacob Finkelman][]                            |
 | Status           | Accepted                           |
-| Tracking issue   | [rust-lang/goals#110] |
+| Tracking issue   | [rust-lang/goals#110](https://github.com/rust-lang/goals/issues/110) |
 | Zulip channel    | N/A                                |
+| Teams            | [cargo][] |
+| Task owners      | eh2046 |
 ## Summary
 
 Implement a standalone library based on pubgrub that model's cargo dependency resolution and bring it to a quality of code so that it can be maintained by the cargo team. This lays the groundwork for improved cargo error messages, extensions for hotly requested features (e.g., better MSRV support, CVE-aware resolution, etc), and support for a richer ecosystem of cargo extensions.
@@ -33,9 +35,9 @@ Eventually we should replace the existing entangled resolver in cargo with one b
 
 ## Ownership and team asks
 
-**Owner:** @eh2406 will own and lead the effort.
+**Owner:** [Jacob Finkelman][] will own and lead the effort.
 
-I (@eh2406) will be working full time on this effort. I am a member of the Cargo Team and a maintainer of pubgrub-rs.
+I ([Jacob Finkelman][]) will be working full time on this effort. I am a member of the Cargo Team and a maintainer of pubgrub-rs.
 
 Integrating the new resolver into Cargo and reaching the shiny future will require extensive collaboration and review from the Cargo Team. The next milestones involve independent work polishing various projects for publication. Review support from the cargo team, identifying what about the code needs to be documented and improved will be invaluable. However, there is plenty of work clearly available to do. If team members are not available progress will continue.
 
@@ -71,3 +73,11 @@ Much of the prototypes code has only ever been understood by me. Before it becom
 ### If the existing resolver defines correct behavior then how does a rewrite help?
 
 Unless we find critical bugs with the existing resolver, the new resolver and cargo's resolver should be 100% compatible. This means that any observable behavior from the existing resolver will need to be matched in the new resolver. The benefits of this work will come not from changes in behavior, but from a more flexible, reusable, testable, and maintainable code base. For example: the base `pubgrub` crate solves a simpler version of the dependency resolution problem. This allows for a more structured internal algorithm which enables complete error messages. It's also general enough not only to be used in cargo but also in other package managers. We already have contributions from the maintainers of [`uv`](https://pypi.org/project/uv/) who **are** using the library in production.
+
+[Jacob Finkelman]: https://github.com/eh2406
+
+
+[cargo]: https://github.com/rust-lang/cargo
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

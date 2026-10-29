@@ -2,13 +2,15 @@
 
 | Metadata         |                                    |
 | :--              | :--                                |
-| Contact | @yaahc                             |
-| Status           | Proposed                           |
-| Tracking issue   | [rust-lang/goals#400] |
+| Contact | [Jane Lusby][]                             |
+| Status           | Accepted                           |
+| Tracking issue   | [rust-lang/goals#400](https://github.com/rust-lang/goals/issues/400) |
 | Zulip channel    |                                    |
 | Flagship         | Flexible, fast(er) compilation    |
-| [cargo] champion | @weihanglo |
-| [compiler] champion | @oli-obk |
+| [cargo] champion | [Weihang Lo][] |
+| [compiler] champion | [Oli Scherer][] |
+| Teams            | [cargo][], [compiler][] |
+| Task owners      | @dropbear32, @osiewicz |
 
 ## Summary
 
@@ -27,7 +29,6 @@ Links:
 
 ## Motivation
 
-<!--*Begin with a few sentences summarizing the problem you are attacking and why it is important.*-->
 
 Changing a comment, reordering use statements, adding a `dbg!` statement to a non-inlinable
 function, formatting code, or moving item definitions from one impl block to another
@@ -46,15 +47,6 @@ rebuild dependent crates (reverse dependencies).
 
 ### The status quo
 
-<!--*
-Elaborate in more detail about the problem you are trying to solve. This section is making
-the case for why this particular problem is worth prioritizing with project bandwidth. A
-strong status quo section will (a) identify the target audience and (b) give specifics about
-the problems they are facing today.
-
-Sometimes it may be useful to start sketching out how you think those problems will be
-addressed by your change, as well, though it's not necessary.
-*-->
 
 As an example, consider the [`rg` binary in the `ripgrep` package][rg].
 
@@ -252,7 +244,6 @@ artifacts of dependent crates from then on (instead of continuing to rebuild the
 
 ### The next 6 months
 
-<!--*Sketch out the specific things you are trying to achieve in this goal period. This should be short and high-level -- we don't want to see the design!*-->
 
 * Identify and remove "oversensitivity" in `.rmeta`
   - i.e. changes to spans, comments, etc. will not affect the `.rmeta`
@@ -267,9 +258,6 @@ artifacts of dependent crates from then on (instead of continuing to rebuild the
 
 ### The "shiny future" we are working towards
 
-<!-- *If this goal is part of a larger plan that will extend beyond this goal period, sketch out the goal you are working towards. It may be worth adding some text about why these particular goals were chosen as the next logical step to focus on.* >
-
-*This text is NORMATIVE, in the sense that teams should review this and make sure they are aligned. If not, then the shiny future should be moved to frequently asked questions with a title like "what might we do next".*-->
 
 Only changes to a crate that affect the public interface of the crate should cause downstream
 crates to rebuild.
@@ -286,10 +274,6 @@ crates to rebuild.
 
 ## Ownership and team asks
 
-<!--
-**Owner:** *Identify a specific person or small group of people if possible, else the group that will provide the owner. GitHub user names are commonly used to remove ambiguity.*
-
-*This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams. The table below shows some common sets of asks and work, but feel free to adjust it as needed. Every row in the table should either correspond to something done by a contributor or something asked of a team. For items done by a contributor, list the contributor, or ![Help wanted][] if you don't yet know who will do it. For things asked of teams, list ![Team][] and the name of the team. The things typically asked of teams are defined in the [Definitions](#definitions) section below.* -->
 
 | Task                       | Owner(s) or team(s)     | Notes |
 | ----------------------------- | ----------------------- | ----- |
@@ -327,3 +311,15 @@ Right now even when 100% of a compile's incremental queries hit the cache (such 
 `touch` a source file; i.e. [`incr-unchanged`](https://perf.rust-lang.org/)) it still takes
 non-negligible amounts of time to replay those queries and re-emit compiler outputs (see
 [zulip thread](https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler/topic/rmeta.20stability/near/501691783)).
+
+
+[Oli Scherer]: https://github.com/oli-obk
+[Weihang Lo]: https://github.com/weihanglo
+[Jane Lusby]: https://github.com/yaahc
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[compiler]: http://github.com/rust-lang/compiler-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

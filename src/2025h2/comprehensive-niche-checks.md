@@ -2,12 +2,14 @@
 
 | Metadata           |                                                                                                                                                                      |
 | :------------------| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Contact   | @1c3t3a                                                                                                                                 |
-| Status             | Proposed                                                                                                                                                             |
-| Tracking issue     | [rust-lang/goals#262]                                                                                                                                   |
+| Contact   | [Bastian Kersting][]                                                                                                                                 |
+| Status             | Accepted                                                                                                                                                             |
+| Tracking issue     | [rust-lang/goals#262](https://github.com/rust-lang/goals/issues/262)                                                                                                                                   |
 | Zulip channel      | https://rust-lang.zulipchat.com/#narrow/channel/435869-goals/topic/Null.20and.20enum-discriminant.20runtime.20checks.20in.20.28goals.23262.29/with/508256920 |
-| [compiler] champion | @saethlin |
-| [opsem] champion | @saethlin |
+| [compiler] champion | [Ben Kimock][] |
+| [opsem] champion | [Ben Kimock][] |
+| Teams            | [compiler][], [opsem][] |
+| Task owners      | [Bastian Kersting][], [Jakob Koschel][] |
 
 ## Summary
 
@@ -83,14 +85,14 @@ Eventually we would like to check (sanitize) most items listed as
 
 ## Ownership and team asks
 
-**Owner:** [@1c3t3a](https://github.com/1c3t3a), [@jakos-sec](https://github.com/jakos-sec)
+**Owner:** [Bastian Kersting][], [Jakob Koschel][]
 
 | Task                         | Owner(s) or team(s)                                                                | Notes                                    |
 |------------------------------|------------------------------------------------------------------------------------|------------------------------------------|
 | Discussion and moral support | ![Team][] [compiler], [opsem]                                                     |                                          |
-| Implementation               | @1c3t3a], @jakos-sec  |                                          |
+| Implementation               | [Bastian Kersting][], [Jakob Koschel][]  |                                          |
 | MCP decision                 | ![Team][] [compiler]                                                              | Where to insert the check / checked load |
-| Dedicated reviewer           | ![Team][] [compiler], [opsem]                                                      | @saethlin                                |
+| Dedicated reviewer           | ![Team][] [compiler], [opsem]                                                      | [Ben Kimock][]                                |
 
 ### Definitions
 
@@ -114,3 +116,15 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
 ## Frequently asked questions
 
 None yet.
+
+
+[Bastian Kersting]: https://github.com/1c3t3a
+[Jakob Koschel]: https://github.com/jakos-sec
+[Ben Kimock]: https://github.com/saethlin
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[opsem]: https://github.com/rust-lang/opsem-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

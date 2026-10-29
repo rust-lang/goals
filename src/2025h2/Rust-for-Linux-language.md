@@ -2,12 +2,14 @@
 
 | Metadata         |                                                                                  |
 |:-----------------|----------------------------------------------------------------------------------|
-| Contact | @tomassedovic                                                                    |
-| Status           | Proposed                                                                         |
-| Tracking issue   | [rust-lang/goals#116]                                               |
+| Contact | [Tomáš Šedovič][]                                                                    |
+| Status           | Accepted                                                                         |
+| Tracking issue   | [rust-lang/goals#116](https://github.com/rust-lang/goals/issues/116)                                               |
 | Zulip channel    | [#t-lang][channel-t-lang], [#rust-for-linux][channel-rust-for-linux]             |
-| [lang] champion | @joshtriplett |
-| [lang-docs] champion | @traviscross |
+| [lang] champion | [Josh Triplett][] |
+| [lang-docs] champion | [TC][] |
+| Teams            | [lang][], [lang-docs][] |
+| Task owners      | [Ding Xiang Fei][] |
 
 [channel-t-lang]: https://rust-lang.zulipchat.com/#narrow/channel/213817-t-lang
 [channel-rust-for-linux]: https://rust-lang.zulipchat.com/#narrow/channel/425075-rust-for-linux
@@ -76,11 +78,23 @@ Which features get finished and stabilized depends on bandwidth and other constr
 | Task                         | Owner(s) or team(s)   | Notes |
 |------------------------------|-----------------------|-------|
 | Discussion and moral support | ![Team][] [lang]      |       |
-| Finalize remaining work      | @dingxiangfei2009     |       |
-| Author Reference PR          | @dingxiangfei2009     |       |
+| Finalize remaining work      | [Ding Xiang Fei][]     |       |
+| Author Reference PR          | [Ding Xiang Fei][]     |       |
 | Review/revise Reference PR   | ![Team][] [lang-docs] |       |
-| Author stabilization report  | @dingxiangfei2009     |       |
-| Author stabilization PR      | @dingxiangfei2009     |       |
+| Author stabilization report  | [Ding Xiang Fei][]     |       |
+| Author stabilization PR      | [Ding Xiang Fei][]     |       |
 | Stabilization decision       | ![Team][] [lang]      |       |
 
-## Frequently asked questions
+
+
+[Ding Xiang Fei]: https://github.com/dingxiangfei2009
+[Josh Triplett]: https://github.com/joshtriplett
+[Tomáš Šedovič]: https://github.com/tomassedovic
+[TC]: https://github.com/traviscross
+
+
+[lang]: http://github.com/rust-lang/lang-team
+[lang-docs]: https://www.rust-lang.org/governance/teams
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

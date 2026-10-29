@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @nikomatsakis                      |
+| Contact   | [Niko Matsakis][]                      |
 | Status             | Accepted                           |
 | Zulip channel      | [#goals][channel]          |
-| Tracking issue     | [rust-lang/goals#268] |
+| Tracking issue     | [rust-lang/goals#268](https://github.com/rust-lang/goals/issues/268) |
+| Teams            | [leadership-council][] |
+| Task owners      | *leads of each team*, [Niko Matsakis][], goals team |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/435869-goals
 
@@ -37,8 +39,8 @@ The Rust Project Goal program aims to resolve a number of challenges that the pr
 
 For more details, see
 
-* [Blog post on @nikomatsakis's blog about project goals](https://smallcultfollowing.com/babysteps/blog/2023/11/28/project-goals/)
-* [Blog post on @nikomatsakis's blog about goal ownership](https://smallcultfollowing.com/babysteps/blog/2024/04/05/ownership-in-rust/)
+* [Blog post on [Niko Matsakis][]'s blog about project goals](https://smallcultfollowing.com/babysteps/blog/2023/11/28/project-goals/)
+* [Blog post on [Niko Matsakis][]'s blog about goal ownership](https://smallcultfollowing.com/babysteps/blog/2024/04/05/ownership-in-rust/)
 * [nikomatsakis's slides from the Rust leadership summit](https://github.com/nikomatsakis/team-goals-2024)
 * [Zulip topic in #council stream](https://rust-lang.zulipchat.com/#narrow/stream/392734-council/topic/Project.2Fteam.20goals). This proposal was also discussed at the leadership council meeting on 2024-04-12, during which meeting the council recommended opening an RFC.
 
@@ -65,16 +67,16 @@ Running the Rust Project Goals program will be a relatively scalable task that c
 
 ## Ownership and team asks
 
-**Owner:** @nikomatsakis
+**Owner:** [Niko Matsakis][]
 
-* @nikomatsakis can commit 20% time (avg of 1 days per week) to pursue this task, which he estimates to be sufficient.
+* [Niko Matsakis][] can commit 20% time (avg of 1 days per week) to pursue this task, which he estimates to be sufficient.
 
 | Task                                      | Owner(s) or team(s)          | Notes                        |
 |-------------------------------------------|------------------------------|------------------------------|
-| Begin soliciting goals in Nov 2024        | @nikomatsakis                |                              |
+| Begin soliciting goals in Nov 2024        | [Niko Matsakis][]                |                              |
 | Approve goal slate for 2025h1             | *leads of each team*         |                              |
-| Top-level Rust blog post for 2025h1 goals | @nikomatsakis                |                              |
-| Propose team membership                   | @nikomatsakis                |                              |
+| Top-level Rust blog post for 2025h1 goals | [Niko Matsakis][]                |                              |
+| Propose team membership                   | [Niko Matsakis][]                |                              |
 | Org decision                              | ![Team] [leadership-council] | approve creation of new team |
 | January goal update                       | goals team                   |                              |
 | February goal update                      | goals team                   |                              |
@@ -107,3 +109,11 @@ Definitions for terms used above:
 ## Frequently asked questions
 
 None.
+
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[leadership-council]: https://github.com/rust-lang/leadership-council
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @1c3t3a                            |
+| Contact   | [Bastian Kersting][]                            |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#262] |
+| Tracking issue     | [rust-lang/goals#262](https://github.com/rust-lang/goals/issues/262) |
+| Teams            | [compiler][], [lang][], [opsem][] |
+| Task owners      | [Bastian Kersting][], @vabr-g |
 
 ## Summary
 
@@ -77,13 +79,13 @@ Particularly as next steps we would like to check for UB when:
 
 ## Ownership and team asks
 
-**Owner:** @1c3t3a
+**Owner:** [Bastian Kersting][]
 
 | Task                         | Owner(s) or team(s)           | Notes     |
 |------------------------------|-------------------------------|-----------|
 | Discussion and moral support | ![Team][], [lang], [opsem]    |           |
-| Implementation               | @1c3t3a, @vabr-g              |           |
-| Standard reviews             | ![Team][] [compiler], [opsem] | @saethlin |
+| Implementation               | [Bastian Kersting][], @vabr-g              |           |
+| Standard reviews             | ![Team][] [compiler], [opsem] | [Ben Kimock][] |
 
 ### Definitions
 
@@ -104,6 +106,14 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
 
-None yet.
+[Bastian Kersting]: https://github.com/1c3t3a
+[Ben Kimock]: https://github.com/saethlin
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[opsem]: https://github.com/rust-lang/opsem-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

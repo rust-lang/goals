@@ -2,11 +2,13 @@
 
 | Metadata         |                                    |
 |------------------|------------------------------------|
-| Contact | @epage                             |
+| Contact | [Ed Page][]                             |
 | Status           | Accepted                           |
 | Needs            | Contributor                        |
-| Tracking issue   | [rust-lang/goals#124] |
+| Tracking issue   | [rust-lang/goals#124](https://github.com/rust-lang/goals/issues/124) |
 | Zulip channel    | N/A                                |
+| Teams            | [cargo][] |
+| Task owners      | [Ed Page][], Goal owner |
 
 ## Summary
 
@@ -102,23 +104,14 @@ On a different note, as sandboxing efforts improve, we'll have precise details
 on the inputs for `build.rs` and proc-macros and can gauge when there is
 idempotence (and verify the opt-in mentioned earlier).
 
-## Design axioms
-
-*This section is optional, but including [design axioms][da] can help you signal how you intend to balance constraints and tradeoffs (e.g., "prefer ease of use over performance" or vice versa). Teams should review the axioms and make sure they agree. [Read more about design axioms][da].*
-
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
-
-**Owner:** *Identify a specific person or small group of people if possible, else the group that will provide the owner. GitHub user names are commonly used to remove ambiguity.*
-
-*This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams. The table below shows some common sets of asks and work, but feel free to adjust it as needed. Every row in the table should either correspond to something done by a contributor or something asked of a team. For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. For things asked of teams, list ![Team][] and the name of the team. The things typically asked of teams are defined in the [Definitions](#definitions) section below.*
 
 | Task                   | Owner(s) or team(s) | Notes |
 |------------------------|---------------------|-------|
 | Implementation         | Goal owner          |       |
 | Standard reviews       | ![Team][] [cargo]   |       |
-| Mentoring and guidance | @epage              |       |
+| Mentoring and guidance | [Ed Page][]              |       |
 | Design meeting         | ![Team][] [cargo]   |       |
 
 ## Frequently asked questions
@@ -154,3 +147,11 @@ In short, yes.
 This is a milestone on the way to remote caches.
 Remote caches allows access to CI build caches for the same project you are developing on,
 allowing full reuse at the cost of network access.
+
+[Ed Page]: https://github.com/epage
+
+
+[cargo]: https://github.com/rust-lang/cargo
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

@@ -113,7 +113,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
                 self.replace_roadmap_goal_rows(chapter)?;
                 self.replace_goal_chapters(chapter)?;
                 self.replace_goal_count(chapter)?;
-                self.replace_roadmap_goal_count(chapter)?;
                 chapter.content = self
                     .markdown_processor
                     .process_markdown(&chapter.content, &mut self.processor_state)?;
@@ -152,31 +151,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         Ok(())
     }
 
-    fn replace_roadmap_goal_count(&mut self, chapter: &mut Chapter) -> anyhow::Result<()> {
-        if !re::ROADMAP_GOALS_COUNT.is_match(&chapter.content) {
-            return Ok(());
-        }
-
-        let chapter_path = chapter_path(chapter, "(((#ROADMAP_GOALS)))")?;
-
-        let goals = self.goal_documents(chapter_path)?;
-
-        let count = goals
-            .iter()
-            .filter(|g| g.all_roadmaps().is_some() && g.metadata.status.is_not_not_accepted())
-            .count();
-
-        chapter.content = re::ROADMAP_GOALS_COUNT
-            .replace_all(&chapter.content, &count.to_string())
-            .to_string();
-
-        Ok(())
-    }
-
     fn replace_goal_lists(&mut self, chapter: &mut Chapter) -> anyhow::Result<()> {
-        // Handle filtered roadmap goals first (more specific pattern)
-        self.replace_roadmap_goal_lists_filtered(chapter)?;
-
         // Handle unfiltered roadmap goals
         self.replace_goal_lists_helper(chapter, &re::ROADMAP_GOALS_LIST, |goal, _capture| {
             goal.all_roadmaps().is_some() && goal.metadata.status.content.is_not_not_accepted()
@@ -228,18 +203,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         self.replace_funding_legend(chapter)?;
 
         Ok(())
-    }
-
-    fn replace_roadmap_goal_lists_filtered(&mut self, chapter: &mut Chapter) -> anyhow::Result<()> {
-        self.replace_goal_lists_helper(
-            chapter,
-            &re::ROADMAP_GOALS_LIST_FILTERED,
-            |goal, capture| {
-                let filter_value = capture.unwrap().trim(); // Safe because this regex always has a capture
-                goal.metadata.status.content.is_not_not_accepted()
-                    && goal.matches_roadmap_theme(filter_value)
-            },
-        )
     }
 
     /// Replace `| (((ROADMAP ROWS: <name>))) |` with table rows for matching goals.

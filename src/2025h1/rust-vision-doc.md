@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @nikomatsakis                      |
+| Contact   | [Niko Matsakis][]                      |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#269] |
+| Tracking issue     | [rust-lang/goals#269](https://github.com/rust-lang/goals/issues/269) |
+| Teams            | [leadership-council][] |
+| Task owners      | [Niko Matsakis][], vision team |
 
 ## Summary
 
@@ -56,7 +58,7 @@ For the broader Rust vision doc, we would also like to proactively seek input fr
 
 After the Status Quo story gathering, the Async Vision Doc attempted to author a [shiny future]. The intent was to align the community around a single vision but (in the opinion of the author, myself) it was not especially successful. There are several reasons for this. For one, the document was never RFC'd, which meant it did not truly represent a consensus. Second, it attempted to paint a more precise picture than was truly possible. The design of new features in complex domains like async is subject to a "fog of war effect"[^tmandry]: the immediate next steps can be relatively clear, and perhaps the end point is even somewhat understood, but the path between will have to figured out as you go. Trying to author a shiny future is inherently challenging.
 
-[^tmandry]: Hat tip to @tmandry for this name.
+[^tmandry]: Hat tip to [Tyler Mandry][] for this name.
 
 For the Rust Vision Doc, we plan to take a different approach. Rather than authoring a shiny future, we will identify specific *opportunities*-- places where we believe Rust could have a huge impact on the state of software development. For each of those, we'll make recommendations about the kinds of problems that need to be solve for Rust to be truly successful in those domains. We will back up those recommendations with references to status quo stories and other data.
 
@@ -103,7 +105,7 @@ We also expect that the Vision Doc template may be useful in other more narrow c
 
 | Task                                                   | Owner(s) or team(s)            | Notes                                    |
 |--------------------------------------------------------|--------------------------------|------------------------------------------|
-| Select support team members                            | @nikomatsakis                  |                                          |
+| Select support team members                            | [Niko Matsakis][]                  |                                          |
 | Miscellaneous                                          | ![Team][] [leadership-council] | Create supporting subteam + Zulip stream |
 | Gathering of status quo stories                        | vision team                    |                                          |
 | Prepare draft of RFC to be presented at Rust all hands | vision team                    |                                          |
@@ -134,3 +136,12 @@ Definitions for terms used above:
 Oh geez I don't know what to call anything anymore. I think this is a time-limited team created for the purpose of authoring this RFC and then disbanded. We can call that a working group, project group, whatever.
 
 I do think that if this doc is successful there might be a role for a longer-term maintenance team, perhaps one that also helps to run the project goals effort. That's a topic for another day.
+
+[Niko Matsakis]: https://github.com/nikomatsakis
+[Tyler Mandry]: https://github.com/tmandry
+
+
+[leadership-council]: https://github.com/rust-lang/leadership-council
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

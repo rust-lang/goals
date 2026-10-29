@@ -2,12 +2,14 @@
 
 | Metadata              |                                    |
 | :--                   | :--                                |
-| Contact      | @GuillaumeGomez                    |
-| Status                | Proposed                           |
-| Other tracking issues | [rust-lang/rust#43781]             |
+| Contact      | [Guillaume Gomez][]                    |
+| Status                | Accepted                           |
+| Other tracking issues | [rust-lang/rust#43781](https://github.com/rust-lang/rust/issues/43781)             |
 | Zulip channel         | [#t-rustdoc][t-rustdoc]            |
-| [rustdoc] champion    | @GuillaumeGomez                    |
-| Tracking issue        | [rust-lang/goals#404] |
+| [rustdoc] champion    | [Guillaume Gomez][]                    |
+| Tracking issue        | [rust-lang/goals#404](https://github.com/rust-lang/goals/issues/404) |
+| Teams            | [rustdoc][] |
+| Task owners      | [Guillaume Gomez][] |
 
 [t-rustdoc]: https://rust-lang.zulipchat.com/#narrow/channel/266220-t-rustdoc
 
@@ -33,7 +35,6 @@ Without this feature, it's not possible to know when an item is available, you n
 
 ### The next 6 months
 
-> *Sketch out the specific things you are trying to achieve in this goal period. This should be short and high-level -- we don't want to see the design!*
 
 ### Finish implementation
 
@@ -52,20 +53,13 @@ If no bug is reported for enough time, the last step will be to stabilize the fe
 
 ## Ownership and team asks
 
-> *This section lists out the work to be done and the asks from Rust teams. Every row in the table should either correspond to something done by a contributor or something asked of a team.*
->
-> *For most goals, a single table will suffice, but you can also add subsections with `###`. We give several example subsections below that also demonstrate the most common kinds of goals. Remember that the items in the table only corresponds to what you plan to do over the next 6 months.*
->
-> *For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. The owner is ideally identified as a github username like `@ghost`.*
->
-> *For items asked of teams, list ![Team][] and the name of the team, e.g. `![Team][] [compiler]` or `![Team][] [compiler], [lang]` (note the trailing `[]` in `![Team][]`, that is needed for markdown to parse correctly). For team asks, the "task" must be one of the tasks defined in [rust-project-goals.toml](../rust-project-goals.toml) or `cargo rpg check` will error.*
 
 | Task                          | Owner(s) or team(s) | Notes |
 |-------------------------------|---------------------|-------|
-| Standard reviews              | ![Team][] [rustdoc] | Merge [#138907] |
-| Communicate about the feature | @GuillaumeGomez     |       |
-| Enable it by default on docs.rs | @GuillaumeGomez   |       |
-| Send pull request to stabilize the feature | @GuillaumeGomez     |       |
+| Standard reviews              | ![Team][] [rustdoc] | Merge [#138907](https://github.com/rust-lang/rust/issues/138907) |
+| Communicate about the feature | [Guillaume Gomez][]     |       |
+| Enable it by default on docs.rs | [Guillaume Gomez][]   |       |
+| Send pull request to stabilize the feature | [Guillaume Gomez][]     |       |
 
 ### Definitions
 
@@ -86,4 +80,12 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
+
+[Guillaume Gomez]: https://github.com/GuillaumeGomez
+
+
+[rustdoc]: https://github.com/rust-lang/rust
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

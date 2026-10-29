@@ -3,11 +3,13 @@
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
 | Short title      | Async                              |
-| Contact | @tmandry                           |
+| Contact | [Tyler Mandry][]                           |
 | Status           | Accepted                           |
 | Flagship         | Yes                                |
-| Tracking issue   | [rust-lang/goals#105] |
+| Tracking issue   | [rust-lang/goals#105](https://github.com/rust-lang/goals/issues/105) |
 | Zulip channel    | [#wg-async][channel]               |
+| Teams            | [compiler][], [lang][], [lang-docs][], [libs][], [types][] |
+| Task owners      | [Michael Goulet][], [Eric Holk][], [Niko Matsakis][], [Santiago Pastorino][], [Tyler Mandry][], TBD ([Michael Goulet][], or [Niko Matsakis][]) |
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/187312-wg-async/
 ## Summary
 
@@ -41,7 +43,6 @@ Despite async Rust's popularity, using async I/O makes Rust significantly harder
 
 [afitblog]: https://blog.rust-lang.org/2023/12/21/async-fn-rpit-in-traits.html
 [embassy]: https://github.com/embassy-rs/embassy
-[tokio]: https://tokio.rs/
 
 ### The next 6 months
 
@@ -86,42 +87,42 @@ In H2 we hope to tackle the following:
 
 ## Ownership and team asks
 
-This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams. The overall owner of the effort is @tmandry. We have identified owners for subitems below; these may change over time.
+The overall owner of the effort is [Tyler Mandry][]. We have identified owners for subitems below; these may change over time.
 
 ### Overall program management
 
 | Task                 | Owner(s) or team(s) | Notes |
 |----------------------|---------------------|-------|
-| AFIT story blog post | @tmandry            |       |
+| AFIT story blog post | [Tyler Mandry][]            |       |
 
 ### Return type notation
 
 | Task                        | Owner(s) or team(s)                                | Notes         |
 |-----------------------------|----------------------------------------------------|---------------|
-| Initial implementation      | @compiler-errors                                   | ![Complete][] |
-| Author RFC                  | @nikomatsakis                                      | ![Complete][] |
+| Initial implementation      | [Michael Goulet][]                                   | ![Complete][] |
+| Author RFC                  | [Niko Matsakis][]                                      | ![Complete][] |
 | RFC decision                | ![Team][] [lang]                                   | ![Complete][] |
-| Finished implementation     | @compiler-errors                                   | ![Complete][] |
+| Finished implementation     | [Michael Goulet][]                                   | ![Complete][] |
 | Standard reviews            | ![Team][] [types], [compiler]                      |               |
-| Author stabilization report | @compiler-errors                                   |               |
-| Author Reference PR         | TBD (@compiler-errors, @tmandry, or @nikomatsakis) |               |
-| Review/revise Reference PR  | ![Team][] [lang-docs]                              | @nikomatsakis |
+| Author stabilization report | [Michael Goulet][]                                   |               |
+| Author Reference PR         | TBD ([Michael Goulet][], [Tyler Mandry][], or [Niko Matsakis][]) |               |
+| Review/revise Reference PR  | ![Team][] [lang-docs]                              | [Niko Matsakis][] |
 | Stabilization decision      | ![Team][] [lang], [types]                          |               |
 
 ### Unsafe binders
 
 | Task                   | Owner(s) or team(s)       | Notes                   |
 |------------------------|---------------------------|-------------------------|
-| Initial implementation | @compiler-errors          | Stretch goal            |
-| Author RFC             | @nikomatsakis             | Stretch goal            |
+| Initial implementation | [Michael Goulet][]          | Stretch goal            |
+| Author RFC             | [Niko Matsakis][]             | Stretch goal            |
 | RFC decision           | ![Team][] [lang], [types] | Stretch goal            |
 
 ### Implementable trait aliases
 
 | Task               | Owner(s) or team(s)           | Notes    |
 |--------------------|-------------------------------|----------|
-| Author RFC         | @tmandry                      |          |
-| Implementation     | @compiler-errors              |          |
+| Author RFC         | [Tyler Mandry][]                      |          |
+| Implementation     | [Michael Goulet][]              |          |
 | Standard reviews   | ![Team][] [types], [compiler] |          |
 | RFC decision       | ![Team][] [lang], [types]     |          |
 
@@ -129,22 +130,22 @@ This section defines the specific work items that are planned and who is expecte
 
 | Task                 | Owner(s) or team(s) | Notes         |
 |----------------------|---------------------|---------------|
-| Lang-team experiment | @nikomatsakis       | (Approved)    |
-| Implementation       | @compiler-errors    | Stretch goal  |
+| Lang-team experiment | [Niko Matsakis][]       | (Approved)    |
+| Implementation       | [Michael Goulet][]    | Stretch goal  |
 
 ### Pin ergonomics
 
 | Task                 | Owner(s) or team(s) | Notes         |
 |----------------------|---------------------|---------------|
-| Implementation       | @eholk              |               |
-| Author RFC           | @eholk              |               |
+| Implementation       | [Eric Holk][]              |               |
+| Author RFC           | [Eric Holk][]              |               |
 | Lang-team experiment | ![Team][] [lang]    | ![Complete][] |
 
 ### Trait for generators (sync)
 
 | Task               | Owner(s) or team(s)          | Notes               |
 |--------------------|------------------------------|---------------------|
-| Implementation     | @eholk                       |                     |
+| Implementation     | [Eric Holk][]                       |                     |
 | Author RFC         |                              |                     |
 | RFC decision       | ![Team][] [libs], [lang]     |                     |
 | Design meeting     | ![Team][] [lang]             | 2 meetings expected |
@@ -153,8 +154,8 @@ This section defines the specific work items that are planned and who is expecte
 
 | Task             | Owner(s) or team(s) | Notes |
 |------------------|---------------------|-------|
-| Implementation   | @spastorino         |       |
-| Standard reviews | @tmandry            |       |
+| Implementation   | [Santiago Pastorino][]         |       |
+| Standard reviews | [Tyler Mandry][]            |       |
 
 ### Definitions
 
@@ -188,3 +189,21 @@ There are three features we want that all interact quite heavily with each other
 Of the three, we think we are the closest to ratifying an RFC for synchronous generators. This should help clarify one of the major outstanding questions for the other two items; namely, the relation to pinning. With that out of the way, we should better be able to focus on the iteration trait and how well it works with async generators.
 
 Focusing on pinning first also synergizes well with the efforts to improve the ergonomics of pinning.
+
+
+[Michael Goulet]: https://github.com/compiler-errors
+[Eric Holk]: https://github.com/eholk
+[Niko Matsakis]: https://github.com/nikomatsakis
+[Santiago Pastorino]: https://github.com/spastorino
+[Tyler Mandry]: https://github.com/tmandry
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[lang-docs]: https://www.rust-lang.org/governance/teams
+[libs]: https://github.com/rust-lang/libs-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

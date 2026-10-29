@@ -2,11 +2,11 @@
 
 | Metadata              |                         |
 | :-------------------- | :---------------------- |
-| Contact      | @petrochenkov           |
+| Contact      | [Vadim Petrochenkov][]           |
 | Status                | Not accepted            |
 | Zulip channel         | N/A                     |
-| Other tracking issues | [rust-lang/rust#118212] |
-| [compiler] champion   | @petrochenkov           |
+| Other tracking issues | [rust-lang/rust#118212](https://github.com/rust-lang/rust/issues/118212) |
+| [compiler] champion   | [Vadim Petrochenkov][]           |
 
 ## Summary
 
@@ -73,19 +73,18 @@ doesn't extend the syntactic budget.
 
 ## Ownership and team asks
 
-**Owner:** @petrochenkov
+**Owner:** [Vadim Petrochenkov][]
 
 | Task                         | Owner(s) or team(s)       | Notes      |
 | ---------------------------- | ------------------------- | ---------- |
 | Discussion and moral support | ![Team][] [lang]          |            |
-| Author RFC                   | @petrochenkov             | [RFC 3530] |
-| Implementation               | @bryanskiy, @petrochenkov |            |
+| Author RFC                   | [Vadim Petrochenkov][]             | [RFC 3530] |
+| Implementation               | @bryanskiy, [Vadim Petrochenkov][] |            |
 | Standard reviews             | ![Team][] [compiler]      |            |
 | Design meeting               | ![Team][] [lang]          |            |
 | RFC decision                 | ![Team][] [lang]          |            |
 
 [RFC 3530]: https://github.com/rust-lang/rfcs/pull/3530
-[tracking issue]: https://github.com/rust-lang/rust/issues/118212
 
 ### Definitions
 
@@ -109,3 +108,13 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
 ## Frequently asked questions
 
 TBD
+
+
+[Vadim Petrochenkov]: https://github.com/petrochenkov
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

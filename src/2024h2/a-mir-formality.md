@@ -2,10 +2,12 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @nikomatsakis                      |
+| Contact | [Niko Matsakis][]                      |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#122] |
+| Tracking issue | [rust-lang/goals#122](https://github.com/rust-lang/goals/issues/122) |
 | Zulip channel  | [#t-types/formality][channel]      |
+| Teams            | [types][] |
+| Task owners      | [Niko Matsakis][], and others, lcnr |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/402470-t-types.2Fformality
 
@@ -13,20 +15,20 @@
 
 The goal for a-mir-formality this year is to bootstrap it as a live, maintained project:
 
-* Achieve 2 regular contributors from T-types in addition to @nikomatsakis
+* Achieve 2 regular contributors from T-types in addition to [Niko Matsakis][]
 * Support fuzz testing and/or the ability to test against rustc
 
 ## Motivation
 
 ### The status quo
 
-Most communication and definition of Rust's type/trait system today takes place through informal argument and with reference to compiler internals. a-mir-formality offers a model of Rust at a much higher level, but it remains very incomplete compared to Rust and, thus far, it has been primarily developed by @nikomatsakis.
+Most communication and definition of Rust's type/trait system today takes place through informal argument and with reference to compiler internals. a-mir-formality offers a model of Rust at a much higher level, but it remains very incomplete compared to Rust and, thus far, it has been primarily developed by [Niko Matsakis][].
 
 ### The next six months
 
 The goal for a-mir-formality this year is to bootstrap it as a live, maintained project:
 
-* Achieve 2 regular contributors from T-types in addition to @nikomatsakis
+* Achieve 2 regular contributors from T-types in addition to [Niko Matsakis][]
 * Support fuzz testing and/or the ability to test against rustc
 
 ### The "shiny future" we are working towards
@@ -45,17 +47,19 @@ We also envision it being tested both through fuzzing and by comparing its resul
 
 ## Ownership and team asks
 
-**Owner:** @nikomatsakis
+**Owner:** [Niko Matsakis][]
 
 We will require participation from at least 2 other members of T-types. Current candidates are lcnr + compiler-errors.
 
 | Task             | Owner(s) or team(s)            | Notes |
 | ---------------- | ------------------------------ | ----- |
-| Implementation   | @nikomatsakis, lcnr, and others |       |
+| Implementation   | [Niko Matsakis][], lcnr, and others |       |
 | Standard reviews | ![Team][] [types]              |       |
 
-## Frequently asked questions
+[Niko Matsakis]: https://github.com/nikomatsakis
 
-### What do I do with this space?
 
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the design axioms in the order that you did? It's also a good place to put the answers to any questions that come up during discussion. The expectation is that this FAQ section will grow as the goal is discussed and eventually should contain a complete summary of the points raised along the way.*
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

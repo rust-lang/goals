@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @jhpratt                           |
+| Contact   | [Jacob Pratt][]                           |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#257] |
+| Tracking issue     | [rust-lang/goals#257](https://github.com/rust-lang/goals/issues/257) |
+| Teams            | [compiler][], [lang][], [lang-docs][] |
+| Task owners      | [Jacob Pratt][] |
 
 [rfc]: https://rust-lang.github.io/rfcs/3323-restrictions.html
 [pr]: https://github.com/rust-lang/rust/pull/106074
@@ -39,18 +41,18 @@ high level, but are not the focus of this project goal.
 
 ## Ownership and team asks
 
-**Owner:** @jhpratt
+**Owner:** [Jacob Pratt][]
 
 | Task                                    | Owner(s) or team(s)   | Notes                                   |
 |-----------------------------------------|-----------------------|-----------------------------------------|
 | Discussion and moral support            | ![Team][] [lang]      |                                         |
-| Implementation                          | @jhpratt              | [old PR][pr] is plausibly workable      |
+| Implementation                          | [Jacob Pratt][]              | [old PR][pr] is plausibly workable      |
 | Standard reviews                        | ![Team][] [compiler]  |                                         |
-| Author stabilization report             | @jhpratt              |                                         |
-| Author Reference PR                     | @jhpratt              |                                         |
-| Review/revise Reference PR              | ![Team][] [lang-docs] | @joelmarcey                             |
+| Author stabilization report             | [Jacob Pratt][]              |                                         |
+| Author Reference PR                     | [Jacob Pratt][]              |                                         |
+| Review/revise Reference PR              | ![Team][] [lang-docs] | [Joel Marcey][]                             |
 | Stabilization decision                  | ![Team][] [lang]      |                                         |
-| Inside Rust blog post inviting feedback | @jhpratt              | feedback on syntax if no team consensus |
+| Inside Rust blog post inviting feedback | [Jacob Pratt][]              | feedback on syntax if no team consensus |
 
 ### Definitions
 
@@ -80,3 +82,15 @@ for common cases), I believe that an attribute-based syntax such as `#[restrict(
 be, but is not necessarily, favorable to the syntax in the RFC. This is because it is
 backwards-compatible with all existing macros and prevents nontrivial additions to the width of
 code.
+
+
+[Jacob Pratt]: https://github.com/jhpratt
+[Joel Marcey]: https://github.com/joelmarcey
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[lang-docs]: https://www.rust-lang.org/governance/teams
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

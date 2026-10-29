@@ -2,10 +2,12 @@
 
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
-| Contact | @Muscraft                          |
+| Contact | [Scott Schafer][]                          |
 | Status           | Accepted                           |
-| Tracking issue   | [rust-lang/goals#123] |
+| Tracking issue   | [rust-lang/goals#123](https://github.com/rust-lang/goals/issues/123) |
 | Zulip channel    | N/A                                |
+| Teams            | [compiler][] |
+| Task owners      | [Scott Schafer][], [Esteban Kuber][] |
 ## Summary
 
 Switch to annotate-snippets for rendering rustc's output, with no loss of functionality or visual regressions.
@@ -37,22 +39,22 @@ The outputs of rustc and cargo are fully using annotate-snippets, with no regres
 
 ## Ownership and team asks
 
-**Owner:** @estebank, @Muscraft
+**Owner:** [Esteban Kuber][], [Scott Schafer][]
 
 ### Reach output parity of rustc/annotate-snippets
 
 | Task                              | Owner(s) or team(s) | Notes |
 |-----------------------------------|---------------------|-------|
-| add suggestions                   | @Muscraft           |       |
-| Port a subset of rustc's UI tests | @Muscraft           |       |
-| address divergences               | @Muscraft           |       |
+| add suggestions                   | [Scott Schafer][]           |       |
+| Port a subset of rustc's UI tests | [Scott Schafer][]           |       |
+| address divergences               | [Scott Schafer][]           |       |
 
 ### Initial use of annotate-snippets
 
 | Task                                       | Owner(s) or team(s) | Notes |
 |--------------------------------------------|---------------------|-------|
 | update annotate-snippets to latest version |                     |       |
-| teach cargo to pass annotate-snippets flag | @estebank           |       |
+| teach cargo to pass annotate-snippets flag | [Esteban Kuber][]           |       |
 | add ui test mode comparing new output      |                     |       |
 | switch default nightly rustc output        |                     |       |
 
@@ -63,7 +65,7 @@ The outputs of rustc and cargo are fully using annotate-snippets, with no regres
 | switch default rustc output              |                      |                                |
 | release notes                            |                      |                                |
 | switch ui tests to only check new output |                      |                                |
-| Dedicated reviewer                       | ![Team][] [compiler] | @estebank will be the reviewer |
+| Dedicated reviewer                       | ![Team][] [compiler] | [Esteban Kuber][] will be the reviewer |
 
 ### Standard reviews
 
@@ -77,3 +79,13 @@ The outputs of rustc and cargo are fully using annotate-snippets, with no regres
 |--------------------------------------------|---------------------|-------|
 | Top-level Rust blog post inviting feedback |                     |       |
 [cargo-lints]: https://github.com/rust-lang/cargo/issues/12235
+
+
+[Scott Schafer]: https://github.com/Muscraft
+[Esteban Kuber]: https://github.com/estebank
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

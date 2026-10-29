@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @joshtriplett                      |
+| Contact   | [Josh Triplett][]                      |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#252] |
+| Tracking issue     | [rust-lang/goals#252](https://github.com/rust-lang/goals/issues/252) |
+| Teams            | [lang][], [wg-macros][] |
+| Task owners      | [Eric Holk][], [Josh Triplett][], [Vincenzo Palazzo][] |
 
 ## Summary
 
@@ -52,7 +54,7 @@ their dependencies.
 ### The next 6 months
 
 Over the next 6 months, I'll propose RFCs to improve the current state of
-declarative (`macro_rules!`) macros, and work with @eholk and @vincenzopalazzo
+declarative (`macro_rules!`) macros, and work with [Eric Holk][] and [Vincenzo Palazzo][]
 to get those RFCs implemented. Those RFCs together will enable:
 
 - Using `macro_rules!` to define attribute macros (`#[attr]`)
@@ -75,8 +77,8 @@ language. I expect these to reach pre-RFC form and be suitable for discussion
 at RustWeek in May 2025, and hopefully reach consensus, but I do not expect
 them to be fully accepted or shipped in the next 6 months.
 
-In addition, as part of this goal, I intend to work with @eholk and
-@vincenzopalazzo to revitalize the wg-macros team, and evaluate potential
+In addition, as part of this goal, I intend to work with [Eric Holk][] and
+[Vincenzo Palazzo][] to revitalize the wg-macros team, and evaluate potential
 policies and delegations from [lang], in a similar spirit to wg-const-eval,
 t-types, and t-opsem.
 
@@ -125,55 +127,55 @@ could reserve such syntax in all editions.
 
 ## Ownership and team asks
 
-**Owner / Responsible Reporting Party:** @joshtriplett
+**Owner / Responsible Reporting Party:** [Josh Triplett][]
 | Task                                   | Owner(s) or team(s)          | Notes                                                                                                           |
 |----------------------------------------|------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| Propose discussion session at RustWeek | @joshtriplett                |                                                                                                                 |
-| Policy decision                        | ![Team][] [lang] [wg-macros] | Discussed with @eholk and @vincenzopalazzo; lang would decide whether to delegate specific matters to wg-macros |
+| Propose discussion session at RustWeek | [Josh Triplett][]                |                                                                                                                 |
+| Policy decision                        | ![Team][] [lang] [wg-macros] | Discussed with [Eric Holk][] and [Vincenzo Palazzo][]; lang would decide whether to delegate specific matters to wg-macros |
 
 ### `macro_rules!` attributes
 
 | Task                                      | Owner(s) or team(s)      | Notes         |
 |-------------------------------------------|--------------------------|---------------|
-| Author/revise/iterate RFCs                | @joshtriplett            |               |
+| Author/revise/iterate RFCs                | [Josh Triplett][]            |               |
 | RFC decision                              | ![Team][] [lang]         |               |
-| Implementation of RFC                     | @eholk, @vincenzopalazzo |               |
-| Iterate on design as needed               | @joshtriplett            |               |
-| Inside Rust blog post on attribute macros | @joshtriplett            |               |
-| Process feedback from crate authors       | @joshtriplett            |               |
+| Implementation of RFC                     | [Eric Holk][], [Vincenzo Palazzo][] |               |
+| Iterate on design as needed               | [Josh Triplett][]            |               |
+| Inside Rust blog post on attribute macros | [Josh Triplett][]            |               |
+| Process feedback from crate authors       | [Josh Triplett][]            |               |
 
 ### `macro_rules!` derives
 
 | Task                                   | Owner(s) or team(s)      | Notes                  |
 |----------------------------------------|--------------------------|------------------------|
-| Author/revise/iterate RFCs             | @joshtriplett            |                        |
+| Author/revise/iterate RFCs             | [Josh Triplett][]            |                        |
 | RFC decision                           | ![Team][] [lang]         |                        |
-| Implementation of RFC                  | @eholk, @vincenzopalazzo |                        |
-| Iterate on design as needed            | @joshtriplett            |                        |
-| Inside Rust blog post on derive macros | @joshtriplett            |                        |
-| Process feedback from crate authors    | @joshtriplett            |                        |
+| Implementation of RFC                  | [Eric Holk][], [Vincenzo Palazzo][] |                        |
+| Iterate on design as needed            | [Josh Triplett][]            |                        |
+| Inside Rust blog post on derive macros | [Josh Triplett][]            |                        |
+| Process feedback from crate authors    | [Josh Triplett][]            |                        |
 
 ### Design and iteration for macro fragment fields
 
 | Task                                             | Owner(s) or team(s)      | Notes                  |
 |--------------------------------------------------|--------------------------|------------------------|
-| Author initial RFC                               | @joshtriplett            |                        |
+| Author initial RFC                               | [Josh Triplett][]            |                        |
 | Design meeting                                   | ![Team][] [lang]         |                        |
 | RFC decision                                     | ![Team][] [lang]         |                        |
-| Implementation of RFC                            | @eholk, @vincenzopalazzo |                        |
-| Iterate on design as needed                      | @joshtriplett            |                        |
-| Inside Rust blog post on additional capabilities | @joshtriplett            |                        |
-| Process feedback from crate authors              | @joshtriplett            |                        |
-| Support lang experiments for fragment fields     | @joshtriplett            |                        |
-| Author small RFCs for further fragment fields    | @joshtriplett            |                        |
+| Implementation of RFC                            | [Eric Holk][], [Vincenzo Palazzo][] |                        |
+| Iterate on design as needed                      | [Josh Triplett][]            |                        |
+| Inside Rust blog post on additional capabilities | [Josh Triplett][]            |                        |
+| Process feedback from crate authors              | [Josh Triplett][]            |                        |
+| Support lang experiments for fragment fields     | [Josh Triplett][]            |                        |
+| Author small RFCs for further fragment fields    | [Josh Triplett][]            |                        |
 
 ### Design for macro metavariable constructs
 
 | Task                            | Owner(s) or team(s)          | Notes |
 |---------------------------------|------------------------------|-------|
-| Design research and discussions | @joshtriplett                |       |
+| Design research and discussions | [Josh Triplett][]                |       |
 | Discussion and moral support    | ![Team][] [lang], [wg-macros] |       |
-| Author initial RFC              | @joshtriplett                |       |
+| Author initial RFC              | [Josh Triplett][]                |       |
 
 ### Definitions
 
@@ -236,3 +238,14 @@ This would likewise be possible in the future, but we shouldn't block on it.
 And as above, this would not solve the problem of requiring such a system to
 recreate the Rust parser. We would still need a design for allowing such
 comptime functions to walk the Rust AST in a forward-compatible way.
+
+[Eric Holk]: https://github.com/eholk
+[Josh Triplett]: https://github.com/joshtriplett
+[Vincenzo Palazzo]: https://github.com/vincenzopalazzo
+
+
+[lang]: http://github.com/rust-lang/lang-team
+[wg-macros]: https://github.com/rust-lang/wg-macros
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

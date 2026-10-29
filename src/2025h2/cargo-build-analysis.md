@@ -2,11 +2,13 @@
 
 | Metadata         |                                    |
 | :--              | :--                                |
-| Contact | @weihanglo                         |
-| Status           | Proposed                           |
-| Tracking issue   | [rust-lang/goals#398] |
+| Contact | [Weihang Lo][]                         |
+| Status           | Accepted                           |
+| Tracking issue   | [rust-lang/goals#398](https://github.com/rust-lang/goals/issues/398) |
 | Zulip channel    | N/A                                |
-| [cargo] champion | @weihanglo                         |
+| [cargo] champion | [Weihang Lo][]                         |
+| Teams            | [cargo][] |
+| Task owners      | ![Help wanted][] [Weihang Lo][], [Weihang Lo][] |
 
 ## Summary
 
@@ -93,9 +95,9 @@ This approach allows schema evolution without committing to a stable format.
 | Task                              | Owner(s) or team(s)                | Notes |
 |-----------------------------------|------------------------------------|-------|
 | Discussion and moral support      | ![Team][] [cargo]                  |       |
-| Implementation                    | ![Help wanted][] @weihanglo        |       |
+| Implementation                    | ![Help wanted][] [Weihang Lo][]        |       |
 | Standard reviews                  | ![Team][] [cargo]                  |       |
-| Author call for testing blog post | @weihanglo                         |       |
+| Author call for testing blog post | [Weihang Lo][]                         |       |
 
 ### Definitions
 
@@ -124,3 +126,13 @@ No. This is not.
 Cargo follows the principles described in <http://esteban.kuber.com.ar/rustc-metrics.html>
 and does not send data anywhere.
 All metrics are stored locally and remain under the user's control.
+
+
+[Weihang Lo]: https://github.com/weihanglo
+
+
+[cargo]: https://github.com/rust-lang/cargo
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

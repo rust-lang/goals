@@ -2,13 +2,15 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @davidtwco                         |
+| Contact   | [David Wood][]                         |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#274] |
+| Tracking issue     | [rust-lang/goals#274](https://github.com/rust-lang/goals/issues/274) |
+| Teams            | [cargo][] |
+| Task owners      | [Adam Gemmell][] |
 
-*Arm's Rust team is @davidtwco, @adamgemmell, @jacobbramley, @JamieCunliffe and @Jamesbarford. This
-goal will be primarily worked on by @adamgemmell, but @davidtwco can always be contacted for
+*Arm's Rust team is [David Wood][], [Adam Gemmell][], @jacobbramley, @JamieCunliffe and [James][]. This
+goal will be primarily worked on by [Adam Gemmell][], but [David Wood][] can always be contacted for
 updates.*
 
 ## Summary
@@ -119,8 +121,8 @@ which can be designed and implemented to complete the build-std feature.
 | Task                         | Owner(s) or team(s) | Notes |
 |------------------------------|---------------------|-------|
 | Discussion and moral support | ![Team][] [cargo]   |       |
-| Author RFC                   | @adamgemmell        |       |
-| Implementation               | @adamgemmell        |       |
+| Author RFC                   | [Adam Gemmell][]        |       |
+| Implementation               | [Adam Gemmell][]        |       |
 | Standard reviews             | ![Team][] [cargo]   |       |
 
 ### Definitions
@@ -142,6 +144,13 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
 
-None yet.
+[James]: https://github.com/Jamesbarford
+[Adam Gemmell]: https://github.com/adamgemmell
+[David Wood]: https://github.com/davidtwco
+
+
+[cargo]: https://github.com/rust-lang/cargo
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

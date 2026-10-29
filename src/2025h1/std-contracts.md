@@ -2,10 +2,12 @@
 
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
-| Contact | @celinval                          |
+| Contact | [Celina G. Val][]                          |
 | Status           | Accepted                           |
-| Tracking issue   | [rust-lang/goals#126] |
+| Tracking issue   | [rust-lang/goals#126](https://github.com/rust-lang/goals/issues/126) |
 | Zulip channel    | N/A                                |
+| Teams            | [compiler][], [libs][] |
+| Task owners      | ![Help wanted][], [Celina G. Val][], [Michael Tautschnig][] |
 ## Summary
 
 Finish the implementation of the contract attributes proposed in the compiler [MCP-759],
@@ -28,7 +30,7 @@ and also provide foundation for formal verification of the standard library impl
 Safety conditions are already well documented, and the Rust standard library is also instrumented using
 `check_library_ub` and `check_language_ub` in many different places for conditions that are checkable at runtime.
 
-The compiler team has also accepted @pnkfelix's proposal [MCP-759] to add experimental contracts attributes, and
+The compiler team has also accepted [Felix Klock][]'s proposal [MCP-759] to add experimental contracts attributes, and
 the initial implementation is currently [under review](https://github.com/rust-lang/rust/pull/128045).
 
 Finally, we have annotated and verified around 200 functions in the [verify-rust-std] fork with safety contracts using
@@ -64,7 +66,7 @@ unless users opt-in for contract runtime checks.
 
 ## Ownership and team asks
 
-**Owner:** @celinval and @tautschnig
+**Owner:** [Celina G. Val][] and [Michael Tautschnig][]
 
 | Task                         | Owner(s) or team(s) | Notes |
 |------------------------------|---------------------|-------|
@@ -74,8 +76,8 @@ unless users opt-in for contract runtime checks.
 
 | Task             | Owner(s) or team(s)  | Notes                                   |
 |------------------|----------------------|-----------------------------------------|
-| Author MCP       |                      | ![Complete][] Done already by @pnkfelix |
-| Implementation   | @celinval            | In progress.                            |
+| Author MCP       |                      | ![Complete][] Done already by [Felix Klock][] |
+| Implementation   | [Celina G. Val][]            | In progress.                            |
 | Standard reviews | ![Team][] [compiler] |                                         |
 | Design meeting   | ![Team][] [compiler] |                                         |
 
@@ -83,7 +85,7 @@ unless users opt-in for contract runtime checks.
 
 | Task                       | Owner(s) or team(s)    | Notes |
 |----------------------------|------------------------|-------|
-| Standard Library Contracts | @celinval, @tautschnig |       |
+| Standard Library Contracts | [Celina G. Val][], [Michael Tautschnig][] |       |
 | Writing new contracts      | ![Help wanted][]       |       |
 | Standard reviews           | ![Team][] [libs]       |       |
 ### Definitions
@@ -95,7 +97,19 @@ Definitions for terms used above:
 * *Design meeting* means holding a synchronous meeting to review a proposal and provide feedback (no decision expected).
 * *Standard reviews* refers to reviews for PRs against the repository; these PRs are not expected to be unduly large or complicated.
 
-## Frequently asked questions
 
 [verify-rust-std]: https://github.com/model-checking/verify-rust-std
 [MCP-759]: https://github.com/rust-lang/compiler-team/issues/759
+
+[Celina G. Val]: https://github.com/celinval
+[Felix Klock]: https://github.com/pnkfelix
+[Michael Tautschnig]: https://github.com/tautschnig
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[libs]: https://github.com/rust-lang/libs-team
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

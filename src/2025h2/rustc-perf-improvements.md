@@ -2,17 +2,19 @@
 
 | Metadata            |                                                          |
 | :--                 | :--                                                      |
-| Contact    | @Jamesbarford                                            |
-| Status              | Proposed                                                 |
+| Contact    | [James][]                                            |
+| Status              | Accepted                                                 |
 | Zulip channel       | [#goals/2025h1/rustc-perf-improvements][channel] |
-| Tracking issue      | [rust-lang/goals#275]                       |
-| [compiler] champion | @davidtwco                                               |
-| [infra] champion    | @kobzol                                                  |
+| Tracking issue      | [rust-lang/goals#275](https://github.com/rust-lang/goals/issues/275)                       |
+| [compiler] champion | [David Wood][]                                               |
+| [infra] champion    | [Jakub Beránek][]                                                  |
+| Teams            | [compiler][], [infra][] |
+| Task owners      | [James][], [Jakub Beránek][], [David Wood][] |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/478771-goals.2F2025h1.2Frustc-perf-improvements
 
-*This goal will be primarily worked on by @Jamesbarford, but @davidtwco or
-@Kobzol can always be contacted for updates.*
+*This goal will be primarily worked on by [James][], but [David Wood][] or
+[Jakub Beránek][] can always be contacted for updates.*
 
 ## Summary
 
@@ -81,12 +83,12 @@ further goals.
 | Task                                          | Owner(s) or team(s)    | Notes                                           |
 |-----------------------------------------------|------------------------|-------------------------------------------------|
 | Discussion and moral support                  | ![Team][] [infra]      |                                                 |
-| Improve rustc-perf implementation work        | @Jamesbarford, @Kobzol |                                                 |
+| Improve rustc-perf implementation work        | [James][], [Jakub Beránek][] |                                                 |
 | Standard reviews                              | ![Team][] [infra]      |                                                 |
 | Deploy to production                          | ![Team][] [infra]      | rustc-perf improvements, testing infrastructure |
-| Draft performance regression policy           | @davidtwco             |                                                 |
+| Draft performance regression policy           | [David Wood][]             |                                                 |
 | Policy decision                               | ![Team][] [compiler]   | Update performance regression policy            |
-| Inside Rust blog post announcing improvements | @Kobzol, @davidtwco    |                                                 |
+| Inside Rust blog post announcing improvements | [Jakub Beránek][], [David Wood][]    |                                                 |
 
 ### Definitions
 
@@ -130,3 +132,16 @@ Definitions for terms used above:
 ## Frequently asked questions
 
 None yet.
+
+
+[James]: https://github.com/Jamesbarford
+[Jakub Beránek]: https://github.com/Kobzol
+[David Wood]: https://github.com/davidtwco
+[Jakub Beránek]: https://github.com/kobzol
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[infra]: https://github.com/rust-lang/infra-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

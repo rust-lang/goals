@@ -2,7 +2,7 @@
 
 | Metadata         |                    |
 |:-----------------|--------------------|
-| Contact | @chorman0773       |
+| Contact | [Connor Horman][]       |
 | Status           | Not accepted           |
 | Zulip channel    | [#t-spec][channel] |
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/399173-t-spec
@@ -36,10 +36,21 @@ The integration of testing into the specification should:
 **Owner:** Connor Horman
 | Task                 | Owner(s) or team(s)                                    | Notes     |
 |----------------------|--------------------------------------------------------|-----------|
-| Author RFC           | @chorman0773                                           |           |
+| Author RFC           | [Connor Horman][]                                           |           |
 | RFC decision         | ![Team][] [spec][] [compiler][] [bootstrap][] [lang][] |           |
-| Move/Extract Tests   | @chorman0773                                           | As Needed |
+| Move/Extract Tests   | [Connor Horman][]                                           | As Needed |
 | Annotate Moved Tests |                                                        |           |
-| Author new tests     | @chorman0773                                           |           |
+| Author new tests     | [Connor Horman][]                                           |           |
 
-## Frequently asked questions
+
+
+[Connor Horman]: https://github.com/chorman0773
+
+
+[bootstrap]: https://github.com/rust-lang/rust
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[spec]: https://github.com/rust-lang/spec
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

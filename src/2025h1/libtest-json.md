@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @epage                             |
+| Contact   | [Ed Page][]                             |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#255] |
+| Tracking issue     | [rust-lang/goals#255](https://github.com/rust-lang/goals/issues/255) |
+| Teams            | [cargo][], [libs][], [testing-devex][] |
+| Task owners      | [Ed Page][] |
 
 ## Summary
 
@@ -25,10 +27,10 @@ this helped show [how much people have come to rely on programmatic output](http
 Cargo could also benefit from programmatic test output to improve user interactions, including
 - [Wanting to run test binaries in parallel](https://github.com/rust-lang/cargo/issues/5609), like `cargo nextest`
 - [Lack of summary across all binaries](https://github.com/rust-lang/cargo/issues/4324)
-- [Noisy test output](https://github.com/rust-lang/cargo/issues/2832) (see also [#5089](https://github.com/rust-lang/cargo/issues/5089))
-- [Confusing command-line interactions](https://github.com/rust-lang/cargo/issues/1983) (see also [#8903](https://github.com/rust-lang/cargo/issues/8903), [#10392](https://github.com/rust-lang/cargo/issues/10392))
+- [Noisy test output](https://github.com/rust-lang/cargo/issues/2832) (see also [#5089](https://github.com/rust-lang/rust/issues/5089)(https://github.com/rust-lang/cargo/issues/5089))
+- [Confusing command-line interactions](https://github.com/rust-lang/cargo/issues/1983) (see also [#8903](https://github.com/rust-lang/rust/issues/8903)(https://github.com/rust-lang/cargo/issues/8903), [#10392](https://github.com/rust-lang/rust/issues/10392)(https://github.com/rust-lang/cargo/issues/10392))
 - [Poor messaging when a filter doesn't match](https://github.com/rust-lang/cargo/issues/6151)
-- [Smarter test execution order](https://github.com/rust-lang/cargo/issues/6266) (see also [#8685](https://github.com/rust-lang/cargo/issues/8685), [#10673](https://github.com/rust-lang/cargo/issues/10673))
+- [Smarter test execution order](https://github.com/rust-lang/cargo/issues/6266) (see also [#8685](https://github.com/rust-lang/rust/issues/8685)(https://github.com/rust-lang/cargo/issues/8685), [#10673](https://github.com/rust-lang/rust/issues/10673)(https://github.com/rust-lang/cargo/issues/10673))
 - [JUnit output is incorrect when running multiple test binaries](https://github.com/rust-lang/rust/issues/85563)
 - [Lack of failure when test binaries exit unexpectedly](https://github.com/rust-lang/rust/issues/87323)
 
@@ -36,7 +38,6 @@ Most of that involves shifting responsibilities from the test harness to the tes
 - Allowing more powerful experiments with custom test runners (e.g. [`cargo nextest`](https://crates.io/crates/cargo-nextest)) as they'll have more information to operate on
 - Lowering the barrier for custom test harnesses (like [`libtest-mimic`](https://crates.io/crates/libtest-mimic)) as UI responsibilities are shifted to the test runner (`cargo test`)
 
-### The status quo
 
 ### The next 6 months
 
@@ -60,14 +61,13 @@ Most of that involves shifting responsibilities from the test harness to the tes
 
 ## Ownership and team asks
 
-*This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams. The table below shows some common sets of asks and work, but feel free to adjust it as needed. Every row in the table should either correspond to something done by a contributor or something asked of a team. For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. For things asked of teams, list ![Team][] and the name of the team. The things typically asked of teams are defined in the [Definitions](#definitions) section below.*
 
 | Task                              | Owner(s) or team(s)       | Notes |
 |-----------------------------------|---------------------------|-------|
 | Discussion and moral support      | ![Team][] [testing-devex], [cargo], [libs]     |       |
-| Prototype harness                 | @epage                    |       |
-| Prototype Cargo reporting support | @epage                    |       |
-| Write stabilization report        | @epage                    |       |
+| Prototype harness                 | [Ed Page][]                    |       |
+| Prototype Cargo reporting support | [Ed Page][]                    |       |
+| Write stabilization report        | [Ed Page][]                    |       |
 
 ### Definitions
 
@@ -88,4 +88,13 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
+[Ed Page]: https://github.com/epage
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[libs]: https://github.com/rust-lang/libs-team
+[testing-devex]: https://www.rust-lang.org/governance/teams
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

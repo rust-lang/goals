@@ -2,11 +2,13 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @m-ou-se                           |
+| Contact   | [Mara Bos][]                           |
 | Status             | Accepted                           |
 | Flagship         | Yes                                |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#263] |
+| Tracking issue     | [rust-lang/goals#263](https://github.com/rust-lang/goals/issues/263) |
+| Teams            | [leadership-council][] |
+| Task owners      | *all participants*, *every project member*, *project members*, *team leads* (or delegate), [Mara Bos][], Planning team, Rust Foundation, [RustNL], [RustNL] and moderator team, [leadership-council] |
 
 ## Summary
 
@@ -62,10 +64,10 @@ Repeating an event tends to be much easier than organising one from scratch.
 | Book the venue                            | [RustNL]                       | ![Complete][]                                                     |
 | Catering / snacks / food / drinks         | [RustNL]                       | ![Complete][]                                                     |
 | [Register] for the Rust All-Hands 2025    | *every project member*         | Majority already signed up!                                       |
-| Send out conformations/tickets            | @m-ou-se                       |                                                                   |
-| Send out detailed information             | @m-ou-se                       |                                                                   |
-| Answer logistical questions               | @m-ou-se                       |                                                                   |
-| Interface between project and RustNL      | @m-ou-se                       |                                                                   |
+| Send out conformations/tickets            | [Mara Bos][]                       |                                                                   |
+| Send out detailed information             | [Mara Bos][]                       |                                                                   |
+| Answer logistical questions               | [Mara Bos][]                       |                                                                   |
+| Interface between project and RustNL      | [Mara Bos][]                       |                                                                   |
 | Make hotel reservations                   | [RustNL]                       | In progress                                                       |
 | Book hotel                                | *all participants*             | RustNL will provide suggestions                                   |
 | Book travel                               | *all participants*             |                                                                   |
@@ -97,8 +99,8 @@ Repeating an event tends to be much easier than organising one from scratch.
 
 | Task                    | Owner(s) or team(s) | Notes                                                               |
 |-------------------------|---------------------|---------------------------------------------------------------------|
-| Organisation            | @m-ou-se, [RustNL]  | An optional day without an agenda, with space for social activities |
-| Acquire gifts (secret!) | @m-ou-se            | ![Complete][]                                                       |
+| Organisation            | [Mara Bos][], [RustNL]  | An optional day without an agenda, with space for social activities |
+| Acquire gifts (secret!) | [Mara Bos][]            | ![Complete][]                                                       |
 
 [RustNL]: https://rustweek.org/about/
 [Register]: https://docs.google.com/forms/d/e/1FAIpQLSeeoEsZGLGokSK0Gn8GVRHhM23KgbwKsp67oxi79KfdsbipkQ/viewform
@@ -111,22 +113,32 @@ Me too!
 
 ### How will we schedule meetings?
 
-@jackh726 asked:
+[Jack Huey][] asked:
 
 >  The key challenge here is going to be scheduling meetings for teams with overlapping membership. Likely it'll probably make sense to stagger team meetings such that there are blocks of time with very few overlaps of "official" meetings (with the acknowledgement that maybe that means during those times the parallelism goes down).
 
-@m-ou-se answered:
+[Mara Bos][] answered:
 
 > Yeah that's part of the reason for a "Planning team" to "Coordinate the overall process". Hopefully we can make the draft agendas public early so teams can work together directly to align their plans a bit. It's going to be a fun puzzle though. ^^
 
 ### Who can attend?
 
-@jackh726 asked:
+[Jack Huey][] asked:
 
 > One thing I haven't seen listed is who other than the Project is/may attend? From what I remember, there is a separate space available - it would be really good to have an actual list for that, which is available to Project members, since people may be interested in chatting/coordinating.
 
-@m-ou-se answered:
+[Mara Bos][] answered:
 
 > There will be an unconference at the same venue that will host groups like the embedded working group, Rust for Linux, Bevy maintainers, UI/App developers, and a few other groups. That part is handled by RustNL as a mostly separate event, that just happens to take place in the same location.
 >
 > RustNL will of course share which groups that will be once they confirm, so we can coordinate potential collaboration with these groups. But from a organisation (and funding) perspective, we treat the all-hands and the unconference as mostly separate events, which is why I didn't include it in the project goal.
+
+[Jack Huey]: https://github.com/jackh726
+[Mara Bos]: https://github.com/m-ou-se
+
+
+[leadership-council]: https://github.com/rust-lang/leadership-council
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

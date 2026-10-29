@@ -2,11 +2,13 @@
 
 | Metadata         |                                                                                  |
 |:-----------------|----------------------------------------------------------------------------------|
-| Contact | @nikomatsakis                                                                    |
-| Status           | Proposed                                                                         |
-| Tracking issue   | [rust-lang/goals#122]                                               |
+| Contact | [Niko Matsakis][]                                                                    |
+| Status           | Accepted                                                                         |
+| Tracking issue   | [rust-lang/goals#122](https://github.com/rust-lang/goals/issues/122)                                               |
 | Zulip channel    | N/A (an existing stream can be re-used or new streams can be created on request) |
-| [types] champion | @nikomatsakis |
+| [types] champion | [Niko Matsakis][] |
+| Teams            | [types][] |
+| Task owners      | [Niko Matsakis][], [tiif][] |
 
 ## Summary
 
@@ -59,7 +61,6 @@ The goal of a-mir-formality is to be a step in between a high-level, mathematica
 * **Capture what's essential.** a-mir-formality doesn't need to cover every detail of Rust but it should capture the ones that are important when reasoning about soundness and safety or the type system.
 * **The compiler should be a sound, but incomplete version of a-mir-formality.** Given some program P that falls within the scope of what a-mir-formality models, if the compiler accepts P, then a-mir-formality should accept P. But there may be some programs that the compiler refuses to accept because of implementation limitations that a-mir-formality would accept because it is willing to (for example) explore a larger search space.
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
@@ -67,12 +68,12 @@ This section outlines the work to be done and the specific asks from Rust teams.
 
 | Task                                      | Owner(s) or team(s)                | Notes |
 |-------------------------------------------|-----------------------------------|-------|
-| Implementation of MiniRust integration    | @tiif                             | Extending a-mir-formality to represent function bodies as MiniRust programs |
-| Implementation of MIR type checker        | @tiif                             | Creating a type checker based on the compiler's MIR type checker |
-| Implementation of Polonius Alpha model    | @tiif                             | Modeling key parts of the Polonius Alpha proposal |
+| Implementation of MiniRust integration    | [tiif][]                             | Extending a-mir-formality to represent function bodies as MiniRust programs |
+| Implementation of MIR type checker        | [tiif][]                             | Creating a type checker based on the compiler's MIR type checker |
+| Implementation of Polonius Alpha model    | [tiif][]                             | Modeling key parts of the Polonius Alpha proposal |
 | Standard reviews                          | ![Team][] [types]                 | Help familiarize more people with the a-mir-formality setup through PR reviews |
-| Dedicated reviewer                        | ![Team][] [types]                 | Assign specific reviewers for Polonius Alpha model implementation (@lqd) |
-| Mentorship                                | @nikomatsakis                     | Providing guidance and mentorship for the implementation work |
+| Dedicated reviewer                        | ![Team][] [types]                 | Assign specific reviewers for Polonius Alpha model implementation ([Rémy Rakic][]) |
+| Mentorship                                | [Niko Matsakis][]                     | Providing guidance and mentorship for the implementation work |
 
 ### Definitions
 
@@ -90,3 +91,14 @@ a-mir-formality is a formal model of Rust's type system, available at [github.co
 ### What is MiniRust?
 
 MiniRust is a model of the behavior of a Rust program when executed ("operational semantics") and provides rules for what constitutes undefined behavior. Integrating a-mir-formality with MiniRust will allow us to verify that programs that pass the type check don't cause undefined behavior when executed.
+
+
+[Rémy Rakic]: https://github.com/lqd
+[Niko Matsakis]: https://github.com/nikomatsakis
+[tiif]: https://github.com/tiif
+
+
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

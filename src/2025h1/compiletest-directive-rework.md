@@ -2,14 +2,15 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @jieyouxu                          |
+| Contact   | [Jieyou Xu][]                          |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#259] |
+| Tracking issue     | [rust-lang/goals#259](https://github.com/rust-lang/goals/issues/259) |
+| Teams            | [bootstrap][], [compiler][], [rustdoc][] |
+| Task owners      | [Jieyou Xu][] |
 
 ## Summary
 
-*Short description of what you will do over the next 6 months.*
 
 Rework [`compiletest`]'s directive handling to make it more maintainable, have better UX for
 compiler contributors, and fix some long-standing issues.
@@ -78,17 +79,8 @@ For directive handling *specifically*, it should mean that:
 
 ## Ownership and team asks
 
-**Owner:** [@jieyouxu]
+**Owner:** [Jieyou Xu][]
 
-<!--
-*This section defines the specific work items that are planned and who is expected to do them. It
-should also include what will be needed from Rust teams. The table below shows some common sets of
-asks and work, but feel free to adjust it as needed. Every row in the table should either correspond
-to something done by a contributor or something asked of a team. For items done by a contributor,
-list the contributor, or ![Help wanted][] if you don't yet know who will do it. For things asked of
-teams, list ![Team][] and the name of the team. The things typically asked of teams are defined in
-the [Definitions](#definitions) section below.*
--->
 
 Note that [`compiletest`] is (in theory) currently co-maintained by both t-bootstrap and t-compiler,
 but AFAIK is (in practice) currently not really actively maintained by anyone else. The following
@@ -98,10 +90,10 @@ and [bootstrap] for implementation review.
 | Task                                                 | Owner(s) or team(s)                          | Notes                                                                                          |
 |------------------------------------------------------|----------------------------------------------|------------------------------------------------------------------------------------------------|
 | Discussion and moral support                         | ![Team][] [bootstrap], [compiler], [rustdoc] | including consultations for desired test behaviors and testing infra consumers                 |
-| Experimental prototype implementation[^1]            | @jieyouxu                                    | to see how approaches look like and gain experience/feedback                                   |
-| [`compiletest`] changes w/ experience from prototype | @jieyouxu                                    |                                                                                                |
+| Experimental prototype implementation[^1]            | [Jieyou Xu][]                                    | to see how approaches look like and gain experience/feedback                                   |
+| [`compiletest`] changes w/ experience from prototype | [Jieyou Xu][]                                    |                                                                                                |
 | Standard reviews                                     | ![Team][] [bootstrap], [compiler]            | Probably mostly [bootstrap] or whoever is more interested in reviewing [`compiletest`] changes |
-| Inside Rust blog post for project outcome            | @jieyouxu                                    |                                                                                                |
+| Inside Rust blog post for project outcome            | [Jieyou Xu][]                                    |                                                                                                |
 
 [^1]: I want to start with an out-of-tree experimental prototype to see how the pieces are fit
     together to make it easier to rapidly iterate and receive feedback without having to mess with
@@ -130,14 +122,15 @@ Definitions for terms used above:
 
 TODO: pending during project discussions
 
-<!--
-### What do I do with this space?
 
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the
-design axioms in the order that you did? It's also a good place to put the answers to any questions
-that come up during discussion. The expectation is that this FAQ section will grow as the goal is
-discussed and eventually should contain a complete summary of the points raised along the way.*
--->
-
-[@jieyouxu]: https://github.com/jieyouxu
 [`compiletest`]: https://github.com/rust-lang/rust/tree/master/src/tools/compiletest
+
+[Jieyou Xu]: https://github.com/jieyouxu
+
+
+[bootstrap]: https://github.com/rust-lang/rust
+[compiler]: http://github.com/rust-lang/compiler-team
+[rustdoc]: https://github.com/rust-lang/rust
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

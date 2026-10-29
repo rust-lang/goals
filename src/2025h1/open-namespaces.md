@@ -1,11 +1,13 @@
 # Implement Open API Namespace Support
 | Metadata         |                                    |
 |:-----------------|:-----------------------------------|
-| Contact | @epage                             |
+| Contact | [Ed Page][]                             |
 | Status           | Accepted                           |
 | Needs            | Contributor                        |
 | Zulip channel    | N/A                                |
-| Tracking issue   | [rust-lang/goals#256] |
+| Tracking issue   | [rust-lang/goals#256](https://github.com/rust-lang/goals/issues/256) |
+| Teams            | [cargo][], [compiler][] |
+| Task owners      | [b-naber][], [Ed Page][] |
 
 ## Summary
 
@@ -27,17 +29,14 @@ There is a crates-io prototype for a previous iteration of RFC 3243 but that cod
 
 Implement at least Cargo and compiler support for this to be experimented with and allow crates-io work.
 
-### The "shiny future" we are working towards
-
-## Design axioms
 
 ## Ownership and team asks
 
 | Task                                | Owner(s) or team(s)           | Notes |
 |-------------------------------------|-------------------------------|-------|
 | Discussion and moral support        | ![Team][] [cargo], [compiler] |       |
-| Compiler implementation             | @b-naber                      |       |
-| Work through lingering cargo issues | @epage, @b-naber              |       |
+| Compiler implementation             | [b-naber][]                      |       |
+| Work through lingering cargo issues | [Ed Page][], [b-naber][]              |       |
 
 ### Definitions
 
@@ -58,4 +57,13 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
+[b-naber]: https://github.com/b-naber
+[Ed Page]: https://github.com/epage
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[compiler]: http://github.com/rust-lang/compiler-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

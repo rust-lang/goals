@@ -2,14 +2,16 @@
 
 | Metadata         |                                                                                  |
 | :--------------- | -------------------------------------------------------------------------------- |
-| Contact | @epage                                                                           |
-| Status           | Proposed                                                                         |
+| Contact | [Ed Page][]                                                                           |
+| Status           | Accepted                                                                         |
 | Flagship         | Higher-level Rust                                                                |
-| Tracking issue   | [rust-lang/goals#119]                                               |
+| Tracking issue   | [rust-lang/goals#119](https://github.com/rust-lang/goals/issues/119)                                               |
 | Zulip channel    | N/A (an existing stream can be re-used or new streams can be created on request) |
-| [cargo] champion | @epage |
-| [lang] champion | @joshtriplett |
-| [lang-docs] champion | @joshtriplett |
+| [cargo] champion | [Ed Page][] |
+| [lang] champion | [Josh Triplett][] |
+| [lang-docs] champion | [Josh Triplett][] |
+| Teams            | [cargo][], [compiler][], [lang][], [lang-docs][] |
+| Task owners      | [Ed Page][] |
 
 ## Summary
 
@@ -39,15 +41,14 @@ script in the path that calls `cargo run --manifest-path ...`).
 
 Cargo and basic rustc support is already implemented on nightly.
 The goal is to finalize things within the rust repo and stabilize.
-With [RFC #3502] and [RFC #3503] approved, the next steps are being tracked in [rust-lang/cargo#12207] and [rust-lang/rust#136889](https://github.com/rust-lang/rust/issues/136889).
+With [RFC #3502](https://github.com/rust-lang/rfcs/pull/3502) and [RFC #3503](https://github.com/rust-lang/rfcs/pull/3503) approved, the next steps are being tracked in [rust-lang/cargo#12207](https://github.com/rust-lang/cargo/issues/12207) and [rust-lang/rust#136889](https://github.com/rust-lang/rust/issues/136889)(https://github.com/rust-lang/rust/issues/136889).
 
 At a high-level, this is
 - rustfmt gracefully handling the presence of a frontmatter
 - r-a gracefully handling the presence of a frontmatter
-- Fix a known bug in rustc's lexer ([rust-lang/rust#141367](https://github.com/rust-lang/rust/issues/141367)).
+- Fix a known bug in rustc's lexer ([rust-lang/rust#141367](https://github.com/rust-lang/rust/issues/141367)(https://github.com/rust-lang/rust/issues/141367)).
 - Improve error messages in Cargo
 
-### The "shiny future" we are working towards
 
 ## Design axioms
 
@@ -62,27 +63,27 @@ Tracking issue [cargo#12207](https://github.com/rust-lang/cargo/issues/12207):
 | Task                         | Owner(s) or team(s)           | Notes |
 | ---------------------------- | ----------------------------- | ----- |
 | Discussion and moral support | ![Team][] [cargo], [compiler] |       |
-| Ensure Cargo implementation  | @epage                        |       |
+| Ensure Cargo implementation  | [Ed Page][]                        |       |
 
 ### Implement language feature `frontmatter`
 
-Tracking issue [#136889](https://github.com/rust-lang/rust/issues/136889):
+Tracking issue [#136889](https://github.com/rust-lang/rust/issues/136889)(https://github.com/rust-lang/rust/issues/136889):
 
 | Task                              | Owner(s) or team(s)  | Notes         |
 | --------------------------------- | -------------------- | ------------- |
-| Rust-analyzer implementation      | @epage               |               |
-| rustfmt implementation            | @epage               |               |
+| Rust-analyzer implementation      | [Ed Page][]               |               |
+| rustfmt implementation            | [Ed Page][]               |               |
 | Standard reviews                  | ![Team][] [compiler] |               |
-| Author call for testing blog post | @epage               |               |
+| Author call for testing blog post | [Ed Page][]               |               |
 
 ### Stabilize language feature `frontmatter`
 
 | Task                        | Owner(s) or team(s)   | Notes         |
 | --------------------------- | --------------------- | ------------- |
-| Author Reference PR         | @epage                |               |
-| Review/revise Reference PR  | ![Team][] [lang-docs] | @ehuss        |
-| Author stabilization report | @epage                |               |
-| Author stabilization PR     | @epage                |               |
+| Author Reference PR         | [Ed Page][]                |               |
+| Review/revise Reference PR  | ![Team][] [lang-docs] | [Eric Huss][]        |
+| Author stabilization report | [Ed Page][]                |               |
+| Author stabilization PR     | [Ed Page][]                |               |
 | Stabilization decision      | ![Team][] [lang]      |               |
 
 ### Definitions
@@ -104,4 +105,17 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
+
+[Eric Huss]: https://github.com/ehuss
+[Ed Page]: https://github.com/epage
+[Josh Triplett]: https://github.com/joshtriplett
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[lang-docs]: https://www.rust-lang.org/governance/teams
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

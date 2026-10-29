@@ -2,10 +2,12 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @epage                           |
+| Contact | [Ed Page][]                           |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#119] |
+| Tracking issue | [rust-lang/goals#119](https://github.com/rust-lang/goals/issues/119) |
 | Zulip channel  | N/A                                |
+| Teams            | [cargo][], [lang][] |
+| Task owners      | [Ed Page][] |
 
 ## Summary
 
@@ -35,14 +37,12 @@ script in the path that calls `cargo run --manifest-path ...`).
 
 The support is already implemented on nightly.
 The goal is to stabilize support.
-With [RFC #3502] and [RFC #3503] approved, the next steps are being tracked in [rust-lang/cargo#12207].
+With [RFC #3502](https://github.com/rust-lang/rfcs/pull/3502) and [RFC #3503](https://github.com/rust-lang/rfcs/pull/3503) approved, the next steps are being tracked in [rust-lang/cargo#12207](https://github.com/rust-lang/cargo/issues/12207).
 
 At a high-level, this is
 - Add support to the compiler for the frontmatter syntax
 - Add support in Cargo for scripts as a "source"
 - Polish
-
-### The "shiny future" we are working towards
 
 ## Design axioms
 
@@ -50,24 +50,21 @@ At a high-level, this is
 - A script with a couple of dependencies should feel pleasant to develop without copy/pasting or scaffolding generators.
 - We don't need to support everything that exists today because we have multi-file packages.
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
 **Owner:** epage
 
-This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams.
-
-* Subgoal:
-    * Describe the work to be done and use `↳` to mark "subitems".
-* Owner(s) or team(s):
-    * List the owner for this item (who will do the work) or ![Help wanted][] if an owner is needed.
-    * If the item is a "team ask" (i.e., approve an RFC), put ![Team][] and the team name(s).
-* Status:
-    * List ![Help wanted][] if there is an owner but they need support, for example funding.
-    * Other needs (e.g., complete, in FCP, etc) are also fine.
-
 | Task                   | Owner(s) or team(s)      | Notes |
 | ---------------------- | ------------------------ | ----- |
-| Implementation         | @epage                   |       |
+| Implementation         | [Ed Page][]                   |       |
 | Stabilization decision | ![Team][] [lang] [cargo] |       |
+
+[Ed Page]: https://github.com/epage
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

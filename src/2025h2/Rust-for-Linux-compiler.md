@@ -2,11 +2,13 @@
 
 | Metadata            |                                                                              |
 | :--                 | :--                                                                          |
-| Contact    | @tomassedovic                                                                |
-| Status              | Proposed                                                                     |
-| Tracking issue      | [rust-lang/goals#407]                                           |
+| Contact    | [Tomáš Šedovič][]                                                                |
+| Status              | Accepted                                                                     |
+| Tracking issue      | [rust-lang/goals#407](https://github.com/rust-lang/goals/issues/407)                                           |
 | Zulip channel       | [#t-compiler][channel-t-compiler], [#rust-for-linux][channel-rust-for-linux] |
-| [compiler] champion | @WesleyWiser                                                                 |
+| [compiler] champion | [Wesley Wiser][]                                                                 |
+| Teams            | [compiler][] |
+| Task owners      | (depending on the flag) |
 
 [channel-t-compiler]: https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler
 [channel-rust-for-linux]: https://rust-lang.zulipchat.com/#narrow/channel/425075-rust-for-linux
@@ -94,4 +96,13 @@ Which flags get finished and stabilized depends on bandwidth and other constrain
 | Author stabilization PR      | (depending on the flag) |       |
 | Stabilization decision       | ![Team][] [compiler]    |       |
 
-## Frequently asked questions
+
+
+[Wesley Wiser]: https://github.com/WesleyWiser
+[Tomáš Šedovič]: https://github.com/tomassedovic
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

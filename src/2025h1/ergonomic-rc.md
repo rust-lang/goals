@@ -2,10 +2,12 @@
 
 | Metadata         |                                    |
 | :--------------- | ---------------------------------- |
-| Contact | @spastorino                        |
+| Contact | [Santiago Pastorino][]                        |
 | Status           | Accepted                           |
-| Tracking issue   | [rust-lang/goals#107] |
+| Tracking issue   | [rust-lang/goals#107](https://github.com/rust-lang/goals/issues/107) |
 | Zulip channel    | N/A                                |
+| Teams            | [lang][] |
+| Task owners      | [Josh Triplett][], [Niko Matsakis][], [Santiago Pastorino][] |
 ## Summary
 
 * Deliver a nightly implementation of the experimental `use` syntax for ergonomic ref-counting.
@@ -76,16 +78,15 @@ We don't have consensus around a full set of "design axioms" for this design, bu
 * Some code will want the ability to precisely track reference count increments.
 * The design should allow user-defined types to "opt-in" to the lightweight cloning behavior.
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
 | Task                         | Owner(s) or team(s) | Notes         |
 | ---------------------------- | ------------------- | ------------- |
-| Implementation               | @spastorino         |               |
-| Reviews                      | @nikomatsakis       |               |
+| Implementation               | [Santiago Pastorino][]         |               |
+| Reviews                      | [Niko Matsakis][]       |               |
 | Discussion and moral support | ![Team][] [lang]    |               |
-| Author RFC                   | @joshtriplett       | ![Complete][] |
+| Author RFC                   | [Josh Triplett][]       | ![Complete][] |
 
 ### Definitions
 
@@ -109,3 +110,14 @@ Definitions for terms used above:
 ## Frequently asked questions
 
 None.
+
+[Josh Triplett]: https://github.com/joshtriplett
+[Niko Matsakis]: https://github.com/nikomatsakis
+[Santiago Pastorino]: https://github.com/spastorino
+
+
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

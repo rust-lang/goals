@@ -39,6 +39,12 @@ enable = true
 level = 0
 
 [output.html.redirect]
+"/2024h2/goals.html" = "index.html"
+"/2024h2/not_accepted.html" = "index.html"
+"/2025h1/goals.html" = "index.html"
+"/2025h1/not_accepted.html" = "index.html"
+"/2025h2/goals.html" = "index.html"
+"/2025h2/not_accepted.html" = "index.html"
 "/2024h2/async_fn_everywhere.html" = "async.html"
 "/2024h2/slate.html" = "index.html"
 "/2024h2/orphaned.html" = "accepted.html"
@@ -47,7 +53,7 @@ level = 0
 "/2024h2/flagship.html" = "goals.html"
 "/2026/reference.html" = "goals.html"
 "/introduction.html" = "index.html"
-"/about/provisional_goals.html" = "about/invited_goals.html"
+"/about/provisional_goals.html" = "invited_goals.html"
 "/2026/reflection-and-comptime.html" = "min-type-reflection.html"
 
 [output.markdown]

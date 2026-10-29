@@ -2,13 +2,15 @@
 
 | Metadata         |                                    |
 | :--------------- | ---------------------------------- |
-| Contact | @nikomatsakis                      |
-| Status           | Proposed                           |
+| Contact | [Niko Matsakis][]                      |
+| Status           | Accepted                           |
 | Flagship         | Higher-level Rust                  |
-| Tracking issue   | [rust-lang/goals#107] |
+| Tracking issue   | [rust-lang/goals#107](https://github.com/rust-lang/goals/issues/107) |
 | Zulip channel    | N/A                                |
-| [compiler] champion | @spastorino |
-| [lang] champion | @nikomatsakis |
+| [compiler] champion | [Santiago Pastorino][] |
+| [lang] champion | [Niko Matsakis][] |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [Niko Matsakis][], [Santiago Pastorino][] |
 
 ## Summary
 
@@ -146,8 +148,8 @@ The design axioms for this alternative RFC are as follows:
 
 | Task                             | Owner(s) or team(s)  | Notes                                                      |
 | -------------------------------- | -------------------- | ---------------------------------------------------------- |
-| Author alternative RFC           | @nikomatsakis        | Seamlessly integrated approach                             |
-| Complete seamless implementation | @spastorino          | Make `x` equivalent to `x.use` with optional linting       |
+| Author alternative RFC           | [Niko Matsakis][]        | Seamlessly integrated approach                             |
+| Complete seamless implementation | [Santiago Pastorino][]          | Make `x` equivalent to `x.use` with optional linting       |
 | Standard reviews                 | ![Team][] [compiler] |                                                            |
 | Design meeting                   | ![Team][] [lang]     | Two meetings to evaluate both approaches                   |
 | RFC decision                     | ![Team][] [lang]     | Choose between maximally additive vs seamlessly integrated |
@@ -209,3 +211,14 @@ Once the lang team chooses a direction, subsequent work can focus on refinement,
 ### What is the relationship to the 2025H1 ergonomic ref-counting goal?
 
 This goal builds on the 2025H1 implementation work and the feedback from the RFC. The current implementation already includes most of the infrastructure needed for both approaches - the remaining technical work is primarily about completing the seamless integration option.
+
+
+[Niko Matsakis]: https://github.com/nikomatsakis
+[Santiago Pastorino]: https://github.com/spastorino
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

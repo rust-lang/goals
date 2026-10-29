@@ -2,14 +2,16 @@
 
 | Metadata             |                                    |
 |:---------------------|:-----------------------------------|
-| Contact     | @epage                             |
-| Status               | Proposed                           |
+| Contact     | [Ed Page][]                             |
+| Status               | Accepted                           |
 | Needs                | Contributor                        |
 | Zulip channel        | N/A                                |
-| Tracking issue       | [rust-lang/goals#256] |
-| [cargo] champion     | @epage                             |
-| [compiler] champion  | @b-naber                           |
-| [crates-io] champion | @carols10cents                     |
+| Tracking issue       | [rust-lang/goals#256](https://github.com/rust-lang/goals/issues/256) |
+| [cargo] champion     | [Ed Page][]                             |
+| [compiler] champion  | [b-naber][]                           |
+| [crates-io] champion | [Carol Nichols][]                     |
+| Teams            | [cargo][], [compiler][], [crates-io][] |
+| Task owners      | [b-naber][], [Ed Page][] |
 
 ## Summary
 
@@ -32,17 +34,14 @@ This covers multiple teams and needs a lot of coordination to balance the needs 
 - Implement Cargo and compiler support for this to be experimented with and allow crates-io work.
 - Understand what changes are needed for crates.io support, and what it will take to implement these.
 
-### The "shiny future" we are working towards
-
-## Design axioms
 
 ## Ownership and team asks
 
 | Task                                | Owner(s) or team(s)           | Notes |
 |-------------------------------------|-------------------------------|-------|
 | Discussion and moral support        | ![Team][] [cargo], [compiler], [crates-io] |       |
-| Compiler implementation             | @b-naber                      |       |
-| Work through lingering cargo issues | @epage, @b-naber              |       |
+| Compiler implementation             | [b-naber][]                      |       |
+| Work through lingering cargo issues | [Ed Page][], [b-naber][]              |       |
 
 ### Definitions
 
@@ -63,4 +62,16 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
+
+[b-naber]: https://github.com/b-naber
+[Carol Nichols]: https://github.com/carols10cents
+[Ed Page]: https://github.com/epage
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[compiler]: http://github.com/rust-lang/compiler-team
+[crates-io]: https://github.com/rust-lang/crates.io
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

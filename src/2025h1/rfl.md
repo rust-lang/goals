@@ -3,11 +3,13 @@
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
 | Short title      | Rust-for-Linux                     |
-| Contact | @nikomatsakis                      |
+| Contact | [Niko Matsakis][]                      |
 | Status           | Accepted                           |
 | Flagship         | Yes                                |
-| Tracking issue   | [rust-lang/goals#116] |
+| Tracking issue   | [rust-lang/goals#116](https://github.com/rust-lang/goals/issues/116) |
 | Zulip channel    | [#rust-for-linux][channel]         |
+| Teams            | [cargo][], [clippy][], [compiler][], [rustdoc][] |
+| Task owners      | ![Help Wanted][], [Alice Ryhl][], [Niko Matsakis][] |
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/425075-rust-for-linux/
 ## Summary
 
@@ -29,8 +31,6 @@ Integrating Rust into the Linux kernel means that Rust must be able to interoper
 This interop requires Rust to expose low-level capabilities that don't currently have stable interfaces.
 
 [RFL]: https://rust-for-linux.com/
-[pinned-init]: https://rust-for-linux.com/pinned-init
-[arclk]: https://rust-for-linux.com/arc-in-the-linux-kernel
 
 The Rust side of the kernel needs to support [a range of compiler versions][RFL-Rust-version-policy], just like the C side does. For instance, distributions wish to be able to build a range of kernel sources with the same compiler, rather than having to select a particular toolchain for a particular kernel version. Thus RFL is already declaring an MSRV. Because unstable features have no kind of reliability guarantee, this in turn means that it is a priority to remove the dependency on unstable features so that Linux can be built with future Rust compilers without major changes on the kernel side.
 
@@ -65,7 +65,7 @@ We also began work on tooling stabilization with an [RFC proposing an approach t
 
 Over the next six months our goal is to stabilize the major bits of tooling used by the Rust for Linux project. Some of these work items are complex enough to be tracked independently as their own project goals, in which case they are linked.
 
-* implementing [RFC #3716] to allow stabilizing ABI-modifying compiler flags to control code generation, sanitizer integration, and so forth
+* implementing [RFC #3716](https://github.com/rust-lang/rfcs/pull/3716) to allow stabilizing ABI-modifying compiler flags to control code generation, sanitizer integration, and so forth
 * the ability to extract dependency info and to configure no-std without requiring it in the source file:
     * currently using `-Zbinary_dep_depinfo=y` and `-Zcrate-attr`
 * stable rustdoc features allowing the RFL project to extract and customize rustdoc tests (`--extract-doctests`);
@@ -96,7 +96,7 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 | Task                         | Owner(s) or team(s)                          | Notes |
 |------------------------------|----------------------------------------------|-------|
 | Discussion and moral support | ![Team][] [compiler][] [rustdoc][] [cargo][] |       |
-| Overall program management   | @nikomatsakis                                |       |
+| Overall program management   | [Niko Matsakis][]                                |       |
 
 ### ABI-modifying compiler flags
 
@@ -104,8 +104,8 @@ Goal: stabilizing various ABI-modifying flags such as `-Zbranch-protection` and 
 
 | Task                   | Owner(s) or team(s)    | Notes                                                   |
 |------------------------|------------------------|---------------------------------------------------------|
-| Author RFC             | @darksonn              | ![Completed][]                                          |
-| RFC decision           | ![Team][] [compiler][] | [RFC #3716], currently in PFCP                          |
+| Author RFC             | [Alice Ryhl][]              | ![Completed][]                                          |
+| RFC decision           | ![Team][] [compiler][] | [RFC #3716](https://github.com/rust-lang/rfcs/pull/3716), currently in PFCP                          |
 | Implementation         | ![Help Wanted][]       | For each flag, need to move flags from `-Z` to `-C` etc |
 | Standard reviews       | ![Team][] [compiler]   |                                                         |
 | Stabilization decision | ![Team][] [compiler][] | For each of the relevant compiler flags                 |
@@ -154,7 +154,7 @@ See [build-std](./build-std.md) goal.
 
 ### What kind of compiler flags will Rust-for-Linux need?
 
-Implementing [RFC #3716], coupled with a [blessed way to build std](./build-std.md), will allow the full use of flags that modify the ABI. We will need to ultimately stabilize the full set of flags used by RFL, which include at least the following:
+Implementing [RFC #3716](https://github.com/rust-lang/rfcs/pull/3716), coupled with a [blessed way to build std](./build-std.md), will allow the full use of flags that modify the ABI. We will need to ultimately stabilize the full set of flags used by RFL, which include at least the following:
 
 * arm64: `-Zbranch-protection`, `-Zfixed-x18`, `-Zuse-sync-unwind`.
 * x86: `-Zcf-protection`, `-Zfunction-return`, `-Zno-jump-tables`, `-Zpatchable-function-entry`, retpoline (`+retpoline-external-thunk,+retpoline-indirect-branches,+retpoline-indirect-calls`), SLS (`+harden-sls-ijmp,+harden-sls-ret`).
@@ -162,4 +162,17 @@ Implementing [RFC #3716], coupled with a [blessed way to build std](./build-std.
 * LoongArch: `-Zdirect-access-external-data`.
 * production sanitizer flags: `-Zsanitizer=shadow-call-stack`, `-Zsanitizer=kcfi`, `-Zsanitizer-cfi-normalize-integer`.
 
-Stabilization decisions for each flag will be made independently. We will likely take a future goal to drive some percentage of them to stabilization once [RFC #3716] is implemented.
+Stabilization decisions for each flag will be made independently. We will likely take a future goal to drive some percentage of them to stabilization once [RFC #3716](https://github.com/rust-lang/rfcs/pull/3716) is implemented.
+
+[Alice Ryhl]: https://github.com/darksonn
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[clippy]: https://github.com/rust-lang/rust-clippy
+[compiler]: http://github.com/rust-lang/compiler-team
+[rustdoc]: https://github.com/rust-lang/rust
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

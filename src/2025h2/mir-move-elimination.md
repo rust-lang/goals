@@ -2,11 +2,13 @@
 
 | Metadata         |                                                                                  |
 | :--              | :--                                                                              |
-| Contact | @Amanieu                                                                         |
-| Status           | Proposed                                                                         |
-| Tracking issue   | [rust-lang/goals#396]                                               |
+| Contact | [Amanieu d'Antras][]                                                                         |
+| Status           | Accepted                                                                         |
+| Tracking issue   | [rust-lang/goals#396](https://github.com/rust-lang/goals/issues/396)                                               |
 | Zulip channel    | N/A (an existing stream can be re-used or new streams can be created on request) |
-| [lang] champion  | @Amanieu                                                                         |
+| [lang] champion  | [Amanieu d'Antras][]                                                                         |
+| Teams            | [compiler][], [lang][], [opsem][], [wg-mir-opt][] |
+| Task owners      | [Amanieu d'Antras][] |
 
 
 ## Summary
@@ -53,7 +55,6 @@ In `example1`, our current MIR semantics forbid `a` and `b` from being at the sa
 
 There have been some [initial discussions] about MIR semantics that would allow such moves to be optimized away, but this needs to be further developed into a fully-fleshed proposal. The basic idea is that, when moving a place, the portion of the allocation covered by that place is freed, which allows another allocation to take its place. This then allows for a MIR optimization that unifies 2 move-connected locals whose live range doesn't overlap into a single local. See the Zulip thread for a further expansion of this to support partial moves as well.
 
-[initial discussion]: https://rust-lang.zulipchat.com/#narrow/channel/136281-t-opsem/topic/Opsem.20changes.20to.20support.20more.20aggressive.20move.20optimization/with/523980889
 
 The primary goal for the next 6 months is to nail down the new semantics for MIR that will enable move elimination and write and RFC proposing these new semantics. This will primarily involve the language team (specifically the opsem team), but also the compiler team to evaluate the impact of the changes to MIR on the existing MIR optimization framework.
 
@@ -83,10 +84,10 @@ The end goal of this proposal is to be able to soundly perform move elimination 
 | Task                         | Owner(s) or team(s)             | Notes |
 |------------------------------|---------------------------------|-------|
 | Discussion and moral support | ![Team][] [lang], [compiler]    |       |
-| Author RFC                   | @Amanieu                        |       |
+| Author RFC                   | [Amanieu d'Antras][]                        |       |
 | Design meeting               | ![Team][] [opsem], [wg-mir-opt] |       |
 | RFC decision                 | ![Team][] [lang], [compiler]    |       |
-| Implementation               | @Amanieu                        |       |
+| Implementation               | [Amanieu d'Antras][]                        |       |
 
 ### Definitions
 
@@ -110,3 +111,15 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
 ## Frequently asked questions
 
 None yet.
+
+
+[Amanieu d'Antras]: https://github.com/Amanieu
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[opsem]: https://github.com/rust-lang/opsem-team
+[wg-mir-opt]: https://forge.rust-lang.org/compiler/working-areas.html
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

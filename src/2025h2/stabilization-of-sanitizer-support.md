@@ -2,11 +2,13 @@
 
 | Metadata         |                                    |
 | :--              | :--                                |
-| Contact | @jakos-sec                         |
-| Status           | Proposed                           |
+| Contact | [Jakob Koschel][]                         |
+| Status           | Accepted                           |
 | flagship         | Flexible, fast(er) builds          |
-| Tracking issue   | [rust-lang/goals#403] |
+| Tracking issue   | [rust-lang/goals#403](https://github.com/rust-lang/goals/issues/403) |
 | Zulip channel    | N/A                                |
+| Teams            | [bootstrap][], [compiler][], [infra][], [project-exploit-mitigations][] |
+| Task owners      | [Bastian Kersting][], [Jakob Koschel][] |
 
 
 ## Summary
@@ -34,12 +36,12 @@ In the meantime we work towards at least supporting [Tier 1](https://doc.rust-la
 
 ## Ownership and team asks
 
-**Owner:** [@jakos-sec](https://github.com/jakos-sec), [@1c3t3a](https://github.com/1c3t3a)
+**Owner:** [Jakob Koschel][], [Bastian Kersting][]
 
 | Task                         | Owner(s) or team(s)                                                              | Notes         |
 | ---------------------------- | -------------------------------------------------------------------------------- | ------------- |
 | Discussion and moral support | ![Team][] [compiler], [infra]                                                    |               |
-| Implementation               | [@jakos-sec](https://github.com/jakos-sec), [@1c3t3a](https://github.com/1c3t3a) |               |
+| Implementation               | [Jakob Koschel][], [Bastian Kersting][] |               |
 | Stabilization decision       | ![Team][] [compiler]                                                             |               |
 | Standard reviews             | ![Team][] [compiler]                                                             |               |
 | Dedicated reviewer           | ![Team][] [bootstrap], [project-exploit-mitigations]                                 |               |
@@ -66,3 +68,17 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
 ## Frequently asked questions
 
 None yet.
+
+
+[Bastian Kersting]: https://github.com/1c3t3a
+[Jakob Koschel]: https://github.com/jakos-sec
+[Ramon de C Valle]: https://github.com/rcvalle
+
+
+[bootstrap]: https://github.com/rust-lang/rust
+[compiler]: http://github.com/rust-lang/compiler-team
+[infra]: https://github.com/rust-lang/infra-team
+[project-exploit-mitigations]: https://github.com/rust-lang/project-exploit-mitigations
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

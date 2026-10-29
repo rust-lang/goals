@@ -2,10 +2,12 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @weihanglo                         |
+| Contact | [Weihang Lo][]                         |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#108] |
+| Tracking issue | [rust-lang/goals#108](https://github.com/rust-lang/goals/issues/108) |
 | Zulip channel  | N/A                                |
+| Teams            | [cargo][], [compiler][] |
+| Task owners      | ![Help wanted][], [Weihang Lo][] |
 ## Summary
 
 Explore different strategies for sandboxing build script executions in Cargo.
@@ -62,14 +64,13 @@ and discuss the potential common interface for Cargo to configure them.
 
 * Look at prior art in this domain, especially for potential blockers and challenges.
 * Prototype on sandboxing build scripts.
-  Currently looking at [WebAssembly System Interface (WASI)](WASI) and [Cackle].
+  Currently looking at [WebAssembly System Interface (WASI)](https://wasi.dev/) and [Cackle].
 * Provide a way to opt-in sandboxed build scripts for Cargo packages,
   and design a configurable interface to grant permissions to each crate.
 * Based on the results of those experiments,
   consider whether the implementation should be a third-party Cargo plugin first,
   or make it into Cargo as an unstable feature (with a proper RFC).
 
-[wasi]: https://wasi.dev/
 [Cackle]: https://github.com/cackle-rs/cackle
 
 ### The "shiny future" we are working towards
@@ -129,17 +130,17 @@ Currently out of scope:
 
 ## Ownership and team asks
 
-**Owner:** @weihanglo, though I also welcome someone else to take ownership of it.
+**Owner:** [Weihang Lo][], though I also welcome someone else to take ownership of it.
 I would be happy to support them as a Cargo maintainer.
 
 | Task                                       | Owner(s) or team(s)  | Notes       |
 | ------------------------------------------ | -------------------- | ----------- |
-| Design                                     | @weihanglo           | (or mentee) |
+| Design                                     | [Weihang Lo][]           | (or mentee) |
 | Discussion and moral support               | ![Team][] [cargo]    |             |
 | Security reviews                           | ![Help wanted][]     |             |
 | Standard reviews                           | ![Team][] [cargo]    |             |
 | Miscellaneous | ![Team][] [compiler] | Collaboration with GSoC proc-macro project |
-| Summary of experiments or RFC              | @weihanglo           | (or mentee) |
+| Summary of experiments or RFC              | [Weihang Lo][]           | (or mentee) |
 
 > For security reviews,
 > I'd like assistance from experts in security domains.
@@ -219,3 +220,13 @@ Nix also has a [sandbox build](https://nix.dev/manual/nix/2.23/command-ref/conf-
 Yet, migrating to existing solutions will be a long-term effort for the entire community.
 It requires extensive exploration and discussions from both social and technical aspects.
 At this moment, I don't think the Cargo team and the Rust community are ready for a migration.
+
+[Weihang Lo]: https://github.com/weihanglo
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[compiler]: http://github.com/rust-lang/compiler-team
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

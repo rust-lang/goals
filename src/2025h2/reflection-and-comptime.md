@@ -2,14 +2,16 @@
 
 | Metadata             |                                                                                  |
 | :--                  | :--                                                                              |
-| Contact     | @oli-obk                                                                         |
-| Status               | Proposed                                                                         |
-| Other Tracking issue | [rust-lang/rust#142577]                                                          |
+| Contact     | [Oli Scherer][]                                                                         |
+| Status               | Accepted                                                                         |
+| Other Tracking issue | [rust-lang/rust#142577](https://github.com/rust-lang/rust/issues/142577)                                                          |
 | Zulip channel        | N/A (an existing stream can be re-used or new streams can be created on request) |
-| [compiler] champion  | @oli-obk                                                                         |
-| [lang] champion      | @scottmcm                                                                        |
-| [libs] champion      | @joshtriplett                                                                    |
-| Tracking issue       | [rust-lang/goals#406]                                               |
+| [compiler] champion  | [Oli Scherer][]                                                                         |
+| [lang] champion      | [Scott McMurray][]                                                                        |
+| [libs] champion      | [Josh Triplett][]                                                                    |
+| Tracking issue       | [rust-lang/goals#406](https://github.com/rust-lang/goals/issues/406)                                               |
+| Teams            | [compiler][], [lang][], [libs][] |
+| Task owners      | oli-obk |
 
 
 ## Summary
@@ -61,19 +63,10 @@ Create basic building blocks that allow `facet`, `bevy-reflect` and `reflect` to
 * Avoid new semver hazards and document any if unavoidable.
     * e.g. do not expose private fields, methods, or types
 
-> *This section is optional, but including [design axioms][da] can help you signal how you intend to balance constraints and tradeoffs (e.g., "prefer ease of use over performance" or vice versa). Teams should review the axioms and make sure they agree. [Read more about design axioms][da].*
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
-> *This section lists out the work to be done and the asks from Rust teams. Every row in the table should either correspond to something done by a contributor or something asked of a team.*
->
-> *For most goals, a single table will suffice, but you can also add subsections with `###`. We give several example subsections below that also demonstrate the most common kinds of goals. Remember that the items in the table only corresponds to what you plan to do over the next 6 months.*
->
-> *For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. The owner is ideally identified as a github username like `@ghost`.*
->
-> *For items asked of teams, list ![Team][] and the name of the team, e.g. `![Team][] [compiler]` or `![Team][] [compiler], [lang]` (note the trailing `[]` in `![Team][]`, that is needed for markdown to parse correctly). For team asks, the "task" must be one of the tasks defined in [rust-project-goals.toml](../rust-project-goals.toml) or `cargo rpg check` will error.*
 
 | Task                         | Owner(s) or team(s) | Notes |
 |------------------------------|---------------------|-------|
@@ -82,7 +75,6 @@ Create basic building blocks that allow `facet`, `bevy-reflect` and `reflect` to
 
 ### Design language feature to solve problem
 
-> *Some goals propose to design a feature to solve a problem. Typically the outcome from this goal is an draft or accepted RFC. If you would like to work on an experimental implementation in-tree before an RFC is accepted, you can create a [lang team experiment](https://lang-team.rust-lang.org/how_to/experiment.html), but note that a trusted contributor is required.*
 
 | Task                 | Owner(s) or team(s)                | Notes                                                               |
 |----------------------|------------------------------------|---------------------------------------------------------------------|
@@ -90,7 +82,6 @@ Create basic building blocks that allow `facet`, `bevy-reflect` and `reflect` to
 
 ### Implement language feature
 
-> *If there is an accepted RFC, or you are doing a [lang-team experiment](https://lang-team.rust-lang.org/how_to/experiment.html), you commonly need someone to write the code, support from the compiler to review your PRs, and possibly lang-team design meetings to review interesting design questions. Once implementation completes we recommend a call for testing blog post.*
 
 | Task                              | Owner(s) or team(s)                | Notes |
 |-----------------------------------|------------------------------------|-------|
@@ -158,3 +149,16 @@ While there are ongoing refactorings that go into the direction of potentially a
 * the compiler is not set up to add AST nodes while type information is already available. It possibly never will, and it would be an immense amount of work to get there. I'm doing lots of refactorings that would need to be done for sth like that anyway, even if the goal is just better incremental and general compilar architecture.
 * there are too many open language questions about it that we haven't even started to discuss
 * a hacky comptime reflection prototype that works for just tuples and that works with regular const eval exists right now, so pursueing the definitely possible implementation will pay off in a shorter term.
+
+
+[Josh Triplett]: https://github.com/joshtriplett
+[Oli Scherer]: https://github.com/oli-obk
+[Scott McMurray]: https://github.com/scottmcm
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[libs]: https://github.com/rust-lang/libs-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

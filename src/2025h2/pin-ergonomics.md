@@ -2,13 +2,15 @@
 
 | Metadata            |                                                                                  |
 | :--                 | :--                                                                              |
-| Contact    | @frank-king                                                                      |
-| Status              | Proposed                                                                         |
+| Contact    | [Frank King][]                                                                      |
+| Status              | Accepted                                                                         |
 | Flagship            | Beyond the `&`                                                                   |
-| Tracking issue      | [rust-lang/goals#389]                                               |
+| Tracking issue      | [rust-lang/goals#389](https://github.com/rust-lang/goals/issues/389)                                               |
 | Zulip channel       | N/A (an existing stream can be re-used or new streams can be created on request) |
-| [compiler] champion | @oli-obk                                                                         |
-| [lang] champion     | @traviscross                                                                     |
+| [compiler] champion | [Oli Scherer][]                                                                         |
+| [lang] champion     | [TC][]                                                                     |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [Frank King][] |
 
 
 ## Summary
@@ -34,17 +36,15 @@ We have an experiment for improving the ergonomics around pinning and some initi
 - support `&pin mut|const T` -> `&|&mut T` coercion (requires `T: Unpin` of `&pin mut T` -> `&mut T`)
 - support auto borrowing of `&pin mut|const place` in method calls with `&pin mut|const self` receivers
 
-### The "shiny future" we are working towards
-## Design axioms
 
 ## Ownership and team asks
 
 | Task                              | Owner(s) or team(s)  | Notes |
 | --------------------------------- | -------------------- | ----- |
-| Implementation                    | @frank-king          |       |
+| Implementation                    | [Frank King][]          |       |
 | Standard reviews                  | ![Team][] [compiler] |       |
 | Design meeting                    | ![Team][] [lang]     |       |
-| Author call for testing blog post | @frank-king          |       |
+| Author call for testing blog post | [Frank King][]          |       |
 
 ### Definitions
 
@@ -65,6 +65,15 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
 
-### What do I do with this space?
+
+[Frank King]: https://github.com/frank-king
+[Oli Scherer]: https://github.com/oli-obk
+[TC]: https://github.com/traviscross
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

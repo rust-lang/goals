@@ -2,12 +2,14 @@
 
 | Metadata         |                                    |
 | :--------------- | ---------------------------------- |
-| Contact | @lqd                               |
-| Status           | Proposed                           |
+| Contact | [Rémy Rakic][]                               |
+| Status           | Accepted                           |
 | Flagship         | Unblocking dormant traits          |
-| Tracking issue   | [rust-lang/goals#118] |
+| Tracking issue   | [rust-lang/goals#118](https://github.com/rust-lang/goals/issues/118) |
 | Zulip channel    | [#t-types/polonius][channel]       |
-| [types] champion | @jackh726 |
+| [types] champion | [Jack Huey][] |
+| Teams            | [types][] |
+| Task owners      | [Amanda Stjerna][], [Rémy Rakic][], [Niko Matsakis][] |
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/186049-t-types.2Fpolonius
 ## Summary
 
@@ -20,7 +22,7 @@ This goal is a continuation of the [2025h1 goal](https://goals.rust-lang.org/202
 
 ## Motivation
 
-Polonius is an improved version of the borrow checker that [resolves common limitations of the borrow checker][pc3] and which is needed to support future patterns such as "lending iterators" (see [#92985]). Its model also prepares us for further improvements in the future.
+Polonius is an improved version of the borrow checker that [resolves common limitations of the borrow checker][pc3] and which is needed to support future patterns such as "lending iterators" (see [#92985](https://github.com/rust-lang/rust/issues/92985)). Its model also prepares us for further improvements in the future.
 
 In the previous goal periods, we have landed prototypes of the analysis on nightly, and have a [functional version][alpha] that we think is worthwhile to stabilize, even if it's not the full version handling all issues related to flow-sensitivity during borrow-checking.
 
@@ -30,7 +32,7 @@ The key achievements from our past work are:
 * identifying other phases we wish to explore later, to gradually improve the precision of the analysis
 
 [pc3]: https://blog.rust-lang.org/inside-rust/2023/10/06/polonius-update.html#background-on-polonius
-[#92985]: https://github.com/rust-lang/rust/issues/92985
+[#92985](https://github.com/rust-lang/rust/issues/92985): https://github.com/rust-lang/rust/issues/92985
 
 The design for the polonius $\alpha$ analysis (modulo SCCs) can be summarized as:
 
@@ -261,23 +263,23 @@ NLL problem case 3, and the like, are a common issue encountered by users, and w
 
 **Owner:** lqd
 
-Other support provided by @amandasystems as part of her PhD.
+Other support provided by [Amanda Stjerna][] as part of her PhD.
 
 | Task             | Owner(s) or team(s)  | Notes                     |
 | ---------------- | -------------------- | ------------------------- |
-| Design review    | @nikomatsakis        |                           |
-| Implementation   | @lqd, @amandasystems |                           |
-| Standard reviews | ![Team][] [types]    | @jackh726, @matthewjasper |
+| Design review    | [Niko Matsakis][]        |                           |
+| Implementation   | [Rémy Rakic][], [Amanda Stjerna][] |                           |
+| Standard reviews | ![Team][] [types]    | [Jack Huey][], [Matthew Jasper][] |
 
 ### Support needed from the project
 
-We expect most support to be needed from the types team, for design, reviews, interactions with the trait solver, and so on. We expect @nikomatsakis, leading the polonius working group and design, to provide guidance and design time, and @jackh726 and @matthewjasper to help with reviews.
+We expect most support to be needed from the types team, for design, reviews, interactions with the trait solver, and so on. We expect [Niko Matsakis][], leading the polonius working group and design, to provide guidance and design time, and [Jack Huey][] and [Matthew Jasper][] to help with reviews.
 
 ## Outputs and milestones
 
 ### Outputs
 
-Nightly implementation of polonius that passes [NLL problem case #3][pc3] and accepts lending iterators ([#92985]).
+Nightly implementation of polonius that passes [NLL problem case #3][pc3] and accepts lending iterators ([#92985](https://github.com/rust-lang/rust/issues/92985)).
 
 This implementation should be good enough to be stabilizable, both in features and performance, should pass the full test suite, do crater runs, and test it on CI.
 
@@ -289,22 +291,35 @@ Note: some of these are currently being worked on and close to being done, and c
 
 | Milestone                                                                                                                                                            | Owner          | Notes                                                                    |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------ |
-| Factoring out higher-ranked concerns from the main path                                                                                                              | @amandasystems |                                                                          |
+| Factoring out higher-ranked concerns from the main path                                                                                                              | [Amanda Stjerna][] |                                                                          |
 | ↳ [x] rewrite invalid universe constraints with outlives `'static` constraints                                                                                       |                |                                                                          |
-| ↳ [ ] completely remove placeholders                                                                                                                                 |                | in progress, PR [#130227](https://github.com/rust-lang/rust/pull/130227) |
-| Location-sensitive prototype on nightly                                                                                                                              | @lqd           |                                                                          |
+| ↳ [ ] completely remove placeholders                                                                                                                                 |                | in progress, PR [#130227](https://github.com/rust-lang/rust/issues/130227)(https://github.com/rust-lang/rust/pull/130227) |
+| Location-sensitive prototype on nightly                                                                                                                              | [Rémy Rakic][]           |                                                                          |
 | ↳ [x] create structures for location-dependent outlives constraints                                                                                                  |                |                                                                          |
 | ↳ [x] build new constraint graph from typeck constraints and liveness constraints                                                                                    |                |                                                                          |
 | ↳ [x] update NLLs for required changes to local & region liveness, loan liveness & loan scopes, (possibly unreachable) kills, bidirectional traversal & active loans |                |                                                                          |
 | ↳ [x] limit regressions about diagnostics when using the new constraints on diagnostics tailored to the old constraints                                              |                |                                                                          |
 | ↳ [x] land on nightly                                                                                                                                                |                |                                                                          |
-| [x] Debugging / dump tool for analysis of location-sensitive analysis                                                                                                | @lqd           |                                                                          |
-| Expand prototype into alpha version                                                                                                                                  | @lqd           |                                                                          |
+| [x] Debugging / dump tool for analysis of location-sensitive analysis                                                                                                | [Rémy Rakic][]           |                                                                          |
+| Expand prototype into alpha version                                                                                                                                  | [Rémy Rakic][]           |                                                                          |
 | ↳ [ ] Handle member constraints, and SCCs                                                                                                                            |                |                                                                          |
 | ↳ [ ] Reduce overhead of the analysis                                                                                                                                |                |                                                                          |
 | ↳ [ ] Make the analysis incremental and/or lazy                                                                                                                      |                |                                                                          |
-| Tests and validation                                                                                                                                                 | @lqd           | in progress                                                              |
-| ↳ [ ] make the full test suite pass                                                                                                                                  |                | in progress, PR [#143093]                                                |
+| Tests and validation                                                                                                                                                 | [Rémy Rakic][]           | in progress                                                              |
+| ↳ [ ] make the full test suite pass                                                                                                                                  |                | in progress, PR [#143093](https://github.com/rust-lang/rust/issues/143093)                                                |
 | ↳ [x] do a crater run for assertions and backwards-compatibility                                                                                                     |                |                                                                          |
-| ↳ [ ] expand test suite with tests about the new capabilities                                                                                                        |                | in progress, PR [#143093](https://github.com/rust-lang/rust/pull/143093) |
-| [ ] Alpha version on nightly, tested on CI                                                                                                                           | @lqd           |                                                                          |
+| ↳ [ ] expand test suite with tests about the new capabilities                                                                                                        |                | in progress, PR [#143093](https://github.com/rust-lang/rust/issues/143093)(https://github.com/rust-lang/rust/pull/143093) |
+| [ ] Alpha version on nightly, tested on CI                                                                                                                           | [Rémy Rakic][]           |                                                                          |
+
+
+[Amanda Stjerna]: https://github.com/amandasystems
+[Jack Huey]: https://github.com/jackh726
+[Rémy Rakic]: https://github.com/lqd
+[Matthew Jasper]: https://github.com/matthewjasper
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

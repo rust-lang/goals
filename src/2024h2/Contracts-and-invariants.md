@@ -2,7 +2,7 @@
 
 | Metadata |                            |
 | -------- | -------------------------- |
-| Contact | @pnkfelix                  |
+| Contact | [Felix Klock][]                  |
 | Status   | Not accepted               |
 | Zulip channel  | N/A                                |
 
@@ -55,7 +55,6 @@ But in my shiny future, people get to reuse the majority of their contracts and 
 
 ## Design axioms
 
-[da]: ../about/design_axioms.md
 
 Felix [presented these axioms][rw2024] as "Shared Values" at the 2024 Rust Verification Workshop.
 
@@ -202,3 +201,6 @@ pnkfelix does not know the complete answer here.
 Some dynamic checks would benefit from access to memory model internals. 
 
 But in general, checking the correctness of an unsafe abstraction needs type-specific ghost state (to model permissions, etc). We are leaving this for future work, it may or may not get resolved this year.
+
+
+[Felix Klock]: https://github.com/pnkfelix

@@ -2,12 +2,14 @@
 
 | Metadata         |                                    |
 | :--              | :--                                |
-| Contact | @Darksonn                          |
-| Status           | Proposed                           |
+| Contact | [Alice Ryhl][]                          |
+| Status           | Accepted                           |
 | Flagship         | Unblocking dormant traits          |
-| Tracking issue   | [rust-lang/goals#395] |
+| Tracking issue   | [rust-lang/goals#395](https://github.com/rust-lang/goals/issues/395) |
 | Zulip channel    | [#t-lang][channel]                 |
-| [lang] champion  | @cramertj                          |
+| [lang] champion  | [Taylor Cramer][]                          |
+| Teams            | [lang][] |
+| Task owners      | [Benno Lossin][], [Alice Ryhl][], [Michael Goulet][], [Taylor Cramer][], [Josh Triplett][], [Gary Guo][], [Yoshua Wuyts][] |
 
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/213817-t-lang
@@ -145,7 +147,22 @@ scheduled.
 | ---------------------------- | ------------------------------------------------ | ------------------- |
 | Discussion and moral support | ![Team][] [lang]                                 |                     |
 | Design meeting               | ![Team][] [lang]                                 | Two design meetings |
-| Be the main author of an RFC | @Darksonn                                        |                     |
-| Contribute to the RFC        | @cramertj, @yoshuawuyts, @BennoLossin, @nbdd0121 |                     |
-| Lang-team liaison            | @joshtriplett                                    |                     |
-| Dedicated reviewer           | @compiler-errors                                 | Of lang experiments |
+| Be the main author of an RFC | [Alice Ryhl][]                                        |                     |
+| Contribute to the RFC        | [Taylor Cramer][], [Yoshua Wuyts][], [Benno Lossin][], [Gary Guo][] |                     |
+| Lang-team liaison            | [Josh Triplett][]                                    |                     |
+| Dedicated reviewer           | [Michael Goulet][]                                 | Of lang experiments |
+
+
+[Benno Lossin]: https://github.com/BennoLossin
+[Alice Ryhl]: https://github.com/Darksonn
+[Michael Goulet]: https://github.com/compiler-errors
+[Taylor Cramer]: https://github.com/cramertj
+[Josh Triplett]: https://github.com/joshtriplett
+[Gary Guo]: https://github.com/nbdd0121
+[Yoshua Wuyts]: https://github.com/yoshuawuyts
+
+
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

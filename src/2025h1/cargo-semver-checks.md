@@ -2,10 +2,12 @@
 
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
-| Contact | @obi1kenobi                        |
+| Contact | [Predrag Gruevski][]                        |
 | Status           | Accepted                           |
-| Tracking issue   | [rust-lang/goals#104] |
+| Tracking issue   | [rust-lang/goals#104](https://github.com/rust-lang/goals/issues/104) |
 | Zulip channel    | N/A                                |
+| Teams            | [cargo][], [rustdoc][] |
+| Task owners      | [Predrag Gruevski][] |
 ## Summary
 
 Design and implement `cargo-semver-checks` functionality that lies on the critical path for merging the tool into cargo itself. Continues the work of [the 2024h2 goal][2024h2-goal].
@@ -131,16 +133,16 @@ To accomplish this, `cargo-semver-checks` needs the ability to express more kind
 
 ## Ownership and team asks
 
-**Owner:** @obi1kenobi, as maintainer of `cargo-semver-checks`
+**Owner:** [Predrag Gruevski][], as maintainer of `cargo-semver-checks`
 
-I (@obi1kenobi) will be working on this effort. The only other resource request would be occasional discussions and moral support from the [cargo] and [rustdoc] teams, of which I already have the privilege as maintainer of a popular cargo plugin that makes extensive use of rustdoc JSON.
+I ([Predrag Gruevski][]) will be working on this effort. The only other resource request would be occasional discussions and moral support from the [cargo] and [rustdoc] teams, of which I already have the privilege as maintainer of a popular cargo plugin that makes extensive use of rustdoc JSON.
 
 | Task                                               | Owner(s) or team(s)         | Notes |
 | -------------------------------------------------- | --------------------------- | ----- |
-| Prototype cross-crate linting using workarounds    | @obi1kenobi                 |       |
-| Allow linting generic types, lifetimes, bounds     | @obi1kenobi                 |       |
-| Handle "special cases" like `'static` and `?Sized` | @obi1kenobi                 |       |
-| Handle `#[doc(hidden)]` in sealed trait analysis   | @obi1kenobi                 |       |
+| Prototype cross-crate linting using workarounds    | [Predrag Gruevski][]                 |       |
+| Allow linting generic types, lifetimes, bounds     | [Predrag Gruevski][]                 |       |
+| Handle "special cases" like `'static` and `?Sized` | [Predrag Gruevski][]                 |       |
+| Handle `#[doc(hidden)]` in sealed trait analysis   | [Predrag Gruevski][]                 |       |
 | Discussion and moral support                       | ![Team][] [cargo] [rustdoc] |       |
 
 ## Frequently asked questions
@@ -160,3 +162,13 @@ This makes maintenance much easier: updating to a new rustdoc JSON format usuall
 
 [semverver]: https://github.com/rust-lang/rust-semverver
 [trustfall]: https://github.com/obi1kenobi/trustfall
+
+
+[Predrag Gruevski]: https://github.com/obi1kenobi
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[rustdoc]: https://github.com/rust-lang/rust
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

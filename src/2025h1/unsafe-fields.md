@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @jswrenn                           |
+| Contact   | [Jack Wrenn][]                           |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#273] |
+| Tracking issue     | [rust-lang/goals#273](https://github.com/rust-lang/goals/issues/273) |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [Jacob Pratt][], [Luca Versari][] |
 
 ## Summary
 
@@ -74,13 +76,13 @@ The design of `unsafe` fields is guided by three axioms:
 
 ## Ownership and team asks
 
-**Owner:** @jswrenn
+**Owner:** [Jack Wrenn][]
 
 | Task                           | Owner(s) or team(s)  | Notes                          |
 |--------------------------------|----------------------|--------------------------------|
 | Discussion and moral support   | ![Team][] [lang]     |                        |
-| Author RFC                     | @jhpratt             | [RFC3458], [Living Design Doc] |
-| Implementation                 | @veluca93            |                                |
+| Author RFC                     | [Jacob Pratt][]             | [RFC3458], [Living Design Doc] |
+| Implementation                 | [Luca Versari][]            |                                |
 | Standard reviews               | ![Team][] [compiler] |                                |
 | Design meeting                 | ![Team][] [lang]     |                                |
 | RFC decision                   | ![Team][] [lang]     |                                |
@@ -113,3 +115,14 @@ Definitions for terms used above:
 ## Frequently asked questions
 
 TBD
+
+[Jacob Pratt]: https://github.com/jhpratt
+[Jack Wrenn]: https://github.com/jswrenn
+[Luca Versari]: https://github.com/veluca93
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

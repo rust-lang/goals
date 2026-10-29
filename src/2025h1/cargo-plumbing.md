@@ -2,11 +2,13 @@
 
 | Metadata         |                                    |
 |:-----------------|:-----------------------------------|
-| Contact | @epage                             |
+| Contact | [Ed Page][]                             |
 | Status           | Accepted                           |
 | Needs            | Contributor                        |
 | Zulip channel    | N/A                                |
-| Tracking issue   | [rust-lang/goals#264] |
+| Tracking issue   | [rust-lang/goals#264](https://github.com/rust-lang/goals/issues/264) |
+| Teams            | [cargo][] |
+| Task owners      | ![Help wanted][], [Ed Page][] |
 
 ## Summary
 
@@ -125,16 +127,13 @@ How Cargo deals with evolution of existing output could serve as potential start
 
 ## Ownership and team asks
 
-**Owner:** *Identify a specific person or small group of people if possible, else the group that will provide the owner. GitHub user names are commonly used to remove ambiguity.*
-
-*This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams. The table below shows some common sets of asks and work, but feel free to adjust it as needed. Every row in the table should either correspond to something done by a contributor or something asked of a team. For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. For things asked of teams, list ![Team][] and the name of the team. The things typically asked of teams are defined in the [Definitions](#definitions) section below.*
 
 | Task                                    | Owner(s) or team(s)      | Notes |
 |-----------------------------------------|--------------------------|-------|
 | Discussion and moral support            | ![Team][] [cargo]        |       |
 | Implementation                          | ![Help wanted][]         |       |
-| Optimizing Cargo                        | ![Help wanted][], @epage |       |
-| Inside Rust blog post inviting feedback | @epage                   |       |
+| Optimizing Cargo                        | ![Help wanted][], [Ed Page][] |       |
+| Inside Rust blog post inviting feedback | [Ed Page][]                   |       |
 
 ### Definitions
 
@@ -155,4 +154,13 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
+
+[Ed Page]: https://github.com/epage
+
+
+[cargo]: https://github.com/rust-lang/cargo
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

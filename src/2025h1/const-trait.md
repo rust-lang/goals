@@ -2,10 +2,12 @@
 
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
-| Contact | @oli-obk                           |
+| Contact | [Oli Scherer][]                           |
 | Status           | Accepted                           |
-| Tracking issue   | [rust-lang/goals#106] |
+| Tracking issue   | [rust-lang/goals#106](https://github.com/rust-lang/goals/issues/106) |
 | Zulip channel    | N/A                                |
+| Teams            | [compiler][], [lang][], [types][] |
+| Task owners      | [Michael Goulet][], [Deadbeef][], [Niko Matsakis][], [Oli Scherer][], [tiif][], rust-lang/project-const-traits |
 ## Summary
 
 Prepare `const Trait` bounds for stabilization.
@@ -34,11 +36,11 @@ The primary goal is to do "Everything but" stabilization of this feature over th
 * Issue a call for experimentation and resolve any issues found
 * Author a stabilization report
 
-As a secondary goal, we will use this as an experiment to drive forward a-mir-formality, with @nikomatsakis and @oli-obk mentoring @tiif to extend a-mir-formality with support for const traits. 
+As a secondary goal, we will use this as an experiment to drive forward a-mir-formality, with [Niko Matsakis][] and [Oli Scherer][] mentoring [tiif][] to extend a-mir-formality with support for const traits.
 
 ### The "shiny future" we are working towards
 
-We're working towards enabling developers to do more things in general within a `const` context. Const traits is a blocker for many future possibilities (see also the const eval [feature skill tree]) including heap operations in const contexts. 
+We're working towards enabling developers to do more things in general within a `const` context. Const traits is a blocker for many future possibilities (see also the const eval [feature skill tree]) including heap operations in const contexts.
 
 [feature skill tree]: https://rust-lang.github.io/const-eval/skill_tree.html
 
@@ -53,15 +55,15 @@ Steps towards the primary goal of doing everything towards stabilization apart f
 | Task                               | Owner(s) or team(s)            | Notes                                                           |
 |------------------------------------|--------------------------------|-----------------------------------------------------------------|
 | Lang-team experiment               | ![Team][] [lang]               | ![Complete][]                                                   |
-| Experimental implementation        | @fee1-dead, @compiler-errors   | ![Complete][]                                                   |
-| Author RFC                         | @oli-obk                       | ![Complete][]                                                   |
+| Experimental implementation        | [Deadbeef][], [Michael Goulet][]   | ![Complete][]                                                   |
+| Author RFC                         | [Oli Scherer][]                       | ![Complete][]                                                   |
 | Adjust implementation to match RFC | rust-lang/project-const-traits |                                                                 |
-| Call for testing                   | @oli-obk                       |                                                                 |
+| Call for testing                   | [Oli Scherer][]                       |                                                                 |
 | Standard reviews                   | ![Team][] [compiler]           |                                                                 |
 | Design meeting                     | ![Team][] [lang]               | first meeting scheduled for Jan; second meeting may be required |
 | RFC decision                       | ![Team][] [lang]               | (stretch goal)                                                  |
 | RFC secondary review               | ![Team][] [types]              | Types team needs to validate the approach                       |
-| Author specification 1st draft     | @oli-obk                       |                                                                 |
+| Author specification 1st draft     | [Oli Scherer][]                       |                                                                 |
 
 ### Formalize const-traits in a-mir-formality
 
@@ -70,8 +72,8 @@ Steps towards formalization of the approach in a-mir-formality:
 | Task                         | Owner(s) or team(s)     | Notes                                                                       |
 |------------------------------|-------------------------|-----------------------------------------------------------------------------|
 | Discussion and moral support | ![Team][] [types]       | During types team office hours, we'll share information about our progress. |
-| Implementation               | @tiif                   |                                                                             |
-| Mentoring and kibbitzing     | @nikomatsakis, @oli-obk |                                                                             |
+| Implementation               | [tiif][]                   |                                                                             |
+| Mentoring and kibbitzing     | [Niko Matsakis][], [Oli Scherer][] |                                                                             |
 
 ### Definitions
 
@@ -97,3 +99,19 @@ Definitions for terms used above:
 ### Will we be stabilizing the syntax found on libstd today?
 
 Most likely not. The current syntax includes some controversial notation, such as `T: ~Trait`. The point of the RFC is to determine what syntax will be used. What we hope will not change is the *semantics*.
+
+
+[Michael Goulet]: https://github.com/compiler-errors
+[Deadbeef]: https://github.com/fee1-dead
+[Niko Matsakis]: https://github.com/nikomatsakis
+[Oli Scherer]: https://github.com/oli-obk
+[tiif]: https://github.com/tiif
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

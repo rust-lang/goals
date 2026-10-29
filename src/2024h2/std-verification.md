@@ -2,10 +2,12 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @celinval                          |
+| Contact | [Celina G. Val][]                          |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#126] |
+| Tracking issue | [rust-lang/goals#126](https://github.com/rust-lang/goals/issues/126) |
 | Zulip channel  | N/A                                |
+| Teams            | [libs][] |
+| Task owners      | [Celina G. Val][], @jaisnan, Help Wanted, [Own Committee] |
 ## Summary
 
 Instrument a fork of the standard library (the [verify-rust-std] repository) with safety contracts,
@@ -117,14 +119,14 @@ semantics will lower the barrier for users to understand and be able to write th
 
 ## Ownership and team asks
 
-**Owner:** @celinval
+**Owner:** [Celina G. Val][]
 
 | Task                               | Owner(s) or team(s)  | Notes                                                                 |
 |------------------------------------|----------------------|-----------------------------------------------------------------------|
 | Discussion and moral support       | ![Team][] [libs][]   |                                                                       |
 | Standard reviews                    | ![Team][] [libs][]   | We would like to contribute upstream the contracts added to the fork. |
 | Problem proposals                  | Help Wanted          |                                                                       |
-| Fork maintenance                   | @celinval, @jaisnan  |                                                                       |
+| Fork maintenance                   | [Celina G. Val][], @jaisnan  |                                                                       |
 | Fork PR Reviews                    | [Own Committee]      | We are gathering a few contributors with expertise knowledge.         |
 | Instrumentation and verification   | Help Wanted          |                                                                       |
 
@@ -143,4 +145,11 @@ Besides contracts, these changes may include extra harnesses, lemmas, ghost-code
 * *Instrumentation and verification* is the work of specifying contracts, invariants, and verifying a specific part of
 the standard library.
 
-## Frequently asked questions
+
+[Celina G. Val]: https://github.com/celinval
+
+
+[libs]: https://github.com/rust-lang/libs-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

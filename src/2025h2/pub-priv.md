@@ -2,12 +2,14 @@
 
 | Metadata         |                                    |
 |:-----------------|:-----------------------------------|
-| Contact | @epage                             |
-| Status           | Proposed                           |
+| Contact | [Ed Page][]                             |
+| Status           | Accepted                           |
 | Needs            | Contributor                        |
 | Zulip channel    | N/A                                |
-| Tracking issue   | [rust-lang/goals#272] |
-| [cargo] champion | @epage                             |
+| Tracking issue   | [rust-lang/goals#272](https://github.com/rust-lang/goals/issues/272) |
+| [cargo] champion | [Ed Page][]                             |
+| Teams            | [cargo][], [compiler][] |
+| Task owners      | ![Help wanted][], [Ed Page][] |
 
 ## Summary
 
@@ -21,8 +23,8 @@ This will allow users to tell Rustc and Cargo what dependencies are private
 
 ### The status quo
 
-[RFC #1977](https://github.com/rust-lang/rfcs/pull/1977) has been superseded by 
-[RFC #3516](https://github.com/rust-lang/rfcs/pull/3516) to reduce complexity on the Cargo side to help get this over the line.
+[RFC #1977](https://github.com/rust-lang/rfcs/pull/1977)(https://github.com/rust-lang/rfcs/pull/1977) has been superseded by
+[RFC #3516](https://github.com/rust-lang/rfcs/pull/3516)(https://github.com/rust-lang/rfcs/pull/3516) to reduce complexity on the Cargo side to help get this over the line.
 However, there is still a lot of complexity on the compiler side to get this right
 (
 [rust#3516](https://github.com/rust-lang/rfcs/pull/3516),
@@ -34,7 +36,6 @@ keeping this feature in limbo
 
 Work with [compiler] to identify a minimal subset of functionality for what the lint can do and close out the remaining stabilization tasks.
 
-### The "shiny future" we are working towards
 
 ## Design axioms
 
@@ -42,14 +43,13 @@ Work with [compiler] to identify a minimal subset of functionality for what the 
 
 ## Ownership and team asks
 
-*This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams. The table below shows some common sets of asks and work, but feel free to adjust it as needed. Every row in the table should either correspond to something done by a contributor or something asked of a team. For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. For things asked of teams, list ![Team][] and the name of the team. The things typically asked of teams are defined in the [Definitions](#definitions) section below.*
 
 | Task                         | Owner(s) or team(s)           | Notes |
 |------------------------------|-------------------------------|-------|
 | Discussion and moral support | ![Team][] [cargo], [compiler] |       |
 | Work through #3516, #119428  | ![Help wanted][]              |       |
 | Finish any remaining tasks   | ![Help wanted][]              |       |
-| Mentoring                    | @epage                        |       |
+| Mentoring                    | [Ed Page][]                        |       |
 | Stabilization report         | ![Help wanted][]              |       |
 
 ### Definitions
@@ -71,4 +71,14 @@ Definitions for terms used above:
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
+
+[Ed Page]: https://github.com/epage
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[compiler]: http://github.com/rust-lang/compiler-team
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

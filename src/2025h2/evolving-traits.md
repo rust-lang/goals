@@ -2,13 +2,15 @@
 
 | Metadata         |                                    |
 | :--              | :--                                |
-| Contact | @cramertj                          |
-| Status           | Proposed                           |
+| Contact | [Taylor Cramer][]                          |
+| Status           | Accepted                           |
 | Flagship         | Unblocking dormant traits          |
-| Tracking issue   | [rust-lang/goals#393] |
+| Tracking issue   | [rust-lang/goals#393](https://github.com/rust-lang/goals/issues/393) |
 | Zulip channel    |                                    |
-| [lang] champion  | @cramertj                          |
-| [types] champion | @oli-obk                           |
+| [lang] champion  | [Taylor Cramer][]                          |
+| [types] champion | [Oli Scherer][]                           |
+| Teams            | [compiler][], [lang][], [libs][], [types][] |
+| Task owners      | [Taylor Cramer][], [Taylor Cramer][] & others |
 
 
 ## Summary
@@ -240,8 +242,8 @@ implementations.
 | Discussion and moral support | ![Team][] [lang]     |                                                                      |
 | Discussion and moral support | ![Team][] [compiler] |                                                                      |
 | Discussion and moral support | ![Team][] [types]    |                                                                      |
-| Author RFC                   | @cramertj            |                                                                      |
-| Implementation               | @cramertj & others   |                                                                      |
+| Author RFC                   | [Taylor Cramer][]            |                                                                      |
+| Implementation               | [Taylor Cramer][] & others   |                                                                      |
 | Stabilization decision       | ![Team][] [libs]     | Stabilizing `Receiver`. Unblocked by implementation.                 |
 | Stabilization decision       | ![Team][] [lang]     | Stabilizing `arbitrary_self_types`. Unblocked by new `Receiver` API. |
 
@@ -263,3 +265,16 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
     * [Lang team experiments](https://lang-team.rust-lang.org/how_to/experiment.html) are used to add nightly features that do not yet have an RFC. They are limited to trusted contributors and are used to resolve design details such that an RFC can be written.
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
+
+
+[Taylor Cramer]: https://github.com/cramertj
+[Oli Scherer]: https://github.com/oli-obk
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[libs]: https://github.com/rust-lang/libs-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

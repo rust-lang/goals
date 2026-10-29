@@ -2,15 +2,17 @@
 
 | Metadata         |                                    |
 | :--------------- | :--------------------------------- |
-| Contact | @davidtwco                         |
+| Contact | [David Wood][]                         |
 | Status           | Accepted                           |
 | Flagship         | Unblocking dormant traits          |
 | Zulip channel    | N/A                                |
-| Tracking issue   | [rust-lang/goals#270] |
+| Tracking issue   | [rust-lang/goals#270](https://github.com/rust-lang/goals/issues/270) |
+| Teams            | [compiler][], [lang][], [types][] |
+| Task owners      | @JamieCunliffe, [David Wood][] |
 
-*Arm's Rust team is @davidtwco, @adamgemmell, @jacobbramley, @JamieCunliffe and @Jamesbarford, as
+*Arm's Rust team is [David Wood][], [Adam Gemmell][], @jacobbramley, @JamieCunliffe and [James][], as
 well as @mrkajetanp and @harmou01 as graduates on rotation. This goal will be primarily worked on
-by @davidtwco and @JamieCunliffe.*
+by [David Wood][] and @JamieCunliffe.*
 
 ## Summary
 
@@ -140,7 +142,7 @@ team in an RFC/FCP).
 
 | Task                                              | Owner(s) or team(s)       | Notes      |
 | ------------------------------------------------- | ------------------------- | ---------- |
-| Extending type system to support scalable vectors | @davidtwco                |            |
+| Extending type system to support scalable vectors | [David Wood][]                |            |
 | Author RFC                                        |                           |            |
 | RFC decision                                      | ![Team][] [types], [lang] |            |
 | Implementation                                    |                           |            |
@@ -150,9 +152,9 @@ team in an RFC/FCP).
 
 | Task                         | Owner(s) or team(s)                   | Notes |
 | ---------------------------- | ------------------------------------- | ----- |
-| Investigate SME support      | @JamieCunliffe, @davidtwco            |       |
+| Investigate SME support      | @JamieCunliffe, [David Wood][]            |       |
 | Discussion and moral support | ![Team][] [lang], [types], [compiler] |       |
-| Draft next goal              | @davidtwco                            |       |
+| Draft next goal              | [David Wood][]                            |       |
 
 ### Definitions
 
@@ -183,6 +185,15 @@ Definitions for terms used above:
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html)
       describes a change to the standard library.
 
-## Frequently asked questions
 
-None yet.
+[James]: https://github.com/Jamesbarford
+[Adam Gemmell]: https://github.com/adamgemmell
+[David Wood]: https://github.com/davidtwco
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

@@ -2,10 +2,12 @@
 
 | Metadata       |                                    |
 |----------------|------------------------------------|
-| Contact | @oli-obk                           |
+| Contact | [Oli Scherer][]                           |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#103] |
+| Tracking issue | [rust-lang/goals#103](https://github.com/rust-lang/goals/issues/103) |
 | Zulip channel  | N/A                                |
+| Teams            | [lang][], [types][] |
+| Task owners      | [Oli Scherer][] |
 
 ## Summary
 
@@ -61,10 +63,20 @@ None.
 
 | Task                   | Owner(s) or team(s)      | Notes |
 |------------------------|--------------------------|-------|
-| Implementation         | @oli-obk                 |       |
+| Implementation         | [Oli Scherer][]                 |       |
 | FCP decision(s)           | ![Team][] [types]        |       |
 | Stabilization decision | ![Team][] [types] [lang] |       |
 
 ## Frequently asked questions
 
 None yet.
+
+
+[Oli Scherer]: https://github.com/oli-obk
+
+
+[lang]: http://github.com/rust-lang/lang-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

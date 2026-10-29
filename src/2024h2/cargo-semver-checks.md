@@ -2,10 +2,12 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @obi1kenobi                        |
+| Contact | [Predrag Gruevski][]                        |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#104] |
+| Tracking issue | [rust-lang/goals#104](https://github.com/rust-lang/goals/issues/104) |
 | Zulip channel  | N/A                                |
+| Teams            | [cargo][] |
+| Task owners      | [Predrag Gruevski][] |
 ## Summary
 
 Design and implement `cargo-semver-checks` functionality that lies on the critical path for merging the tool into cargo itself.
@@ -126,15 +128,15 @@ To accomplish this, `cargo-semver-checks` needs the ability to express more kind
 
 ## Ownership and team asks
 
-**Owner:** @obi1kenobi, as maintainer of `cargo-semver-checks`
+**Owner:** [Predrag Gruevski][], as maintainer of `cargo-semver-checks`
 
-I (@obi1kenobi) will be working on this effort. The only other resource request would be occasional discussions and moral support from the [cargo] team, of which I already have the privilege as maintainer of a popular cargo plugin.
+I ([Predrag Gruevski][]) will be working on this effort. The only other resource request would be occasional discussions and moral support from the [cargo] team, of which I already have the privilege as maintainer of a popular cargo plugin.
 
 | Task                                             | Owner(s) or team(s)     | Notes |
 | ------------------------------------------------ | ----------------------- | ----- |
-| Implementation of cargo manifest linting + CLI   | @obi1kenobi             |       |
-| Initial design for cross-crate checking          | @obi1kenobi             |       |
-| Initial design for type-checking lints           | @obi1kenobi             |       |
+| Implementation of cargo manifest linting + CLI   | [Predrag Gruevski][]             |       |
+| Initial design for cross-crate checking          | [Predrag Gruevski][]             |       |
+| Initial design for type-checking lints           | [Predrag Gruevski][]             |       |
 | Discussion and moral support                     | ![Team][] [cargo]       |       |
 
 ## Frequently asked questions
@@ -152,3 +154,11 @@ This makes maintenance much easier: updating to a new rustdoc JSON format usuall
 
 [semverver]: https://github.com/rust-lang/rust-semverver
 [trustfall]: https://github.com/obi1kenobi/trustfall
+
+[Predrag Gruevski]: https://github.com/obi1kenobi
+
+
+[cargo]: https://github.com/rust-lang/cargo
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

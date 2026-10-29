@@ -2,7 +2,7 @@
 
 | Metadata |                     |
 | -------- | ------------------- |
-| Contact | @nikomatsakis    |
+| Contact | [Niko Matsakis][]    |
 | Status   | Not accepted        |
 | Zulip channel  | N/A                                |
 
@@ -102,22 +102,10 @@ matter where they appear in the dependency tree.
   third-party traits implemented.** This ensures that it isn't a breaking
   change to introdice first-party trait implementations.
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
 **Owner:** ![Help wanted][]
-
-This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams.
-
-* Subgoal:
-    * Describe the work to be done and use `↳` to mark "subitems".
-* Owner(s) or team(s):
-    * List the owner for this item (who will do the work) or ![Help wanted][] if an owner is needed.
-    * If the item is a "team ask" (i.e., approve an RFC), put ![Team][] and the team name(s).
-* Status:
-    * List ![Help wanted][] if there is an owner but they need support, for example funding.
-    * Other needs (e.g., complete, in FCP, etc) are also fine.
 
 | Task                          | Owner(s) or team(s)      | Notes                      |
 | ----------------------------- | ------------------------ | -------------------------- |
@@ -146,7 +134,7 @@ Primarily for capacity reasons:
 * tmandry [commented](https://github.com/rust-lang/rfcs/pull/3672/files/c73149a285c46d3f2d29a0226df6226bd8f3754f#r1679799818) that the
   goal as written was not necessarily focused on the right constraints (text quoted below).
 
-> It strikes me as quite open ended and not obviously focused on the right constraints. (cc @joshtriplett as mentor)
+> It strikes me as quite open ended and not obviously focused on the right constraints. (cc [Josh Triplett][] as mentor)
 >
 > For example, we could choose to relax the orphan rule only within a restricted set of co-versioned crates that we treat as "one big crate" for coherence purposes. This would not meet the axioms listed in the goal, but I believe it would still improve things for a significant set of users.
 >
@@ -155,3 +143,15 @@ Primarily for capacity reasons:
 > I would love to have a design meeting if a viable looking design emerges, but I want to make sure this feedback is taken into account before someone spends a lot of time on it.
 
 These points can be considered and addressed at a later time.
+
+
+[Josh Triplett]: https://github.com/joshtriplett
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[lang]: http://github.com/rust-lang/lang-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

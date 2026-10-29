@@ -2,11 +2,13 @@
 
 | Metadata           |                                                                                |
 | :--                | :--                                                                            |
-| Contact   | @GuillaumeGomez                                                                |
-| Status             | Proposed                                                                       |
+| Contact   | [Guillaume Gomez][]                                                                |
+| Status             | Accepted                                                                       |
 | Zulip channel      | [#t-rustdoc](https://rust-lang.zulipchat.com/#narrow/channel/266220-t-rustdoc) |
-| [rustdoc] champion | @GuillaumeGomez                                                                |
-| Tracking issue     | [rust-lang/goals#387]                                             |
+| [rustdoc] champion | [Guillaume Gomez][]                                                                |
+| Tracking issue     | [rust-lang/goals#387](https://github.com/rust-lang/goals/issues/387)                                             |
+| Teams            | [rustdoc][] |
+| Task owners      | (none) |
 
 ## Summary
 
@@ -28,13 +30,6 @@ Writing the team charter.
 
 ## Ownership and team asks
 
-> *This section lists out the work to be done and the asks from Rust teams. Every row in the table should either correspond to something done by a contributor or something asked of a team.*
->
-> *For most goals, a single table will suffice, but you can also add subsections with `###`. We give several example subsections below that also demonstrate the most common kinds of goals. Remember that the items in the table only corresponds to what you plan to do over the next 6 months.*
->
-> *For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. The owner is ideally identified as a github username like `@ghost`.*
->
-> *For items asked of teams, list ![Team][] and the name of the team, e.g. `![Team][] [compiler]` or `![Team][] [compiler], [lang]` (note the trailing `[]` in `![Team][]`, that is needed for markdown to parse correctly). For team asks, the "task" must be one of the tasks defined in [rust-project-goals.toml](../rust-project-goals.toml) or `cargo rpg check` will error.*
 
 | Task                          | Owner(s) or team(s) | Notes |
 |-------------------------------|---------------------|-------|
@@ -59,4 +54,12 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
+
+[Guillaume Gomez]: https://github.com/GuillaumeGomez
+
+
+[rustdoc]: https://github.com/rust-lang/rust
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

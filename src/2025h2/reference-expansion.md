@@ -2,12 +2,14 @@
 
 | Metadata             |                                    |
 | :--                  | :--                                |
-| Contact     | @joshtriplett                      |
-| Status               | Proposed                           |
+| Contact     | [Josh Triplett][]                      |
+| Status               | Accepted                           |
 | Zulip channel        | [#t-spec][channel]                 |
-| Tracking issue       | [rust-lang/goals#394] |
-| [lang-docs] champion | @joshtriplett                      |
-| [spec] champion      | @joshtriplett                      |
+| Tracking issue       | [rust-lang/goals#394](https://github.com/rust-lang/goals/issues/394) |
+| [lang-docs] champion | [Josh Triplett][]                      |
+| [spec] champion      | [Josh Triplett][]                      |
+| Teams            | [lang-docs][], [spec][] |
+| Task owners      | [Amanieu d'Antras][], [Guillaume Gomez][], [Jack Huey][], [Josh Triplett][], [lcnr][], [Mara Bos][], [Vadim Petrochenkov][], [Jane Lusby][] |
 
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/399173-t-spec
@@ -54,7 +56,7 @@ specifies) are:
 
 - The behavior of type inference, including both when the language can infer
   types and the boundaries and limitations of when it cannot.
-- The trait solver (up to date with the new solver work by @lcnr). 
+- The trait solver (up to date with the new solver work by [lcnr][]).
 - More details on macros and expansion, in general. Macros-by-example
   (declarative `macro_rules!` macros) are mostly covered, but not things like
   the exact behavior of proc macros and the general process such as cfg
@@ -77,7 +79,7 @@ Other items, which are out of the scope of this project goal:
   successor to the previous Stacked Borrows model. Specifying this will also
   carefully distinguish between description of the current behavior and
   bounds on future behavior, as the borrow checker likely will improve further
-  in the future. 
+  in the future.
 - The operational semantics of the Rust language, which includes the work
   formerly described as "unsafe code guidelines". This has been the focus of
   the opsem team (<https://github.com/rust-lang/opsem-team>).
@@ -99,15 +101,15 @@ The developers working on this project goal have expert-level knowledge of
 multiple areas of Rust, and in several cases, directly worked on the portions
 of Rust that need documenting.
 
-@joshtriplett and @jackh726 will coordinate these contributions.
+[Josh Triplett][] and [Jack Huey][] will coordinate these contributions.
 
 We're expecting to coordinate contributions of new reference material from
-@lcnr, @jackh726, @Amanieu, @GuillaumeGomez, @yaahc, and @epage.
+[lcnr][], [Jack Huey][], [Amanieu d'Antras][], [Guillaume Gomez][], [Jane Lusby][], and [Ed Page][].
 
 Additional people, who may provide review, mentoring, support, and drafting,
-include @joshtriplett, @lcnr, @jackh726, @Amanieu, @GuillaumeGomez, @m-ou-se,
-@petrochenkov, @yaahc, @lucarlig, @midiareshadi, @borsakv, @SparrowLii, and
-@epage.
+include [Josh Triplett][], [lcnr][], [Jack Huey][], [Amanieu d'Antras][], [Guillaume Gomez][], [Mara Bos][],
+[Vadim Petrochenkov][], [Jane Lusby][], [Luca Carlig][], [Midia Reshadi][], [Vitali Borsak][], [Sparrow Li][], and
+[Ed Page][].
 
 ### The "shiny future" we are working towards
 
@@ -126,7 +128,7 @@ and the operational semantics.
 The following [design axioms][da] apply:
 * Some documentation may be better suited for the rustc-dev-guide rather than the Rust Reference. If we find ourselves with material better suited for the rustc-dev-guide, we can submit it there, and submit appropriate user-focused subsets of it to the Rust Reference.
 * Large changes all at once can be harder to review. When possible, we should endeavor to share outlines of new material in advance, and make sure we're broadly aligned, before writing and submitting full prose. And when feasible and appropriate, we should break up changes into easier-to-review chunks (e.g. individual commits).
-* When writing down descriptions of Rust based on the observed current behavior of `rustc`, we sometimes encounter areas where we're not entirely sure whether we want to guarantee the observed behavior as the behavior of Rust. There are two cases:  
+* When writing down descriptions of Rust based on the observed current behavior of `rustc`, we sometimes encounter areas where we're not entirely sure whether we want to guarantee the observed behavior as the behavior of Rust. There are two cases:
   1. We're unhappy with the current behavior of some edge cases. Here, we will prefer to document the current user-visible behavior while leaving an appropriate disclaimer in the Reference (following conventions of the Reference) that there are open questions about whether we may wish to change this behavior.
   2. We're uncertain about whether the behavior represents a stable guarantee or simply a description of one of many behaviors that Rust could validly exhibit. Here, we will describe the current behavior in an explicitly non-normative fashion (following conventions of the Reference), noting specifically that this does not represent a Rust language guarantee and that other behaviors are possible.
 * Sometimes, writing things down may uncover behaviors that are clearly bugs in `rustc` (e.g., because those behaviors would be unsound, would contradict other settled language in the Reference, or are otherwise just obviously wrong) and where the correct behavior is obvious (e.g. because it's implied by other text in the Reference, by existing lang RFCs, due to being the only choice, etc.). In these cases, we'll prefer to normatively document the correct behavior, to file the relevant bug report in `rust-lang/rust`, and if appropriate (e.g. because we expect the bug to be longstanding) to add a disclaimer in the Reference (in the standard format) describing the incorrect behavior and citing the bug report.
@@ -134,20 +136,41 @@ The following [design axioms][da] apply:
 * Tests demonstrating the behavior being documented, whether as `rust-lang/rust` tests or as tested reference examples, can provide value in making a change easier to review and validate.
 * We should be explicit about any material that is primarily descriptive rather than normative.
 * We should keep an eye out for potential process improvements that may make it easier to maintain the Reference in the future.
-  * Jack Huey (@jackh726) will work with T-types and T-compiler on potential process improvements to loop in the Reference when making relevant changes as part of those teams.
+  * Jack Huey ([Jack Huey][]) will work with T-types and T-compiler on potential process improvements to loop in the Reference when making relevant changes as part of those teams.
 
 [da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
-**Owner:** @joshtriplett, in his capacity as `t-lang` and `t-spec` team member,
-will lead this project goal. @jackh726 will co-lead this goal.
+**Owner:** [Josh Triplett][], in his capacity as `t-lang` and `t-spec` team member,
+will lead this project goal. [Jack Huey][] will co-lead this goal.
 
 | Task                               | Owner(s) or team(s)            | Notes                           |
 |------------------------------------|--------------------------------|---------------------------------|
 | Discussion and moral support       | ![Team][] [spec][]             | |
-| New reference chapters             | @lcnr, @jackh726, @Amanieu, @GuillaumeGomez, @yaahc | |
-| Standard reviews                   | @joshtriplett, @lcnr, @jackh726, @Amanieu, @GuillaumeGomez, @m-ou-se, @petrochenkov, @yaahc | |
+| New reference chapters             | [lcnr][], [Jack Huey][], [Amanieu d'Antras][], [Guillaume Gomez][], [Jane Lusby][] | |
+| Standard reviews                   | [Josh Triplett][], [lcnr][], [Jack Huey][], [Amanieu d'Antras][], [Guillaume Gomez][], [Mara Bos][], [Vadim Petrochenkov][], [Jane Lusby][] | |
 | Standard reviews                   | ![Team][] [spec][] [lang-docs][]            | |
 
-## Frequently asked questions
+
+
+[Amanieu d'Antras]: https://github.com/Amanieu
+[Guillaume Gomez]: https://github.com/GuillaumeGomez
+[Sparrow Li]: https://github.com/SparrowLii
+[Vitali Borsak]: https://github.com/borsakv
+[Ed Page]: https://github.com/epage
+[Jack Huey]: https://github.com/jackh726
+[Josh Triplett]: https://github.com/joshtriplett
+[lcnr]: https://github.com/lcnr
+[Luca Carlig]: https://github.com/lucarlig
+[Mara Bos]: https://github.com/m-ou-se
+[Midia Reshadi]: https://github.com/midiareshadi
+[Vadim Petrochenkov]: https://github.com/petrochenkov
+[Jane Lusby]: https://github.com/yaahc
+
+
+[lang-docs]: https://www.rust-lang.org/governance/teams
+[spec]: https://github.com/rust-lang/spec
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

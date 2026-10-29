@@ -4,8 +4,10 @@
 |----------------|------------------------------------|
 | Contact | @Rustin170506                      |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#101] |
+| Tracking issue | [rust-lang/goals#101](https://github.com/rust-lang/goals/issues/101) |
 | Zulip channel  | N/A                                |
+| Teams            | [cargo][], [crates-io][] |
+| Task owners      | @Rustin170506 |
 ## Summary
 
 Over the next 6 months, we will add support to the registry yank API for providing a reason when a crate is yanked. This reason can then be displayed to users. After this feature has been up and running for a while, we'll open it up to Cargo to support filling in the reason for yanking.
@@ -60,7 +62,6 @@ When considering this feature, we need to balance our desire for a perfect, stru
 | Inside Rust blog post inviting feedback | @Rustin170506                  |       |
 | Stabilization decision                  | ![Team][] [cargo]              |       |
 
-[TBD]: https://img.shields.io/badge/TBD-red
 [Team]: https://img.shields.io/badge/Team%20ask-red
 
 ## Frequently asked questions
@@ -68,3 +69,11 @@ When considering this feature, we need to balance our desire for a perfect, stru
 ### What might we do next?
 
 We could start with plain text messages, but in the future we could consider designing it as structured data. This way, in addition to displaying it to Cargo users, we can also make it available to more crates-related platforms for data integration and use.
+
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[crates-io]: https://github.com/rust-lang/crates.io
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

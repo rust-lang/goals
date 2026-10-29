@@ -2,12 +2,14 @@
 
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
-| Contact | @obi1kenobi                        |
-| Status           | Proposed                           |
-| Tracking issue   | [rust-lang/goals#104] |
+| Contact | [Predrag Gruevski][]                        |
+| Status           | Accepted                           |
+| Tracking issue   | [rust-lang/goals#104](https://github.com/rust-lang/goals/issues/104) |
 | Zulip channel    | N/A                                |
-| [cargo] champion | @epage |
-| [rustdoc] champion | @adotinthevoid |
+| [cargo] champion | [Ed Page][] |
+| [rustdoc] champion | [Alona Enraght-Moony][] |
+| Teams            | [cargo][], [rustdoc][] |
+| Task owners      | [Predrag Gruevski][] |
 
 ## Summary
 
@@ -138,16 +140,16 @@ To accomplish this, `cargo-semver-checks` needs the ability to express more kind
 
 ## Ownership and team asks
 
-**Owner:** @obi1kenobi, as maintainer of `cargo-semver-checks`
+**Owner:** [Predrag Gruevski][], as maintainer of `cargo-semver-checks`
 
-I (@obi1kenobi) will be working on this effort. The only other resource request would be occasional discussions and moral support from the [cargo] and [rustdoc] teams, of which I already have the privilege as maintainer of a popular cargo plugin that makes extensive use of rustdoc JSON.
+I ([Predrag Gruevski][]) will be working on this effort. The only other resource request would be occasional discussions and moral support from the [cargo] and [rustdoc] teams, of which I already have the privilege as maintainer of a popular cargo plugin that makes extensive use of rustdoc JSON.
 
 | Task                                               | Owner(s) or team(s)         | Notes |
 | -------------------------------------------------- | --------------------------- | ----- |
-| Expose precise `'static` and `?Sized` info         | @obi1kenobi  |       |
-| Lints for `'static` and `?Sized`                   | @obi1kenobi                 |       |
-| Audit lints for lifetime and trait bounds          | @obi1kenobi                 |       |
-| Support our GSoC contributor's work on witness programs and type-checking infra | @obi1kenobi |       |
+| Expose precise `'static` and `?Sized` info         | [Predrag Gruevski][]  |       |
+| Lints for `'static` and `?Sized`                   | [Predrag Gruevski][]                 |       |
+| Audit lints for lifetime and trait bounds          | [Predrag Gruevski][]                 |       |
+| Support our GSoC contributor's work on witness programs and type-checking infra | [Predrag Gruevski][] |       |
 | Discussion and moral support                       | ![Team][] [cargo] [rustdoc] |       |
 
 ## Frequently asked questions
@@ -167,3 +169,15 @@ This makes maintenance much easier: updating to a new rustdoc JSON format usuall
 
 [semverver]: https://github.com/rust-lang/rust-semverver
 [trustfall]: https://github.com/obi1kenobi/trustfall
+
+
+[Alona Enraght-Moony]: https://github.com/adotinthevoid
+[Ed Page]: https://github.com/epage
+[Predrag Gruevski]: https://github.com/obi1kenobi
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[rustdoc]: https://github.com/rust-lang/rust
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

@@ -4,8 +4,10 @@
 | ---            | ---                                |
 | Contact | @jkelleyrtp                        |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#107] |
+| Tracking issue | [rust-lang/goals#107](https://github.com/rust-lang/goals/issues/107) |
 | Zulip channel  | N/A                                |
+| Teams            | [compiler][], [lang][], [libs][] |
+| Task owners      | @jkelleyrtp, [Santiago Pastorino][], TBD |
 ## Summary
 
 Deliver nightly support some solution to reduce the ergonomic pain of working with ref-counted and cheaply cloneable types.
@@ -86,17 +88,12 @@ The work here is proposed by @jkelleyrtp on behalf of Dioxus Labs. We have fundi
 | Author RFC                 | TBD                         |                     |
 | Design meeting             | ![Team][] [lang]            | 2 meetings expected |
 | RFC decision               | ![Team][] [lang] [libs]     |                     |
-| Nightly implementation     | @spastorino                 |                     |
+| Nightly implementation     | [Santiago Pastorino][]                 |                     |
 | Standard reviews           | ![Team]  [compiler]         |                     |
 | Blog post on Inside Rust   |                             |                     |
 
 * The ![Team][] badge indicates a requirement where Team support is needed.
 
-[Not funded]: https://img.shields.io/badge/Not%20yet%20funded-red
-[Approved]: https://img.shields.io/badge/Approved-green
-[Not approved]: https://img.shields.io/badge/Not%20yet%20approved-red
-[Complete]: https://img.shields.io/badge/Complete-green
-[TBD]: https://img.shields.io/badge/TBD-red
 [Team]: https://img.shields.io/badge/Team%20ask-red
 
 ### Support needed from the project
@@ -110,21 +107,19 @@ As owners of this goal...
 
 The primary project support will be design bandwidth from the [lang team].
 
-## Outputs and milestones
-
-### Outputs
-
-*Final outputs that will be produced*
-
-### Milestones
-
-*Milestones you will reach along the way*
-
 ## Frequently asked questions
 
-[jkelleyrtp]: https://github.com/jkelleyrtp
-[spastorino]: https://github.com/spastorino
 
 ### After this, are we done? Will high-level Rust be great?
 
 Accepting this goal only implies alignment around reducing (or eliminating entirely) the need for explicit clones for reference-counted data. For people attempting to use Rust as part of higher-level frameworks like Dioxus, this is an important step, but one that would hopefully be followed by further ergonomics work. Examples of language changes that would be helpful are described in the (not accepted) goals around a renewed [ergonomics initiative](./ergonomics-initiative.md) and [improve compilation speed](./faster-iterative-builds.md).
+
+[Santiago Pastorino]: https://github.com/spastorino
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[libs]: https://github.com/rust-lang/libs-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

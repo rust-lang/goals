@@ -2,10 +2,12 @@
 
 | Metadata         |                                    |
 |:-----------------|------------------------------------|
-| Contact | @BoxyUwU                           |
+| Contact | [Boxy][]                           |
 | Status           | Accepted                           |
-| Tracking issue   | [rust-lang/goals#100] |
+| Tracking issue   | [rust-lang/goals#100](https://github.com/rust-lang/goals/issues/100) |
 | Zulip channel    | [#project-const-generics][channel] |
+| Teams            | [lang][], [types][] |
+| Task owners      | [Boxy][], [Noah Lev][] [Michael Goulet][], [Michael Goulet][] |
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/260443-project-const-generics/
 ## Summary
 
@@ -53,25 +55,15 @@ Allowing generic parameters to be used in const generic arguments is the only pa
 
 ## Ownership and team asks
 
-**Owner:** @BoxyUwU, project-const-generics lead, T-types member
+**Owner:** [Boxy][], project-const-generics lead, T-types member
 
-This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams.
-
-* Subgoal:
-    * Describe the work to be done and use `↳` to mark "subitems".
-* Owner(s) or team(s):
-    * List the owner for this item (who will do the work) or ![Help wanted][] if an owner is needed.
-    * If the item is a "team ask" (i.e., approve an RFC), put ![Team][] and the team name(s).
-* Status:
-    * List ![Help wanted][] if there is an owner but they need support, for example funding.
-    * Other needs (e.g., complete, in FCP, etc) are also fine.
 
 | Task                         | Owner(s) or team(s)       | Notes |
 | ---------------------------- | ------------------------- | ----- |
 | Discussion and moral support | ![Team][] [lang], [types] |       |
-| Implementation and mentoring | @BoxyUwU                  |       |
-| Implementation               | @camelid @compiler-errors |       |
-| Reviewer                     | @compiler-errors          |       |
+| Implementation and mentoring | [Boxy][]                  |       |
+| Implementation               | [Noah Lev][] [Michael Goulet][] |       |
+| Reviewer                     | [Michael Goulet][]          |       |
 
 ## Outputs and milestones
 
@@ -94,3 +86,14 @@ This section defines the specific work items that are planned and who is expecte
 ### Do you expect `min_generic_const_args` to be stabilized by the end?
 
 No. The feature should be fully implemented such that it does not need any more work to make it ready for stabilization, however I do not intend to actually set the goal of stabilizing it as it may wind up blocked on the new trait solver being stable first.
+
+[Boxy]: https://github.com/BoxyUwU
+[Noah Lev]: https://github.com/camelid
+[Michael Goulet]: https://github.com/compiler-errors
+
+
+[lang]: http://github.com/rust-lang/lang-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

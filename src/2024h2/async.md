@@ -3,11 +3,13 @@
 | Metadata         |                                    |
 |------------------|------------------------------------|
 | Short title      | Async                              |
-| Contact | @tmandry                           |
+| Contact | [Tyler Mandry][]                           |
 | Status           | Accepted                           |
 | Flagship         | Yes                                |
-| Tracking issue   | [rust-lang/goals#105] |
+| Tracking issue   | [rust-lang/goals#105](https://github.com/rust-lang/goals/issues/105) |
 | Zulip channel    | [#wg-async][channel]               |
+| Teams            | [compiler][], [lang][], [libs][] |
+| Task owners      | [Michael Goulet][], [Niko Matsakis][], [Santiago Pastorino][], [Tyler Mandry][], ~~[Michael Goulet][]~~, ~~[compiler]~~ |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/187312-wg-async/
 
@@ -45,7 +47,6 @@ Despite async Rust's popularity, using async I/O makes Rust significantly harder
 
 [afitblog]: https://blog.rust-lang.org/2023/12/21/async-fn-rpit-in-traits.html
 [embassy]: https://github.com/embassy-rs/embassy
-[tokio]: https://tokio.rs/
 
 #### First focus: language parity, interop traits
 
@@ -71,9 +72,9 @@ We have also identified three "stretch goals" that we believe could be completed
 
 #### Resolve the ["send bound"][sb] problem
 
-Although async functions in traits were stabilized, there is currently no way to write a generic function that requires impls where the returned futures are `Send`. This blocks the use of async function in traits in some core ecosystem crates, such as [tower](https://crates.io/crates/tower), which want to work across all kinds of async executors. This problem is called the ["send bound"][sb] problem and there has been extensive discussion of the various ways to solve it. [RFC #3654] has been opened proposing one solution and describing why that path is preferred. Our goal for the year is to adopt *some* solution on stable.
+Although async functions in traits were stabilized, there is currently no way to write a generic function that requires impls where the returned futures are `Send`. This blocks the use of async function in traits in some core ecosystem crates, such as [tower](https://crates.io/crates/tower), which want to work across all kinds of async executors. This problem is called the ["send bound"][sb] problem and there has been extensive discussion of the various ways to solve it. [RFC #3654](https://github.com/rust-lang/rfcs/pull/3654) has been opened proposing one solution and describing why that path is preferred. Our goal for the year is to adopt *some* solution on stable.
 
-A solution to the send bound problem should include a migration path for users of the `trait_variant` crate, if possible. For [RFC #3654] (RTN), this would require implementable trait aliases (see [RFC #3437]).
+A solution to the send bound problem should include a migration path for users of the `trait_variant` crate, if possible. For [RFC #3654](https://github.com/rust-lang/rfcs/pull/3654) (RTN), this would require implementable trait aliases (see [RFC #3437](https://github.com/rust-lang/rfcs/pull/3437)).
 
 #### Reorganize the Async WG
 
@@ -178,18 +179,18 @@ Our eventual goal is to provide Rust users building on async with
 
 ## Ownership and team asks
 
-Here is a detailed list of the work to be done and who is expected to do it. This table includes the work to be done by owners and the work to be done by Rust teams (subject to approval by the team in an RFC/FCP). The overall owners of the async effort (and authors of this goal document) are @tmandry and @nikomatsakis. We have identified owners for subitems below; these may change over time.
+Here is a detailed list of the work to be done and who is expected to do it. This table includes the work to be done by owners and the work to be done by Rust teams (subject to approval by the team in an RFC/FCP). The overall owners of the async effort (and authors of this goal document) are [Tyler Mandry][] and [Niko Matsakis][]. We have identified owners for subitems below; these may change over time.
 
 | Task                       | Owner(s) or team(s)     | Notes |
 |----------------------------|-------------------------|-------|
-| Overall program management | @tmandry, @nikomatsakis |       |
+| Overall program management | [Tyler Mandry][], [Niko Matsakis][] |       |
 
 ### "Send bound" problem
 
 | Task                           | Owner(s) or team(s)  | Notes         |
 |--------------------------------|----------------------|---------------|
-| ~~Implementation~~             | ~~@compiler-errors~~ | ![Complete][] |
-| ~~Author RFC~~                 | @nikomatsakis        | ![Complete][] |
+| ~~Implementation~~             | ~~[Michael Goulet][]~~ | ![Complete][] |
+| ~~Author RFC~~                 | [Niko Matsakis][]        | ![Complete][] |
 | RFC decision                   | ![Team][] [lang]     | ![Complete][] |
 | Stabilization decision         | ![Team][] [lang]     |               |
 
@@ -208,7 +209,7 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 | Author RFC             |                     |                     |
 | RFC decision           | ![Team][] [lang]    |                     |
 | Design meeting         | ![Team][] [lang]    | 2 meetings expected |
-| Author call for usage  | @compiler-errors    |                     |
+| Author call for usage  | [Michael Goulet][]    |                     |
 | Stabilization decision | ![Team][] [lang]    |                     |
 
 ### Trait for async iteration
@@ -224,8 +225,8 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 
 | Task             | Owner(s) or team(s) | Notes |
 |------------------|---------------------|-------|
-| Implementation   | @spastorino         |       |
-| Standard reviews | @tmandry            |       |
+| Implementation   | [Santiago Pastorino][]         |       |
+| Standard reviews | [Tyler Mandry][]            |       |
 
 ### Async drop experiments
 
@@ -238,10 +239,7 @@ Here is a detailed list of the work to be done and who is expected to do it. Thi
 | Standard reviews    | ![Team][] [compiler] |                     |
 (*) Implementation work on async drop experiments is currently unfunded. We are trying to figure out next steps.
 
-[Approved]: https://img.shields.io/badge/Approved-green
-[Not approved]: https://img.shields.io/badge/Not%20yet%20approved-red
 [Complete]: https://img.shields.io/badge/Complete-green
-[TBD]: https://img.shields.io/badge/TBD-red
 
 ### Support needed from the project
 
@@ -273,7 +271,7 @@ Async fn in traits do not currently support native dynamic dispatch. We have exp
 
 There has been extensive discussion about the best design for the "Stream" or "async iter" trait and we judge that the design space is well understood. We would like to unblock generator syntax in 2025 which will require some form of trait.
 
-The majority of the debate about the trait has been on the topic of whether to base the trait on a `poll_next` function, as we do today, or to try and make the trait use `async fn next`, making it more anaologous with the `Iterator` trait (and potentially even making it be two versions of a single trait). We will definitely explore forwards compatibility questions as part of this discussion. @nikomatsakis for example still wants to explore maybe-async-like designs, especially for combinator APIs like `map`. However, we also refer to the design axiom that "when in doubt, zero-cost is our compass" -- we believe we should be able to stabilize a trait that does the low-level details right, and then design higher level APIs atop that.
+The majority of the debate about the trait has been on the topic of whether to base the trait on a `poll_next` function, as we do today, or to try and make the trait use `async fn next`, making it more anaologous with the `Iterator` trait (and potentially even making it be two versions of a single trait). We will definitely explore forwards compatibility questions as part of this discussion. [Niko Matsakis][] for example still wants to explore maybe-async-like designs, especially for combinator APIs like `map`. However, we also refer to the design axiom that "when in doubt, zero-cost is our compass" -- we believe we should be able to stabilize a trait that does the low-level details right, and then design higher level APIs atop that.
 
 ### Why do you say that we lack a vision, don't we have an [async vision doc][avd]?
 
@@ -285,3 +283,18 @@ Keyword generics is an ambitious initiative to enable code that is "maybe async"
 
 [MCP 727]: https://github.com/rust-lang/compiler-team/issues/727
 [sb]: https://smallcultfollowing.com/babysteps/blog/2023/02/01/async-trait-send-bounds-part-1-intro/
+
+[Michael Goulet]: https://github.com/compiler-errors
+[Niko Matsakis]: https://github.com/nikomatsakis
+[Santiago Pastorino]: https://github.com/spastorino
+[Tyler Mandry]: https://github.com/tmandry
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[libs]: https://github.com/rust-lang/libs-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green
+[Not funded]: https://img.shields.io/badge/Not%20yet%20funded-red

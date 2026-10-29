@@ -2,11 +2,13 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @traviscross                       |
+| Contact | [TC][]                       |
 | Status         | Accepted                           |
 | Flagship         | Yes                                |
-| Tracking issue | [rust-lang/goals#117] |
+| Tracking issue | [rust-lang/goals#117](https://github.com/rust-lang/goals/issues/117) |
 | Zulip channel  | [#edition][channel]                |
+| Teams            | [lang][], [leadership-council][], [types][] |
+| Task owners      | (none) |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/268952-edition
 ## Summary
@@ -15,7 +17,7 @@ Feature complete status for Rust 2024, with final release to occur in early 2025
 
 ## Motivation
 
-[RFC #3501] confirmed the desire to ship a Rust edition in 2024, continuing the pattern of shipping a new Rust edition every 3 years. Our goal for 2024 H2 is to stabilize a new edition on nightly by the end of 2024.
+[RFC #3501](https://github.com/rust-lang/rfcs/pull/3501) confirmed the desire to ship a Rust edition in 2024, continuing the pattern of shipping a new Rust edition every 3 years. Our goal for 2024 H2 is to stabilize a new edition on nightly by the end of 2024.
 
 ### The status quo
 
@@ -50,17 +52,17 @@ The "Edition Axioms" were [laid out in RFC #3085](https://rust-lang.github.io/rf
 
 ## Ownership and team asks
 
-**Owner:** @traviscross
+**Owner:** [TC][]
 
 | Task                     | Owner(s) or team(s)            | Notes                       |
 | ------------------------ | ------------------------------ | --------------------------- |
-| RFC decision             | ![Team][] [leadership-council] | ![Complete][] ([RFC #3501]) |
+| RFC decision             | ![Team][] [leadership-council] | ![Complete][] ([RFC #3501](https://github.com/rust-lang/rfcs/pull/3501)) |
 | Stabilization decision   | ![Team][] [lang] [types]       |                             |
 | Top-level Rust blog post |                                |                             |
 
 ## Outputs and milestones
 
-* *Owner:* @traviscross
+* *Owner:* [TC][]
 
 ### Outputs
 
@@ -80,3 +82,14 @@ The "Edition Axioms" were [laid out in RFC #3085](https://rust-lang.github.io/rf
 ## Frequently asked questions
 
 None yet.
+
+[TC]: https://github.com/traviscross
+
+
+[lang]: http://github.com/rust-lang/lang-team
+[leadership-council]: https://github.com/rust-lang/leadership-council
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

@@ -2,11 +2,13 @@
 
 | Metadata         |                                    |
 | :--              | :--                                |
-| Contact | @BoxyUwU                           |
-| Status           | Proposed                           |
-| Tracking issue   | [rust-lang/goals#405] |
+| Contact | [Boxy][]                           |
+| Status           | Accepted                           |
+| Tracking issue   | [rust-lang/goals#405](https://github.com/rust-lang/goals/issues/405) |
 | Zulip channel    | N/A                                |
-| [types] champion | @boxyuwu                           |
+| [types] champion | [Boxy][]                           |
+| Teams            | [types][] |
+| Task owners      | [Boxy][], [lcnr][] |
 
 ## Summary
 
@@ -34,6 +36,17 @@ All type system components should be thoroughly documented. Contributors should 
 | Task                         | Owner(s) or team(s) | Notes |
 |------------------------------|---------------------|-------|
 | Discussion and moral support | ![Team][] [types]   |       |
-| Triage Analysis Chapter      | @BoxyUwU            |       |
-| Const Generics Documentation | @BoxyUwU            |       |
-| New Solver Documentation     | @BoxyUwU, @lcnr     |       |
+| Triage Analysis Chapter      | [Boxy][]            |       |
+| Const Generics Documentation | [Boxy][]            |       |
+| New Solver Documentation     | [Boxy][], [lcnr][]     |       |
+
+
+[Boxy]: https://github.com/BoxyUwU
+[Boxy]: https://github.com/boxyuwu
+[lcnr]: https://github.com/lcnr
+
+
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

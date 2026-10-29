@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @nikomatsakis                      |
-| Status             | Proposed                           |
+| Contact   | [Niko Matsakis][]                      |
+| Status             | Accepted                           |
 | Zulip channel      | [#vision-doc-2025][channel]        |
-| Tracking issue     | [rust-lang/goals#269] |
+| Tracking issue     | [rust-lang/goals#269](https://github.com/rust-lang/goals/issues/269) |
+| Teams            | [leadership-council][] |
+| Task owners      | vision team |
 
 ## Summary
 
@@ -94,3 +96,12 @@ Once we've conducted sufficient interviews and assessed that we have adequate da
 ### Should we rename the "Vision Doc"?
 
 Maybe! The better name might be "State of the Rust Union" or something like that. The current name "Vision Doc" suggests we're primarily focused on future direction, but our actual goal is to understand where we are now and use that as a foundation for future planning. A name like "State of the Rust Union" might better capture that we're assessing the current state of Rust adoption, usage, and community needs across different domains and user segments.
+
+
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[leadership-council]: https://github.com/rust-lang/leadership-council
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

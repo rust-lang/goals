@@ -2,13 +2,15 @@
 
 | Metadata             |                                    |
 | :--                  | :--                                |
-| Contact     | @PLeVasseur                        |
-| Status               | Proposed                           |
-| Tracking issue       | [rust-lang/goals#391] |
+| Contact     | [Pete LeVasseur][]                        |
+| Status               | Accepted                           |
+| Tracking issue       | [rust-lang/goals#391](https://github.com/rust-lang/goals/issues/391) |
 | Zulip channel        | #t-spec                            |
-| [bootstrap] champion | @kobzol                            |
-| [lang] champion      | @nikomatsakis                      |
-| [spec] champion      | @PLeVasseur                        |
+| [bootstrap] champion | [Jakub Beránek][]                            |
+| [lang] champion      | [Niko Matsakis][]                      |
+| [spec] champion      | [Pete LeVasseur][]                        |
+| Teams            | [bootstrap][], [lang][], [opsem][], [spec][], [types][] |
+| Task owners      | [Pete LeVasseur][], Contributors from Ferrous Systems and others TBD, `t-spec` and contributors from Ferrous Systems |
 
 
 ## Summary
@@ -23,7 +25,7 @@ The FLS was graciously transferred from Ferrous Systems to the Rust Project. In 
 
 The target audience here will be those that have a vested interest in Rust specification work and want to see movement forward in ensuring that our documents are as correct and complete as possible.
 
-Keeping up with documentation is not always the most glamorous role for any project. And folks like @ehuss and others are doing an outstanding job at trying to keep the Reference current with actual code behavior. This is a hard job just for one document like the Reference. It will be even more difficult adding another core document like the FLS. But that doesn't necessarily mean we can't keep the FLS as up to date as is needed by its users.
+Keeping up with documentation is not always the most glamorous role for any project. And folks like [Eric Huss][] and others are doing an outstanding job at trying to keep the Reference current with actual code behavior. This is a hard job just for one document like the Reference. It will be even more difficult adding another core document like the FLS. But that doesn't necessarily mean we can't keep the FLS as up to date as is needed by its users.
 
 ### Solicitation of stakeholder involvement
 
@@ -45,12 +47,12 @@ The shiny future we are working towards is to ensure that we have the capability
 
 ## Ownership and team asks
 
-**Owner:** @PLeVasseur will champion this project goal.
+**Owner:** [Pete LeVasseur][] will champion this project goal.
 
 | Task                               | Owner(s) or team(s)            | Notes                           |
 |------------------------------------|--------------------------------|---------------------------------|
 | Discussion and moral support       | ![Team][] [spec], [lang]       |                                 |
-| Adjust tooling, as needed          | @PLeVasseur                    | Pete to find appropriate person |
+| Adjust tooling, as needed          | [Pete LeVasseur][]                    | Pete to find appropriate person |
 | Standard reviews                   | ![Team][] [lang],[opsem], [types], [bootstrap] | For any process changes, document updates and/or tooling integration     |
 | Continued updates for the FLS | Contributors from Ferrous Systems and others TBD               |                                 |
 | Review of updates to the FLS | `t-spec` and contributors from Ferrous Systems                |                                 |
@@ -74,3 +76,19 @@ The safety-critical Rust community actively and passively benefits from the FLS,
 ### What happens if the FLS and Reference combine as one specification document?
 
 That's actually a potential outcome of the `t-spec` work in the future. So this may not be totally theoretical. Hopefully the processes we come up with are not so document specific and they can withstand such a merger.
+
+
+[Pete LeVasseur]: https://github.com/PLeVasseur
+[Eric Huss]: https://github.com/ehuss
+[Jakub Beránek]: https://github.com/kobzol
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[bootstrap]: https://github.com/rust-lang/rust
+[lang]: http://github.com/rust-lang/lang-team
+[opsem]: https://github.com/rust-lang/opsem-team
+[spec]: https://github.com/rust-lang/spec
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

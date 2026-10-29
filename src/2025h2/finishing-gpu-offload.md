@@ -2,13 +2,15 @@
 
 | Metadata              |                                                  |
 | :-------------------- | -------------------------------------------------|
-| Contact      | @ZuseZ4                                          |
-| Status                | Proposed                                         |
-| Tracking issue        | [rust-lang/goals#109]               |
-| Other tracking issues | [rust-lang/rust#124509]                          |
+| Contact      | [Manuel Drehwald][]                                          |
+| Status                | Accepted                                         |
+| Tracking issue        | [rust-lang/goals#109](https://github.com/rust-lang/goals/issues/109)               |
+| Other tracking issues | [rust-lang/rust#124509](https://github.com/rust-lang/rust/issues/124509)                          |
 | Zulip channel         | [#wg-autodiff][channel]                          |
-| [compiler] champion | @ZuseZ4 |
-| [lang] champion | @traviscross |
+| [compiler] champion | [Manuel Drehwald][] |
+| [lang] champion | [TC][] |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [Manuel Drehwald][], LLVM offload/GPU contributors |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/390790-wg-autodiff
 
@@ -27,7 +29,7 @@ The `std::autodiff` module is fully upstreamed, but not shipped on nightly yet t
 The standalone `std::batching` feature is mostly implemented in a PR, but not yet upstreamed due to requested changes, to better interact with Rust's SIMD types. I hope to train a contributor to implement the requested changes to increase the bus factor.
 The `std::offload` feature is partly upstreamed. The "host" side, which handles the CPU code is ready. For the "device" side, a first PR exists, but is not yet reviewed or sufficiently tested. We also expect further follow-up PRs to expose more GPU features.
 
-@oli-obk has done a great job reviewing my offload host PR to make sure that code quality matches rustc standards, but expressed that he isn't comfortable reviewing it on a technical side for correct LLVM/offload usage.
+[Oli Scherer][] has done a great job reviewing my offload host PR to make sure that code quality matches rustc standards, but expressed that he isn't comfortable reviewing it on a technical side for correct LLVM/offload usage.
 For that I collaborated with @jdoerfert and @kevinsala from the LLVM side. Further, individuals at both AMD and NVIDIA gave feedback on my design and will continue to do so.
 In general, the design is somewhat different from what we have in other languages, so we will likely run into some challenges and keep iterating.
 
@@ -57,5 +59,17 @@ Authors of Machine Learning or Linear Algebra libraries will further be able to 
 | Lang-team experiment | ![Team][] [lang][]                               | ![Complete][]                                                                                                                        |
 | Standard reviews     | ![Team][] [compiler]                             | Review contributions to `rustc_codegen_llvm` and other parts of the backend                                                          |
 | LLVM reviews         | LLVM offload/GPU contributors                    | Individual contributors at AMD/NVIDIA/LLNL agreed to review my code from the LLVM or GPU side                                        |
-| Do the work          | @ZuseZ4                                          |                                                                                                                                      |
-## Frequently asked questions
+| Do the work          | [Manuel Drehwald][]                                          |                                                                                                                                      |
+
+
+[Manuel Drehwald]: https://github.com/ZuseZ4
+[Oli Scherer]: https://github.com/oli-obk
+[TC]: https://github.com/traviscross
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
+[Complete]: https://img.shields.io/badge/Complete-green

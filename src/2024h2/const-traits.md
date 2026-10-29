@@ -2,10 +2,12 @@
 
 | Metadata       |                                             |
 | ---            | ---                                         |
-| Contact | @fee1-dead                                |
+| Contact | [Deadbeef][]                                |
 | Status         | Accepted                                    |
-| Tracking issue | [rust-lang/goals#106]          |
+| Tracking issue | [rust-lang/goals#106](https://github.com/rust-lang/goals/issues/106)          |
 | Zulip channel  | [#t-compiler/project-const-traits][channel] |
+| Teams            | [lang][], [types][] |
+| Task owners      | [Deadbeef][] and project-const-traits |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/419616-t-compiler.2Fproject-const-traits
 
@@ -47,26 +49,18 @@ None.
 
 ## Ownership and team asks
 
-**Owner:** @fee1-dead
-
-This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams.
-
-* Subgoal:
-    * Describe the work to be done and use `↳` to mark "subitems".
-* Owner(s) or team(s):
-    * List the owner for this item (who will do the work) or ![Help wanted][] if an owner is needed.
-    * If the item is a "team ask" (i.e., approve an RFC), put ![Team][] and the team name(s).
-* Status:
-    * List ![Help wanted][] if there is an owner but they need support, for example funding.
-    * Other needs (e.g., complete, in FCP, etc) are also fine.
+**Owner:** [Deadbeef][]
 
 | Task                         | Owner(s) or team(s)                 | Notes |
 | ---------------------------- | ----------------------------------- | ----- |
-| Implementation               | @fee1-dead and project-const-traits |       |
+| Implementation               | [Deadbeef][] and project-const-traits |       |
 | Discussion and moral support | ![Team][] [types] [lang]            |       |
 
-## Frequently asked questions
+[Deadbeef]: https://github.com/fee1-dead
 
-### What do I do with this space?
 
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the design axioms in the order that you did? It's also a good place to put the answers to any questions that come up during discussion. The expectation is that this FAQ section will grow as the goal is discussed and eventually should contain a complete summary of the points raised along the way.*
+[lang]: http://github.com/rust-lang/lang-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

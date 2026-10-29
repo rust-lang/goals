@@ -2,7 +2,7 @@
 
 | Metadata | |
 | --- | --- |
-| Contact | @joshtriplett |
+| Contact | [Josh Triplett][] |
 | Status | Not accepted |
 | Zulip channel  | N/A                                |
 
@@ -138,4 +138,5 @@ The initial output will be a pair of RFCs: one for an experimental integration o
 - Compiler RFC: Integrated C compiler
 - Lang RFC: Rust language support for seamless C integration
 
-## Frequently asked questions
+
+[Josh Triplett]: https://github.com/joshtriplett

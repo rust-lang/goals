@@ -2,13 +2,15 @@
 
 | Metadata            |                                                                                           |
 | :--                 | :--                                                                                       |
-| Contact    | @JoelMarcey                                                                               |
-| Status              | Proposed                                                                                  |
-| Tracking issue      | [rust-lang/goals#388]                                                        |
+| Contact    | [Joel Marcey][]                                                                               |
+| Status              | Accepted                                                                                  |
+| Tracking issue      | [rust-lang/goals#388](https://github.com/rust-lang/goals/issues/388)                                                        |
 | Zulip channel       | [t-lang/interop](https://rust-lang.zulipchat.com/#narrow/channel/427678-t-lang.2Finterop) |
-| [compiler] champion | @oli-obk                                                                                  |
-| [lang] champion     | @tmandry                                                                                  |
-| [libs] champion     | @dtolnay                                                                                  |
+| [compiler] champion | [Oli Scherer][]                                                                                  |
+| [lang] champion     | [Tyler Mandry][]                                                                                  |
+| [libs] champion     | [David Tolnay][]                                                                                  |
+| Teams            | [compiler][], [lang][], [libs][], [opsem][] |
+| Task owners      | [Joel Marcey][] |
 
 
 ## Summary
@@ -75,7 +77,7 @@ Fundamentally, this goal is about organizing knowledge in a useful way. I will b
 
 | Task                         | Owner(s) or team(s)                             | Notes                                          |
 |------------------------------|-------------------------------------------------|------------------------------------------------|
-| Author problem statements    | @JoelMarcey                                    | External contributions welcome and anticipated |
+| Author problem statements    | [Joel Marcey][]                                    | External contributions welcome and anticipated |
 | Standard reviews             | ![Team][] [lang], [compiler], [libs], [opsem]   | Problem statement review                       |
 
 ## Frequently asked questions
@@ -99,3 +101,18 @@ I don't think it's clear that it is! While the risk of UB goes away if you can r
 ### I notice you wrote "implementors" above. Why not "implementers"?
 
 This bothered me too, and [this internals thread](https://internals.rust-lang.org/t/spelling-bikeshed-implementor-or-implementer/16926/14) explained why it was so noticeable to me (and likely other Rustaceans).
+
+
+[Joel Marcey]: https://github.com/JoelMarcey
+[David Tolnay]: https://github.com/dtolnay
+[Oli Scherer]: https://github.com/oli-obk
+[Tyler Mandry]: https://github.com/tmandry
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[libs]: https://github.com/rust-lang/libs-team
+[opsem]: https://github.com/rust-lang/opsem-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

@@ -3,10 +3,12 @@
 | Metadata           |                                    |
 | :--                | :--                                |
 | Short title        | Crates.io mirroring                |
-| Contact   | @walterhpearce                     |
+| Contact   | [walterhpearce][]                     |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#271] |
+| Tracking issue     | [rust-lang/goals#271](https://github.com/rust-lang/goals/issues/271) |
+| Teams            | [cargo][], [crates-io][], [infra][], [leadership-council][], [release][] |
+| Task owners      | [Josh Triplett][], [walterhpearce][] |
 
 ## Summary
 
@@ -32,14 +34,14 @@ Finally, supply chain security is a growing concern, particularly among corporat
 
 We would like to have a experimental out-of-band version of a signing pipeline for the project for releases and crates.io. We expect this 6 month goal to consist of standing up experimental versions of the infrastructure and systems required for utilizing TUF on releases and crates with external commands and forks of the appropriate tools. This experimental version shall be a in-kind implementation of the RFC which is discussed in this goal. As a part of this process, we wish to take appropriate team time for discussion of the RFC for mirroring and signing to come to a consensus. The RFC shall be a transforming description ("living documentation") of the MVP implementation in order to drive discussion and show proof-of-concept to the appropriate teams.
 
-This goal shall include a series of educational materials (ex: blog posts, broken-down RFC components, or other materials) which discuss the history of artifact signing, current crate and release security, and the driving goals behind requiring cryptographic verification of Rust Project artifacts and why we have come to this solution. We hope to provide this material to interested parties across the project, with project-team-specific materials, to help drive consensus to this solution. These materials will not assume background knowledge of TUF or the TUF specification, and will provide motivation for the selection of TUF over other possibilities. These materials shall be crafted by the project team (@walterhpearce & @joshtriplett)
+This goal shall include a series of educational materials (ex: blog posts, broken-down RFC components, or other materials) which discuss the history of artifact signing, current crate and release security, and the driving goals behind requiring cryptographic verification of Rust Project artifacts and why we have come to this solution. We hope to provide this material to interested parties across the project, with project-team-specific materials, to help drive consensus to this solution. These materials will not assume background knowledge of TUF or the TUF specification, and will provide motivation for the selection of TUF over other possibilities. These materials shall be crafted by the project team ([walterhpearce][] & [Josh Triplett][])
 
 We are requesting the following activities from Rust Project teams:
 - Leadership Council:
   - Review of threat models, policy decision on whether those are the correct threat models to target, general approval about the use of a quorum to address those threat models.
 - Cargo Team:
   - Review and approval of design for index changes and crate verification
-  - Review and approval of incremental bandwidth usage for updates using novel index update mechanism (to be created by @walterhpearce)
+  - Review and approval of incremental bandwidth usage for updates using novel index update mechanism (to be created by [walterhpearce][])
 - Crates.io Team:
   - Review and approval of design for index changes
   - Review and approval of rotation & revocation strategy
@@ -85,8 +87,8 @@ The project choosing to adopt this strategy and infrastructure will require ongo
 
 | Task                                              | Owner(s) or team(s) | Notes |
 |---------------------------------------------------|---------------------|-------|
-| Inside Rust blog post about proof-of-concept | @walterhpearce      |       |
-| Series of documents (RFC components or Inside Rust blog posts) | @walterhpearce, @joshtriplett     |       |
+| Inside Rust blog post about proof-of-concept | [walterhpearce][]      |       |
+| Series of documents (RFC components or Inside Rust blog posts) | [walterhpearce][], [Josh Triplett][]     |       |
 | Policy decision | ![Team][] [leadership-council]      | 1 hour synchronously discussing the threat models, policy, and quorum mechanism. Note: The ask from the Leadership Council is not a detailed exploration of *how* we address these threat models; rather, this will be a presentation of the threat models and a policy decision that the project cares about those threat models, along with the specific explanation of why a quorum is desirable to address those threat models.      |
 | Design meeting | ![Team][] [cargo]      | 1 hour Overall Design and threat model |
 | Design meeting | ![Team][] [cargo]      | 1 hour General design/implementation for index verification |
@@ -100,8 +102,8 @@ The project choosing to adopt this strategy and infrastructure will require ongo
 
 | Task                                  | Owner(s) or team(s)                     | Notes                                                                                                                       |
 |---------------------------------------|-----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| Further revisions to RFC              | @walterhpearce, @joshtriplett           |                                                                                                                             |
-| Implementation and proof-of-concept deployment | @walterhpearce    |                                                                                                                             |
+| Further revisions to RFC              | [walterhpearce][], [Josh Triplett][]           |                                                                                                                             |
+| Implementation and proof-of-concept deployment | [walterhpearce][]    |                                                                                                                             |
 
 ### Definitions
 
@@ -117,3 +119,16 @@ Definitions for terms used above:
 * *Standard reviews* refers to reviews for PRs against the repository; these PRs are not expected to be unduly large or complicated.
 * *Prioritized nominations* refers to prioritized lang-team response to nominated issues, with the expectation that there will be *some* response from the next weekly triage meeting.
 * *Dedicated review* means identifying an individual (or group of individuals) who will review the changes, as they're expected to require significant context.
+
+[Josh Triplett]: https://github.com/joshtriplett
+[walterhpearce]: https://github.com/walterhpearce
+
+
+[cargo]: https://github.com/rust-lang/cargo
+[crates-io]: https://github.com/rust-lang/crates.io
+[infra]: https://github.com/rust-lang/infra-team
+[leadership-council]: https://github.com/rust-lang/leadership-council
+[release]: https://github.com/rust-lang/release-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

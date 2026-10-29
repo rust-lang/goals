@@ -2,15 +2,17 @@
 
 | Metadata           |                                                          |
 | :--                | :--                                                      |
-| Contact   | @davidtwco                                               |
+| Contact   | [David Wood][]                                               |
 | Status             | Accepted                                                 |
 | Zulip channel      | [#goals/2025h1/rustc-perf-improvements][channel] |
-| Tracking issue     | [rust-lang/goals#275]                       |
+| Tracking issue     | [rust-lang/goals#275](https://github.com/rust-lang/goals/issues/275)                       |
+| Teams            | [compiler][], [infra][] |
+| Task owners      | [James][], [Jakub Beránek][], [David Wood][] |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/478771-goals.2F2025h1.2Frustc-perf-improvements
 
-*Arm's Rust team is @davidtwco, @adamgemmell, @jacobbramley, @JamieCunliffe and @Jamesbarford.
-This goal will be primarily worked on by @Jamesbarford, but @davidtwco can always be contacted for
+*Arm's Rust team is [David Wood][], [Adam Gemmell][], @jacobbramley, @JamieCunliffe and [James][].
+This goal will be primarily worked on by [James][], but [David Wood][] can always be contacted for
 updates.*
 
 ## Summary
@@ -73,12 +75,12 @@ will be added to rustc-perf, but this is unlikely to warrant further goals.
 | Task                                          | Owner(s) or team(s)    | Notes                                           |
 |-----------------------------------------------|------------------------|-------------------------------------------------|
 | Discussion and moral support                  | ![Team][] [infra]      |                                                 |
-| Improve rustc-perf implementation work        | @Jamesbarford, @Kobzol |                                                 |
+| Improve rustc-perf implementation work        | [James][], [Jakub Beránek][] |                                                 |
 | Standard reviews                              | ![Team][] [infra]      |                                                 |
 | Deploy to production                          | ![Team][] [infra]      | rustc-perf improvements, testing infrastructure |
-| Draft performance regression policy           | @davidtwco             |                                                 |
+| Draft performance regression policy           | [David Wood][]             |                                                 |
 | Policy decision                               | ![Team][] [compiler]   | Update performance regression policy            |
-| Inside Rust blog post announcing improvements | @davidtwco             |                                                 |
+| Inside Rust blog post announcing improvements | [David Wood][]             |                                                 |
 
 ### Definitions
 
@@ -109,6 +111,15 @@ Definitions for terms used above:
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html)
       describes a change to the standard library.
 
-## Frequently asked questions
 
-None yet.
+[James]: https://github.com/Jamesbarford
+[Jakub Beránek]: https://github.com/Kobzol
+[Adam Gemmell]: https://github.com/adamgemmell
+[David Wood]: https://github.com/davidtwco
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[infra]: https://github.com/rust-lang/infra-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

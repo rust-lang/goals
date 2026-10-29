@@ -2,10 +2,12 @@
 
 | Metadata       |                                    |
 |----------------|------------------------------------|
-| Contact | @notriddle                         |
+| Contact | [Michael Howell][]                         |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#112] |
+| Tracking issue | [rust-lang/goals#112](https://github.com/rust-lang/goals/issues/112) |
 | Zulip channel  | N/A                                |
+| Teams            | [rustdoc][], [rustdoc-frontend][] |
+| Task owners      | [Michael Howell][] |
 ## Summary
 
 To make rustdoc's search engine more useful:
@@ -61,15 +63,13 @@ The goal is to reach this point *without trying to be a better Google than Googl
 
 ## Ownership and team asks
 
-**Owner:** @notriddle
-
-*This section defines the specific work items that are planned and who is expected to do them. It should also include what will be needed from Rust teams. The table below shows some common sets of asks and work, but feel free to adjust it as needed. Every row in the table should either correspond to something done by a contributor or something asked of a team. For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. For things asked of teams, list ![Team][] and the name of the team. The things typically asked of teams are defined in the [Definitions](#definitions) section below.*
+**Owner:** [Michael Howell][]
 
 | Task                                        | Owner(s) or team(s)          | Notes |
 |---------------------------------------------|------------------------------|-------|
 | Discussion and moral support                | ![Team][] [rustdoc]          |       |
-| Implementation: show type signature in SERP | @notriddle                   |       |
-| Implementation: tweak search algo           | @notriddle                   |       |
+| Implementation: show type signature in SERP | [Michael Howell][]                   |       |
+| Implementation: tweak search algo           | [Michael Howell][]                   |       |
 | Standard reviews                            | ![Team][] [rustdoc-frontend] |       |
 | Design meeting                              | ![Team][] [rustdoc-frontend] |       |
 | FCP decision(s)                             | ![Team][] [rustdoc-frontend] |       |
@@ -98,8 +98,17 @@ Definitions for terms used above:
 
 ### Search over all of the crates when?
 
-Docs.rs can do it if they want, but @notriddle isn't signing up for a full-time job dealing with SEO bad actors.
+Docs.rs can do it if they want, but [Michael Howell][] isn't signing up for a full-time job dealing with SEO bad actors.
 
 ### Full-text search when?
 
 That path is pretty rough. [Bugs](https://github.com/rust-lang/mdBook/issues/1286), [enormous size](https://github.com/elixir-lang/ex_doc/issues/1732), and contentious decisions on how to handle synonyms abound.
+
+[Michael Howell]: https://github.com/notriddle
+
+
+[rustdoc]: https://github.com/rust-lang/rust
+[rustdoc-frontend]: https://www.rust-lang.org/governance/teams
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

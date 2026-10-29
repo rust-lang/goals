@@ -2,10 +2,12 @@
 
 | Metadata       |                                           |
 |----------------|-------------------------------------------|
-| Contact | @lcnr                                   |
+| Contact | [lcnr][]                                   |
 | Status         | Accepted                                  |
-| Tracking issue | [rust-lang/goals#113]        |
+| Tracking issue | [rust-lang/goals#113](https://github.com/rust-lang/goals/issues/113)        |
 | Zulip channel  | [#t-types/trait-system-refactor][channel] |
+| Teams            | [rust-analyzer][], [types][] |
+| Task owners      | [Michael Goulet][], [lcnr][], TBD, owner and others |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/364551-t-types.2Ftrait-system-refactor
 ## Summary
@@ -49,13 +51,12 @@ In order of importance, the next-generation trait solver should be:
 - maintainable: the implementation is maintainable, extensible, and approachable to new contributors 
 - performant: the implementation is efficient, improving compile-times 
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
-**Owner:** @lcnr
+**Owner:** [lcnr][]
 
-Add'l implementation work: @compiler-errors
+Add'l implementation work: [Michael Goulet][]
 
 | Task                         | Owner(s) or team(s) | Notes |
 |------------------------------|---------------------|-------|
@@ -65,7 +66,7 @@ Add'l implementation work: @compiler-errors
 
 | Task                   | Owner(s) or team(s)       | Notes |
 |------------------------|---------------------------|-------|
-| Implementation         | @lcnr, @compiler-errors   |       |
+| Implementation         | [lcnr][], [Michael Goulet][]   |       |
 | Standard reviews       | ![Team][] [types]         |       |
 | Standard reviews       | ![Team][] [rust-analyzer] |       |
 | Stabilization decision | ![Team][] [types][]       |       |
@@ -91,14 +92,14 @@ Add'l implementation work: @compiler-errors
 
 See next few steps :3
 
-### Outputs
-
-### Milestones
-
-## Frequently asked questions
-
-### What do I do with this space?
-
-*This is a good place to elaborate on your reasoning above -- for example, why did you put the design axioms in the order that you did? It's also a good place to put the answers to any questions that come up during discussion. The expectation is that this FAQ section will grow as the goal is discussed and eventually should contain a complete summary of the points raised along the way.*
-
 [unsoundnesses]: https://github.com/orgs/rust-lang/projects/44
+
+[Michael Goulet]: https://github.com/compiler-errors
+[lcnr]: https://github.com/lcnr
+
+
+[rust-analyzer]: https://github.com/rust-lang/rust-analyzer
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

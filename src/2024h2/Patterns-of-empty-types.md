@@ -2,10 +2,12 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @Nadrieril                         |
+| Contact | [@Nadrieril][]                         |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#115] |
+| Tracking issue | [rust-lang/goals#115](https://github.com/rust-lang/goals/issues/115) |
 | Zulip channel  | N/A                                |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [@Nadrieril][], Goal owner |
 ## Summary
 
 Introduce an RFC for never patterns or other solutions for patterns involving uninhabited types.
@@ -80,9 +82,9 @@ The ideal endpoint is that users never have code to handle a pattern of empty ty
 
 ## Ownership and team asks
 
-**Owner:** @Nadrieril
+**Owner:** [@Nadrieril][]
 
-I (@Nadrieril) am putting forward my own contribution for driving this forward, both on the RFC and
+I ([@Nadrieril][]) am putting forward my own contribution for driving this forward, both on the RFC and
 implementation sides. I am an experienced compiler contributor and have been driving this forward
 already for several months.
 
@@ -93,8 +95,8 @@ already for several months.
   the compiler team, but not more than the ordinary.
 | Task                         | Owner(s) or team(s)  | Notes |
 | ---------------------------- | -------------------- | ----- |
-| Author RFC                   | @Nadrieril           |       |
-| Implementation               | @Nadrieril           |       |
+| Author RFC                   | [@Nadrieril][]           |       |
+| Implementation               | [@Nadrieril][]           |       |
 | Standard reviews             | ![Team][] [compiler] |       |
 | Discussion and moral support | ![Team][] [lang]     |       |
 | Author stabilization report  | Goal owner           |       |
@@ -103,8 +105,15 @@ Note:
 
 * RFC decisions, Design Meetings, and Stabilizaton decisions were intentionally not included in the above list of asks. The [lang] team is not sure it can commit to completing those reviews on a reasonable timeline.
 
-## Frequently asked questions
-
 [`exhaustive_patterns`]: https://github.com/rust-lang/rust/issues/51085
 [`min_exhaustive_patterns`]: https://github.com/rust-lang/rust/issues/119612
 [`never_patterns`]: https://github.com/rust-lang/rust/issues/118155
+
+[@Nadrieril]: https://github.com/Nadrieril
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

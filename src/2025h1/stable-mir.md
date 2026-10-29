@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :--                | :--                                |
-| Contact   | @celinval                          |
+| Contact   | [Celina G. Val][]                          |
 | Status             | Accepted                           |
 | Zulip channel      | [#project-rustc-public][channel]     |
-| Tracking issue     | [rust-lang/goals#266] |
+| Tracking issue     | [rust-lang/goals#266](https://github.com/rust-lang/goals/issues/266) |
+| Teams            | [compiler][], [project-rustc-public][] |
+| Task owners      | [Celina G. Val][], Help needed |
 
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/320896-project-rustc-public
 
@@ -71,11 +73,11 @@ fostering innovation and reducing bottlenecks.
 | Task                         | Owner(s) or team(s)            | Notes |
 |------------------------------|--------------------------------|-------|
 | Discussion and moral support | ![Team][] [compiler]           |       |
-| Implementation               | @celinval                      |       |
+| Implementation               | [Celina G. Val][]                      |       |
 | Standard reviews             | ![Team][] [project-rustc-public] |       |
 | Fork configuration           | Help needed                    |       |
 | Documentation                | Help needed                    |       |
-| Publish crate                | @celinval                      |       |
+| Publish crate                | [Celina G. Val][]                      |       |
 
 ### Definitions
 
@@ -83,4 +85,12 @@ Definitions for terms used above:
 
 * *Standard reviews* refers to reviews for PRs against the repository; these PRs are not expected to be unduly large or complicated.
 
-## Frequently asked questions
+
+[Celina G. Val]: https://github.com/celinval
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[project-rustc-public]: https://github.com/rust-lang/rustc_public
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

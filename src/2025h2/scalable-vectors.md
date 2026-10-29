@@ -2,13 +2,15 @@
 
 | Metadata            |                                    |
 | :--                 | :--                                |
-| Contact    | @davidtwco                         |
-| Status              | Proposed                           |
+| Contact    | [David Wood][]                         |
+| Status              | Accepted                           |
 | Zulip channel       | N/A                                |
-| Tracking issue      | [rust-lang/goals#270] |
-| [compiler] champion | @davidtwco                         |
-| [lang] champion     | @nikomatsakis                      |
-| [libs] champion     | @Amanieu                           |
+| Tracking issue      | [rust-lang/goals#270](https://github.com/rust-lang/goals/issues/270) |
+| [compiler] champion | [David Wood][]                         |
+| [lang] champion     | [Niko Matsakis][]                      |
+| [libs] champion     | [Amanieu d'Antras][]                           |
+| Teams            | [compiler][], [lang][], [libs][], [types][] |
+| Task owners      | [David Wood][] |
 
 ## Summary
 
@@ -129,13 +131,13 @@ Rust teams (subject to approval by the team in an RFC/FCP).
 | Task                         | Owner(s) or team(s)                           | Notes                                                      |
 | ---------------------------- | --------------------------------------------- | ---------------------------------------------------------- |
 | Discussion and moral support | ![Team][] [lang], [types], [compiler], [libs] |                                                            |
-| Implementation               | @davidtwco                                    | Part II of Sized Hierarchy implementation                  |
+| Implementation               | [David Wood][]                                    | Part II of Sized Hierarchy implementation                  |
 | Dedicated reviewer           | ![Team][] [types]                             | Review Part II of Sized Hierarchy implementation           |
-| Author RFC                   | @davidtwco                                    | Write [rfcs#3838] in light of [rfcs#3729]                  |
+| Author RFC                   | [David Wood][]                                    | Write [rfcs#3838] in light of [rfcs#3729]                  |
 | Lang-team experiment         | ![Team][] [libs], [compiler]                  | Approve experiment of [rfcs#3838]                          |
-| Implementation               | @davidtwco                                    | Update [rust#143924] after Part II                         |
+| Implementation               | [David Wood][]                                    | Update [rust#143924] after Part II                         |
 | Standard reviews             | ![Team][] [compiler]                          | Review and approve [rust#143924]                           |
-| Implementation               | @davidtwco                                    | Update [stdarch#1509] with SVE types/intrinsics            |
+| Implementation               | [David Wood][]                                    | Update [stdarch#1509] with SVE types/intrinsics            |
 | Standard reviews             | ![Team][] [libs]                              | Review and approve [stdarch#1509]                          |
 | RFC decision                 | ![Team][] [lang]                              | Language team decide whether to accept [rfcs#3729]         |
 | RFC decision                 | ![Team][] [lang]                              | Compiler/Library team decide whether to accept [rfcs#3838] |
@@ -182,3 +184,17 @@ Definitions for terms used above:
 ## Frequently asked questions
 
 None yet.
+
+
+[Amanieu d'Antras]: https://github.com/Amanieu
+[David Wood]: https://github.com/davidtwco
+[Niko Matsakis]: https://github.com/nikomatsakis
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[libs]: https://github.com/rust-lang/libs-team
+[types]: https://github.com/rust-lang/types-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

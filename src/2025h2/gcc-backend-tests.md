@@ -2,17 +2,19 @@
 
 | Metadata              |                                         |
 | --------------------- | --------------------------------------- |
-| Contact      | @GuillaumeGomez                         |
-| Status                | Proposed                                |
-| Other tracking issues | [rust-lang/compiler-team#891]           |
+| Contact      | [Guillaume Gomez][]                         |
+| Status                | Accepted                                |
+| Other tracking issues | [rust-lang/compiler-team#891](https://github.com/rust-lang/compiler-team/issues/891)           |
 | Zulip channel         | [#rustc-codegen-gcc][rustc-codegen-gcc] |
-| [compiler] champion   | @WesleyWiser                            |
-| [infra] champion      | @marcoieni                              |
-| Tracking issue        | [rust-lang/goals#402]      |
+| [compiler] champion   | [Wesley Wiser][]                            |
+| [infra] champion      | [Marco Ieni][]                              |
+| Tracking issue        | [rust-lang/goals#402](https://github.com/rust-lang/goals/issues/402)      |
+| Teams            | [compiler][], [infra][] |
+| Task owners      | [Guillaume Gomez][] |
 
 
 [rustc-codegen-gcc]: https://rust-lang.zulipchat.com/#narrow/channel/386786-rustc-codegen-gcc
-[rust-lang/compiler-team#891]: https://github.com/rust-lang/compiler-team/issues/891
+[rust-lang/compiler-team#891](https://github.com/rust-lang/compiler-team/issues/891): https://github.com/rust-lang/compiler-team/issues/891
 
 ## Summary
 
@@ -55,18 +57,11 @@ It is important for rust developers to be able to test how changes impact the GC
 
 ## Ownership and team asks
 
-> *This section lists out the work to be done and the asks from Rust teams. Every row in the table should either correspond to something done by a contributor or something asked of a team.*
->
-> *For most goals, a single table will suffice, but you can also add subsections with `###`. We give several example subsections below that also demonstrate the most common kinds of goals. Remember that the items in the table only corresponds to what you plan to do over the next 6 months.*
->
-> *For items done by a contributor, list the contributor, or ![Heap wanted][] if you don't yet know who will do it. The owner is ideally identified as a github username like `@ghost`.*
->
-> *For items asked of teams, list ![Team][] and the name of the team, e.g. `![Team][] [compiler]` or `![Team][] [compiler], [lang]` (note the trailing `[]` in `![Team][]`, that is needed for markdown to parse correctly). For team asks, the "task" must be one of the tasks defined in [rust-project-goals.toml](../rust-project-goals.toml) or `cargo rpg check` will error.*
 
 | Task                           | Owner(s) or team(s)           | Notes                                                                                 |
 | ------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------- |
-| Adding new ui annotations      | @GuillaumeGomez               |                                                                                       |
-| Running more GCC backend tests | @GuillaumeGomez               |                                                                                       |
+| Adding new ui annotations      | [Guillaume Gomez][]               |                                                                                       |
+| Running more GCC backend tests | [Guillaume Gomez][]               |                                                                                       |
 | Standard reviews               | ![Team][] [infra], [compiler] | with the help of t-infra and t-compiler for reviews and ensuring is done as they want |
 
 ### Definitions
@@ -88,5 +83,17 @@ For definitions for terms used above, see the [About > Team Asks](https://goals.
     * Compiler [Major Change Proposal (MCP)](https://forge.rust-lang.org/compiler/mcp.html) is used to propose a 'larger than average' change and get feedback from the compiler team.
     * Library [API Change Proposal (ACP)](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html) describes a change to the standard library.
 
-## Frequently asked questions
+
 [extra tests]: https://github.com/rust-lang/rustc_codegen_gcc/tree/master/tests/run
+
+
+[Guillaume Gomez]: https://github.com/GuillaumeGomez
+[Wesley Wiser]: https://github.com/WesleyWiser
+[Marco Ieni]: https://github.com/marcoieni
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[infra]: https://github.com/rust-lang/infra-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

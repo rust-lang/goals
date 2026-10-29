@@ -2,12 +2,14 @@
 
 | Metadata         |                                          |
 | :--------------- | ---------------------------------------- |
-| Contact | @SparrowLii                              |
-| Status           | Proposed                                 |
+| Contact | [Sparrow Li][]                              |
+| Status           | Accepted                                 |
 | Flagship         | Flexible, fast(er) compilation           |
-| Tracking issue   | [rust-lang/goals#121]       |
-| See also         | [rust-lang/rust#113349]                  |
+| Tracking issue   | [rust-lang/goals#121](https://github.com/rust-lang/goals/issues/121)       |
+| See also         | [rust-lang/rust#113349](https://github.com/rust-lang/rust/issues/113349)                  |
 | Zulip channel    | [#t-compiler/wg-parallel-rustc][channel] |
+| Teams            | [compiler][] |
+| Task owners      | [Sparrow Li][] |
 
 | [compiler] champion | @SparrowLi |
 [channel]: https://rust-lang.zulipchat.com/#narrow/channel/187679-t-compiler.2Fwg-parallel-rustc/
@@ -54,20 +56,23 @@ The parallel front end should be:
 - consistent: The compilation result should be consistent with that in single thread by default
 - maintainable: The implementation should be easy to maintain and extend, and not cause confusion to developers who are not familiar with it.
 
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
-**Owner:** @SparrowLii and Parallel Rustc WG own this goal
+**Owner:** [Sparrow Li][] and Parallel Rustc WG own this goal
 
 | Task                         | Owner(s) or team(s)  | Notes |
 | ---------------------------- | -------------------- | ----- |
-| Implementation               | @SparrowLii          |       |
-| Author tests                 | @SparrowLii          |       |
+| Implementation               | [Sparrow Li][]          |       |
+| Author tests                 | [Sparrow Li][]          |       |
 | Discussion and moral support | ![Team][] [compiler] |       |
 
-## Frequently asked questions
-[ICE]: https://github.com/rust-lang/rust/issues?q=is%3Aopen+label%3AWG-compiler-parallel+ice
-[deadlock]: https://github.com/rust-lang/rust/issues?q=is%3Aopen+label%3AWG-compiler-parallel+deadlock
-[test]: https://github.com/rust-lang/rust/issues/118698
-[issues]: https://github.com/rust-lang/rust/labels/WG-compiler-parallel
+
+
+[Sparrow Li]: https://github.com/SparrowLii
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

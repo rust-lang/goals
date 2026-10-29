@@ -2,11 +2,13 @@
 
 | Metadata       |                                    |
 | ---            | ---                                |
-| Contact | @ZuseZ4                            |
+| Contact | [Manuel Drehwald][]                            |
 | Status         | Accepted                           |
-| Tracking issue | [rust-lang/goals#109] |
-| Other tracking issues | [rust-lang/rust#124509], [rust-lang/rust#124509] |
+| Tracking issue | [rust-lang/goals#109](https://github.com/rust-lang/goals/issues/109) |
+| Other tracking issues | [rust-lang/rust#124509](https://github.com/rust-lang/rust/issues/124509), [rust-lang/rust#124509](https://github.com/rust-lang/rust/issues/124509) |
 | Zulip channel  | N/A                                |
+| Teams            | [compiler][], [lang][] |
+| Task owners      | [Manuel Drehwald][] |
 ## Summary
 
 Expose experimental LLVM features for automatic differentiation and GPU offloading.
@@ -22,8 +24,6 @@ Thanks to PyO3, Rust has excellent interoperability with Python. Conversely, C++
 As a solution, many researchers try to limit themself to features which are offered by compilers and libraries built on top of Python, like JAX, PyTorch, or, more recently, Mojo. Rust has a lot of features which make it more suitable to develop a fast and reliable backend for performance critical software than those languages. However, it lacks two major features which developers now expect. One is high performance autodifferentiation. The other is easy use of GPU resources.
 
 Almost every language has some way of calling hand-written CUDA/ROCm/Sycl kernels, but the interesting feature of languages like Julia, or of libraries like JAX, is that they offer users the ability to write kernels in the language the users already know, or a subset of it, without having to learn anything new. Minor performance penalties are not that critical in such cases, if the alternative are a CPU-only solution. Otherwise worthwhile projects such as Rust-CUDA end up going unmaintained due to being too much effort to maintain outside of LLVM or the Rust project.
-
-*Elaborate in more detail about the problem you are trying to solve. This section is making the case for why this particular problem is worth prioritizing with project bandwidth. A strong status quo section will (a) identify the target audience and (b) give specifics about the problems they are facing today. Sometimes it may be useful to start sketching out how you think those problems will be addressed by your change, as well, though it's not necessary.*
 
 ### The next six months
 
@@ -71,13 +71,10 @@ Some concerns that continued experimentation will hopefully help to resolve:
 - We do not support differentiating inline assembly. Users are expected to write custom derivatives in such cases.
 - We might refuse to expose certain features if they are too hard to use correctly and provide little gains (e.g. derivatives with respect to global vars).
 
-*Add your [design axioms][da] here. Design axioms clarify the constraints and tradeoffs you will use as you do your design work. These are most important for project goals where the route to the solution has significant ambiguity (e.g., designing a language feature or an API), as they communicate to your reader how you plan to approach the problem. If this goal is more aimed at implementation, then design axioms are less important. [Read more about design axioms][da].*
-
-[da]: ../about/design_axioms.md
 
 ## Ownership and team asks
 
-**Owner:** @ZuseZ4
+**Owner:** [Manuel Drehwald][]
 
 Manuel S. Drehwald is working 5 days per week on this, sponsored by LLNL and the University of Toronto (UofT). He has a background in HPC and worked on a Rust compiler fork, as well as an LLVM-based autodiff tool for the last 3 years during his undergrad. He is now in a research-based master's degree program. Supervision and discussion on the LLVM side will happen with Johannes Doerfert and Tom Scogland.
 
@@ -87,7 +84,7 @@ Minimal "smoke test" reviews will be needed from the compiler-team. The Rust lan
 
 | Task                 | Owner(s) or team(s)    | Notes      |
 | -------------------- | ---------------------- | ---------- |
-| Development          | @ZuseZ4                |            |
+| Development          | [Manuel Drehwald][]                |            |
 | Lang-team experiment | ![Team][] [lang][]     | (approved) |
 | Standard reviews     | ![Team][] [compiler][] |            |
 
@@ -154,3 +151,13 @@ TODO
 ### How about Safety?
 
 We want all these features to be safe by default, and are happy to not expose some features if the gain is too small for the safety risk. As an example, Enzyme can compute the derivative with respect to a global. That's probably too niche, and could be discouraged (and unsafe) for Rust.
+
+
+[Manuel Drehwald]: https://github.com/ZuseZ4
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

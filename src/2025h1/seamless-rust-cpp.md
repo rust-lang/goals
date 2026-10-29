@@ -2,10 +2,12 @@
 
 | Metadata           |                                    |
 | :----------------- | ------------------------------     |
-| Contact   | @tmandry                           |
+| Contact   | [Tyler Mandry][]                           |
 | Status             | Accepted                           |
 | Zulip channel      | N/A                                |
-| Tracking issue     | [rust-lang/goals#253] |
+| Tracking issue     | [rust-lang/goals#253](https://github.com/rust-lang/goals/issues/253) |
+| Teams            | [compiler][], [lang][], [libs][] |
+| Task owners      | ![Help wanted][], [Tyler Mandry][] |
 
 ## Summary
 
@@ -115,16 +117,26 @@ In addition, it proposes the following axioms:
 
 ## Ownership and team asks
 
-**Owner:** @baumanj and @tmandry
+**Owner:** [Jon Bauman][] and [Tyler Mandry][]
 
 | Task                         | Owner(s) or team(s)                    | Notes                                   |
 |------------------------------|----------------------------------------|-----------------------------------------|
 | Discussion and moral support | ![Team][] [lang], [compiler], [libs]     |                                         |
 | Design meeting               | ![Team][] [lang], [compiler], [libs]     | 2-3 meetings expected; all involve lang |
-| Author design doc            | @tmandry                               |                                         |
+| Author design doc            | [Tyler Mandry][]                               |                                         |
 | Author design doc            | ![Help wanted][]                       |                                         |
 | Author design doc            | ![Help wanted][]                       |                                         |
 
-## Frequently asked questions
 
-None yet.
+
+[Jon Bauman]: https://github.com/baumanj
+[Tyler Mandry]: https://github.com/tmandry
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[libs]: https://github.com/rust-lang/libs-team
+
+
+[Help wanted]: https://img.shields.io/badge/Help%20wanted-yellow
+[Team]: https://img.shields.io/badge/Team%20ask-red

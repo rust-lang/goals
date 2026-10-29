@@ -2,12 +2,14 @@
 
 | Metadata            |                                    |
 | :------------------ | :--------------------------------- |
-| Contact    | @folkertdev                        |
-| Status              | Proposed                           |
+| Contact    | [Folkert de Vries][]                        |
+| Status              | Accepted                           |
 | Flagship            | Flexible, fast(er) compilation     |
-| Tracking issue      | [rust-lang/goals#397] |
+| Tracking issue      | [rust-lang/goals#397](https://github.com/rust-lang/goals/issues/397) |
 | Zulip channel       |                                    |
-| [compiler] champion | @bjorn3                            |
+| [compiler] champion | [bjorn3][]                            |
+| Teams            | [compiler][], [wg-compiler-performance][] |
+| Task owners      | [bjorn3][], [Folkert de Vries][], [Trifecta Tech Foundation] |
 
 ## Summary
 
@@ -65,7 +67,7 @@ More long-term we see the cranelift backend as an extremely promising approach f
 | Standard reviews     | ![Team][] [compiler]                | Casual improvements to `rustc_codegen_ssa` and other parts of the backend                                                            |
 | Dedicated reviewer   | ![Team][] [compiler]                | Larger changes to `rustc_codegen_ssa`. While not strictly required, we think having a dedicated reviewer will speed up our progress. |
 | Deploy to production | ![Team][] [wg-compiler-performance] | If possible, track and show `rustc_codegen_cranelift` performance. See note below for more details.                                  |
-| Do the work          | @bjorn3, @folkertdev                |                                                                                                                                      |
+| Do the work          | [bjorn3][], [Folkert de Vries][]                |                                                                                                                                      |
 
 Note: the `wg-compiler-performance` ask is a nice to have, and it is clear to both the goal owners and the working group that:
 - it depends on [another goal][rustc-perf infra] for the technical ability to exist in the first place, with its own requirements and timeline
@@ -75,4 +77,14 @@ Note: the `wg-compiler-performance` ask is a nice to have, and it is clear to bo
 [Trifecta Tech Foundation]: https://github.com/trifectatechfoundation
 [rustc-perf infra]: https://goals.rust-lang.org/2025h2/rustc-perf-improvements.html
 
-## Frequently asked questions
+
+
+[bjorn3]: https://github.com/bjorn3
+[Folkert de Vries]: https://github.com/folkertdev
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[wg-compiler-performance]: https://github.com/rust-lang/rustc-perf
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red

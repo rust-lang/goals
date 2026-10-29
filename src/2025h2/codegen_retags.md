@@ -2,13 +2,15 @@
 
 | Metadata            |                                    |
 | :--                 | :--                                |
-| Contact    | @icmccorm                          |
-| Status              | Proposed                           |
-| Tracking issue      | [rust-lang/goals#392] |
+| Contact    | [Ian McCormack][]                          |
+| Status              | Accepted                           |
+| Tracking issue      | [rust-lang/goals#392](https://github.com/rust-lang/goals/issues/392) |
 | Zulip channel       | N/A                                |
-| [compiler] champion | @RalfJung                          |
-| [lang] champion     | @tmandry                           |
-| [opsem] champion    | @RalfJung                          |
+| [compiler] champion | [Ralf Jung][]                          |
+| [lang] champion     | [Tyler Mandry][]                           |
+| [opsem] champion    | [Ralf Jung][]                          |
+| Teams            | [compiler][], [opsem][] |
+| Task owners      | [Ian McCormack][] |
 
 
 ## Summary
@@ -42,7 +44,7 @@ However, beyond BorrowSanitizer, we believe that the these changes will be neces
 
 ### Avoid targeting any particular aliasing model
 
-Rust's aliasing model is still evolving, and both Stacked and Tree Borrows require different types of retags in different places (e.g. Stacked Borrows retags raw pointers after they are cast from references, but Tree Borrows does not). @RalfJung [has indicated](https://www.reddit.com/r/rust/comments/1lv9y96/comment/n253qdu/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
+Rust's aliasing model is still evolving, and both Stacked and Tree Borrows require different types of retags in different places (e.g. Stacked Borrows retags raw pointers after they are cast from references, but Tree Borrows does not). [Ralf Jung][] [has indicated](https://www.reddit.com/r/rust/comments/1lv9y96/comment/n253qdu/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button
 ) that there will still be significant changes coming—potentially as a part of a third aliasing model. In anticipation of these changes, we need make these backend retags configurable to support all of the features of Stacked and Tree Borrows. To make this easy to maintain, we should allow third-party compiler plugins to override the behavior of a retag at this level, so that tools can adapt quickly to changes in Rust's aliasing model while it remains unstable.
 
 ### Make changes as minimal as possible
@@ -52,8 +54,8 @@ We should avoid making changes that substantially impact any component of the co
 ## Ownership and team asks
 | Task                           | Owner(s) or team(s) | Notes                                                                |
 |--------------------------------|---------------------|-----------------------|
-| Implementation                 | @icmccorm           |   [proof-of-concept](https://github.com/Borrowsanitizer/rust)        |
-| Author RFC                     | @icmccorm           |      |
+| Implementation                 | [Ian McCormack][]           |   [proof-of-concept](https://github.com/Borrowsanitizer/rust)        |
+| Author RFC                     | [Ian McCormack][]           |      |
 | Design meeting                 | ![Team][] [opsem], [compiler]    |  |
 | Standard reviews | ![Team][] [opsem], [compiler] |     |
 | Dedicated reviewer                 | ![Team][]  [opsem], [compiler] | Most of our changes are within `rustc_codegen_ssa`, but it would also be helpful to have feedback from someone familiar with how retags are handled within Miri's [`borrow_tracker`](https://doc.rust-lang.org/nightly/nightly-rustc/miri/borrow_tracker/index.html) module. |
@@ -72,3 +74,16 @@ We should avoid making changes that substantially impact any component of the co
 ## Frequently asked questions
 
 None yet.
+
+
+[Ralf Jung]: https://github.com/RalfJung
+[Ian McCormack]: https://github.com/icmccorm
+[Tyler Mandry]: https://github.com/tmandry
+
+
+[compiler]: http://github.com/rust-lang/compiler-team
+[lang]: http://github.com/rust-lang/lang-team
+[opsem]: https://github.com/rust-lang/opsem-team
+
+
+[Team]: https://img.shields.io/badge/Team%20ask-red
