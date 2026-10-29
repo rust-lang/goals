@@ -9,8 +9,6 @@ use walkdir::WalkDir;
 
 pub const ARROW: &str = "↳";
 
-pub const MILESTONE_REGEX: &str = r"^\d{4}([hH][12])?$";
-
 /// Format a goal title cell for use in markdown tables.
 /// If `subgoal_title` is Some, renders as `↳ subgoal`, otherwise as `[title](link)`.
 pub fn goal_title_cell(title: &str, link: &Path, subgoal_title: Option<&str>) -> String {

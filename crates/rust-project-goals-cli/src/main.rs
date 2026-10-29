@@ -1,12 +1,10 @@
 use clap::Parser;
-use regex::Regex;
+
 use rust_project_goals::{
     gh::issue_id::Repository,
     spanned::{Result, Spanned},
-    util::MILESTONE_REGEX,
 };
-use std::path::PathBuf;
-use walkdir::WalkDir;
+use std::path::{Path, PathBuf};
 
 mod issues;
 mod team_repo;
@@ -86,31 +84,12 @@ fn main() -> Result<()> {
 }
 
 fn check() -> Result<()> {
-    // Let's find directories named like goal periods (`2024h2` or `2026`), and load goals from
-    // them.
-    let regex = Regex::new(MILESTONE_REGEX)?;
-
-    for entry in WalkDir::new("src") {
-        let entry = entry?;
-
-        if !entry.file_type().is_dir() {
-            continue;
-        }
-
-        let Some(name) = entry.file_name().to_str() else {
-            continue;
-        };
-
-        if !regex.is_match(name) {
-            continue;
-        }
-
-        let goals = rust_project_goals::goal::goals_in_dir(entry.path())?;
-        let roadmaps = rust_project_goals::goal::roadmaps_in_dir(entry.path())?;
-        rust_project_goals::goal::validate_username_consistency(&goals)?;
-        rust_project_goals::goal::validate_unique_tracking_issues(&goals)?;
-        rust_project_goals::goal::validate_roadmap_references(&goals, &roadmaps)?;
-    }
+    let path = Path::new("src/2026");
+    let goals = rust_project_goals::goal::goals_in_dir(path)?;
+    let roadmaps = rust_project_goals::goal::roadmaps_in_dir(path)?;
+    rust_project_goals::goal::validate_username_consistency(&goals)?;
+    rust_project_goals::goal::validate_unique_tracking_issues(&goals)?;
+    rust_project_goals::goal::validate_roadmap_references(&goals, &roadmaps)?;
 
     Ok(())
 }

@@ -95,6 +95,14 @@ impl<'c> GoalPreprocessorWithContext<'c> {
     fn process_book_item(&mut self, book_item: &mut BookItem) -> anyhow::Result<()> {
         match book_item {
             BookItem::Chapter(chapter) => {
+                if chapter.path.as_ref().is_some_and(|path| {
+                    ["2024h2", "2025h1", "2025h2"]
+                        .iter()
+                        .any(|directory| path.starts_with(directory))
+                }) {
+                    return Ok(());
+                }
+
                 self.inject_metadata_rows(chapter)?;
                 self.replace_champions(chapter)?;
                 self.replace_roadmaps(chapter)?;
