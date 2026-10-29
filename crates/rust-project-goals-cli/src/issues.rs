@@ -543,7 +543,7 @@ fn issue_text(timeframe: &str, document: &GoalDocument) -> String {
 fn teams_with_asks(goal_documents: &[GoalDocument]) -> BTreeSet<&'static TeamName> {
     goal_documents
         .iter()
-        .flat_map(|g| g.team_involvement.teams())
+        .flat_map(|g| g.teams_with_asks())
         .collect()
 }
 

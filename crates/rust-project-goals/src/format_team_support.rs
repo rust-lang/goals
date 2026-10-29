@@ -1,4 +1,4 @@
-//! Formatting for the new team support format (2026+).
+//! Formatting for team support entries.
 //!
 //! This module formats team support entries into tables grouped by team,
 //! sorted by support level (Small → Medium → Large).
@@ -56,10 +56,7 @@ pub fn format_team_support(goals: &[&GoalDocument]) -> Result<String> {
     let mut output = String::new();
 
     // Collect all teams across all goals
-    let all_teams: BTreeSet<&TeamName> = goals
-        .iter()
-        .flat_map(|g| g.team_involvement.teams())
-        .collect();
+    let all_teams: BTreeSet<&TeamName> = goals.iter().flat_map(|g| g.teams_with_asks()).collect();
 
     for team_name in all_teams {
         let team_data = team_name.data();
@@ -95,18 +92,16 @@ pub fn format_team_support_for_team(
             .get(team_name)
             .map(|c| c.content.as_str());
 
-        if let Some(supports) = goal.team_involvement.as_support() {
-            for support in supports.iter().filter(|s| s.team == team_name) {
-                entries.push(GoalSupportData {
-                    goal_title: goal.metadata.title.displayable(),
-                    subgoal_title: support.subgoal.as_ref().map(|s| s.displayable()),
-                    link: &goal.link_path,
-                    status: *goal.metadata.status,
-                    support_level: support.support_level,
-                    notes: &support.notes,
-                    champion,
-                });
-            }
+        for support in goal.team_support.iter().filter(|s| s.team == team_name) {
+            entries.push(GoalSupportData {
+                goal_title: goal.metadata.title.displayable(),
+                subgoal_title: support.subgoal.as_ref().map(|s| s.displayable()),
+                link: &goal.link_path,
+                status: *goal.metadata.status,
+                support_level: support.support_level,
+                notes: &support.notes,
+                champion,
+            });
         }
     }
 

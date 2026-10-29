@@ -8,13 +8,13 @@ use mdbook_preprocessor::{Preprocessor, PreprocessorContext};
 use regex::Regex;
 use rust_project_goals::config::{Configuration, GoalsConfig};
 use rust_project_goals::format_champions::format_champions;
-use rust_project_goals::format_team_ask::format_team_asks;
+
 use rust_project_goals::format_team_support::format_team_support;
 use rust_project_goals::markdown_processor::{MarkdownProcessor, MarkdownProcessorState};
 use rust_project_goals::spanned::Spanned;
 use rust_project_goals::util;
 use rust_project_goals::{
-    goal::{self, GoalDocument, GoalSize, RoadmapDocument, TeamAsk, TeamInvolvement},
+    goal::{self, GoalDocument, GoalSize, RoadmapDocument},
     re,
 };
 
@@ -807,37 +807,11 @@ impl<'c> GoalPreprocessorWithContext<'c> {
 
         let goals = self.goal_documents(path)?;
 
-        // Separate goals by format
-        let mut old_format_asks: Vec<&TeamAsk> = vec![];
-        let mut new_format_goals: Vec<&GoalDocument> = vec![];
-
-        for goal in goals
+        let goals: Vec<&GoalDocument> = goals
             .iter()
             .filter(|g| g.metadata.status.is_not_not_accepted())
-        {
-            match &goal.team_involvement {
-                TeamInvolvement::Asks(asks) => {
-                    old_format_asks.extend(asks.iter());
-                }
-                TeamInvolvement::Support(_) => {
-                    new_format_goals.push(goal);
-                }
-            }
-        }
-
-        // Format both old and new format goals
-        let mut formatted = String::new();
-
-        if !old_format_asks.is_empty() {
-            formatted.push_str(&format_team_asks(&old_format_asks).into_anyhow()?);
-        }
-
-        if !new_format_goals.is_empty() {
-            if !formatted.is_empty() {
-                formatted.push_str("\n\n");
-            }
-            formatted.push_str(&format_team_support(&new_format_goals).into_anyhow()?);
-        }
+            .collect();
+        let formatted = format_team_support(&goals).into_anyhow()?;
 
         chapter.content.replace_range(range, &formatted);
 

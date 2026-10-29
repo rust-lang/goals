@@ -4,7 +4,6 @@ use std::sync::Arc;
 
 use spanned::{Error, Result, Spanned};
 
-use crate::config::{Configuration, TeamAskDetails};
 use crate::gh::issue_id::{IssueId, Repository};
 use crate::gh::issues::{checkboxes, ExistingGithubIssue, GithubIssueState, Progress};
 use crate::markwaydown::{self, Section, Table};
@@ -230,18 +229,11 @@ pub struct GoalDocument {
     /// Text from the summary section
     pub summary: String,
 
-    /// The "plan" for completing the goal (includes things owners will do as well as team asks).
-    /// Only present for old format goals (pre-2026).
-    pub goal_plans: Vec<GoalPlan>,
-
-    /// Owners of any task that are not team asks.
-    /// For old format: extracted from "Ownership and team asks" plan items.
-    /// For new format: extracted from `| Task | Owner(s) | Notes |` tables in the task tree.
+    /// Owners extracted from the task tree.
     pub task_owners: BTreeSet<String>,
 
-    /// How teams are involved with this goal - either through specific asks (old format)
-    /// or support levels (new format).
-    pub team_involvement: TeamInvolvement,
+    /// Team support entries.
+    pub team_support: Vec<TeamSupport>,
 
     /// Hierarchical task structure parsed from "Work items over the next year".
     /// When it has children, roadmap tables show one row per child instead of one row for the goal.
@@ -478,70 +470,7 @@ impl TaskTree {
     }
 }
 
-/// Deprecated: items required to complete the goal (pre-2026 format).
-/// New goals use `TaskTree` instead.
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct GoalPlan {
-    /// If `Some`, title of the subsection in which these items were found.
-    pub subgoal: Option<Spanned<Title>>,
-
-    /// List of items found in the table.
-    pub plan_items: Vec<PlanItem>,
-}
-
-/// Deprecated: a row from the old-format (pre-2026) "Ownership and team asks" table.
-/// New goals use `TaskItem` (via `TaskTree`) instead.
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct PlanItem {
-    pub text: Spanned<String>,
-    pub owners: String,
-    pub notes: String,
-}
-
-/// Returns the "owner(s)" of a plan-item, which can be
-///
-/// * users, if this is something that users have to do
-/// * teams, if this is a team ask
-#[derive(Debug)]
-pub enum ParsedOwners {
-    TeamAsks(Vec<&'static TeamName>),
-    Usernames(Vec<String>),
-}
-
-/// Identifies a particular ask for a set of Rust teams.
-///
-/// This is the **old format** used before 2026. Each row in the "Ownership and team asks"
-/// table specifies a task (like "RFC decision" or "Standard reviews") along with which
-/// team(s) are being asked to do it, indicated by `![Team][]` in the owners column.
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub struct TeamAsk {
-    /// Path to the markdown file containing this ask (appropriate for a link)
-    pub link_path: Arc<PathBuf>,
-
-    /// Status of the goal containing this ask.
-    pub status: Status,
-
-    /// What the team is being asked for (e.g., RFC decision)
-    pub ask_description: String,
-
-    /// Title(s) of the goal. The first element is the title of the goal. The second, if present, is the subgoal.
-    pub goal_titles: Vec<Spanned<Title>>,
-
-    /// Name(s) of the teams being asked to do the thing
-    pub teams: Vec<&'static TeamName>,
-
-    /// Owners of the subgoal or goal
-    pub owners: String,
-
-    /// Any notes
-    pub notes: String,
-}
-
 /// The level of support needed from a team.
-///
-/// This is part of the **new format** introduced in 2026. Instead of listing specific
-/// asks (like "RFC decision"), goals now specify a support level that indicates how
-/// much involvement is needed from each team.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum SupportLevel {
     /// Team only needs to do routine activities.
@@ -558,9 +487,6 @@ pub enum SupportLevel {
 }
 
 /// Represents the support needed from a single team for a goal.
-///
-/// This is the **new format** introduced in 2026. The "Team asks" section contains a table
-/// with Team/Support level/Notes columns, rather than the old Task/Owner(s)/Notes format.
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct TeamSupport {
     /// Path to the markdown file containing this (appropriate for a link)
@@ -577,53 +503,6 @@ pub struct TeamSupport {
 
     /// If this came from a `###` subsection, the subgoal title
     pub subgoal: Option<Spanned<Title>>,
-}
-
-/// How teams are involved with a goal - either through specific asks (old format)
-/// or support levels (new format).
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
-pub enum TeamInvolvement {
-    /// Old format (pre-2026): specific asks like "RFC decision", "Standard reviews"
-    /// Parsed from "Ownership and team asks" section with Task/Owner(s)/Notes columns.
-    Asks(Vec<TeamAsk>),
-
-    /// New format (2026+): support levels (Small, Medium, Large)
-    /// Parsed from "Team asks" section with Team/Support level/Notes columns.
-    Support(Vec<TeamSupport>),
-}
-
-impl TeamInvolvement {
-    /// Returns all teams involved with this goal, regardless of format.
-    pub fn teams(&self) -> BTreeSet<&'static TeamName> {
-        match self {
-            TeamInvolvement::Asks(asks) => asks.iter().flat_map(|a| &a.teams).copied().collect(),
-            TeamInvolvement::Support(supports) => supports.iter().map(|s| s.team).collect(),
-        }
-    }
-
-    /// Returns true if there is no team involvement.
-    pub fn is_empty(&self) -> bool {
-        match self {
-            TeamInvolvement::Asks(asks) => asks.is_empty(),
-            TeamInvolvement::Support(supports) => supports.is_empty(),
-        }
-    }
-
-    /// Returns the team asks if this uses the old format, None otherwise.
-    pub fn as_asks(&self) -> Option<&Vec<TeamAsk>> {
-        match self {
-            TeamInvolvement::Asks(asks) => Some(asks),
-            TeamInvolvement::Support(_) => None,
-        }
-    }
-
-    /// Returns the team support entries if this uses the new format, None otherwise.
-    pub fn as_support(&self) -> Option<&Vec<TeamSupport>> {
-        match self {
-            TeamInvolvement::Asks(_) => None,
-            TeamInvolvement::Support(supports) => Some(supports),
-        }
-    }
 }
 
 /// Load all the goals from a given directory.
@@ -689,8 +568,7 @@ pub fn validate_username_consistency(goals: &[GoalDocument]) -> Result<()> {
                 .push(file.clone());
         }
 
-        // Collect usernames from task owners (filter to @-prefixed entries,
-        // since old-format goals may have non-username owner text)
+        // Collect usernames from task owners.
         for username in &goal.task_owners {
             if !username.starts_with('@') {
                 continue;
@@ -807,15 +685,19 @@ impl GoalDocument {
 
         let link_path = Arc::new(link_path.to_path_buf());
 
-        // Try to extract team involvement - could be old format or new format
-        let (team_involvement, goal_plans, mut task_owners) =
-            extract_team_involvement(&sections, &link_path, &metadata)?;
+        let Some(team_asks_index) = sections
+            .iter()
+            .position(|section| section.title.sortable() == "team asks")
+        else {
+            spanned::bail!(metadata.title, "no `Team asks` section found");
+        };
+        let team_support = extract_team_support(&sections, team_asks_index, &link_path)?;
 
         // Enforce that every goal has some team involvement (unless it is not accepted)
-        if metadata.status.is_not_not_accepted() && team_involvement.is_empty() {
+        if metadata.status.is_not_not_accepted() && team_support.is_empty() {
             spanned::bail!(
                 metadata.title,
-                "no team involvement in goal; did you include a `Team asks` or `Ownership and team asks` section?"
+                "no team involvement in goal; did you include support entries in the `Team asks` section?"
             );
         }
 
@@ -823,7 +705,7 @@ impl GoalDocument {
         let task_tree = extract_task_tree(&sections, &metadata)?;
 
         // Compute task_owners from the task tree
-        task_owners.extend(task_tree.all_task_owners());
+        let task_owners = task_tree.all_task_owners();
 
         // Extract funding items from the `## Funding` section (if present)
         let funding = extract_funding(&sections)?;
@@ -836,8 +718,7 @@ impl GoalDocument {
             link_path,
             summary: summary.unwrap_or_else(|| (*metadata.title.displayable()).to_string()),
             metadata,
-            team_involvement,
-            goal_plans,
+            team_support,
             task_owners,
             task_tree,
             funding,
@@ -862,7 +743,10 @@ impl GoalDocument {
 
     /// Returns all teams involved with this goal.
     pub fn teams_with_asks(&self) -> BTreeSet<&'static TeamName> {
-        self.team_involvement.teams()
+        self.team_support
+            .iter()
+            .map(|support| support.team)
+            .collect()
     }
 
     /// True if this goal needs funding (has a `## Funding` section).
@@ -1915,75 +1799,7 @@ fn extract_roadmap_metadata(sections: &[Section]) -> Result<Option<RoadmapMetada
     }))
 }
 
-/// Extract team involvement from a goal document.
-///
-/// This function detects whether the goal uses the old format ("Ownership and team asks")
-/// or the new format ("Team asks") and parses accordingly.
-fn extract_team_involvement(
-    sections: &[Section],
-    link_path: &Arc<PathBuf>,
-    metadata: &Metadata,
-) -> Result<(TeamInvolvement, Vec<GoalPlan>, BTreeSet<String>)> {
-    // Check for new format first (2026+): "Team asks" section
-    if let Some(team_asks_index) = sections
-        .iter()
-        .position(|section| section.title.sortable() == "team asks")
-    {
-        let team_support = extract_team_support(sections, team_asks_index, link_path)?;
-        // New format doesn't have goal_plans or task_owners in the same way
-        return Ok((
-            TeamInvolvement::Support(team_support),
-            vec![],
-            BTreeSet::new(),
-        ));
-    }
-
-    // Fall back to old format (pre-2026): "Ownership and team asks" section
-    if let Some(ownership_index) = sections
-        .iter()
-        .position(|section| section.title.sortable() == "ownership and team asks")
-    {
-        let goal_plans = extract_plan_items_from_index(sections, ownership_index)?;
-
-        let mut team_asks = vec![];
-        for goal_plan in &goal_plans {
-            let mut goal_titles = vec![metadata.short_title.clone()];
-            if let Some(subgoal) = &goal_plan.subgoal {
-                goal_titles.push(subgoal.clone());
-            }
-            for plan_item in &goal_plan.plan_items {
-                team_asks.extend(plan_item.team_asks(
-                    link_path,
-                    &goal_titles,
-                    *metadata.status,
-                    &metadata.contacts,
-                )?);
-            }
-        }
-
-        let task_owners = goal_plans
-            .iter()
-            .flat_map(|goal_plan| &goal_plan.plan_items)
-            .flat_map(|plan_item| plan_item.task_owners())
-            .collect();
-
-        return Ok((TeamInvolvement::Asks(team_asks), goal_plans, task_owners));
-    }
-
-    if let Some(section) = sections.first() {
-        spanned::bail!(
-            &section.title,
-            "no `Team asks` or `Ownership and team asks` section found"
-        );
-    } else {
-        spanned::bail_here!(
-            "no `Team asks` or `Ownership and team asks` section found in {}",
-            link_path.display()
-        );
-    }
-}
-
-/// Extract team support entries from the new format (2026+).
+/// Extract team support entries from the "Team asks" section.
 fn extract_team_support(
     sections: &[Section],
     team_asks_index: usize,
@@ -2126,16 +1942,13 @@ pub enum GoalSize {
 
 impl GoalDocument {
     /// Returns the maximum support level across all team asks for this goal.
-    /// Returns None if this goal uses the old format or has no team support entries.
+    /// Returns None if this goal has no team support entries.
     pub fn max_support_level(&self) -> Option<SupportLevel> {
-        match &self.team_involvement {
-            TeamInvolvement::Support(supports) => supports.iter().map(|s| s.support_level).max(),
-            TeamInvolvement::Asks(_) => None,
-        }
+        self.team_support.iter().map(|s| s.support_level).max()
     }
 
     /// Categorizes the goal by its maximum team ask level.
-    /// Returns None if this goal uses the old format.
+    /// Returns None if this goal has no team support entries.
     pub fn goal_size(&self) -> Option<GoalSize> {
         self.max_support_level().map(|level| match level {
             SupportLevel::Large => GoalSize::Large,
@@ -2242,13 +2055,9 @@ pub fn format_sized_goal_table(goals: &[&GoalDocument], size: GoalSize) -> Resul
 
 /// Get all team supports for a goal, sorted by level (Large first) then alphabetically.
 fn goal_team_rows(goal: &GoalDocument) -> Vec<(&'static TeamName, SupportLevel)> {
-    let Some(supports) = goal.team_involvement.as_support() else {
-        return vec![];
-    };
-
     // Collect unique teams with their max support level
     let mut team_levels: BTreeMap<&'static TeamName, SupportLevel> = BTreeMap::new();
-    for support in supports {
+    for support in &goal.team_support {
         team_levels
             .entry(support.team)
             .and_modify(|existing| {
@@ -2381,205 +2190,6 @@ fn extract_task_items(section: &Section) -> Result<Vec<TaskItem>> {
     }
 
     Ok(items)
-}
-
-/// Extract plan items from the old format, starting at the given section index.
-fn extract_plan_items_from_index(
-    sections: &[Section],
-    ownership_index: usize,
-) -> Result<Vec<GoalPlan>> {
-    // Extract the plan items from the main section (if any)
-    let level = sections[ownership_index].level;
-
-    let mut goal_plans = vec![];
-    goal_plans.extend(goal_plan(None, &sections[ownership_index])?);
-
-    for subsection in sections
-        .iter()
-        .skip(ownership_index + 1)
-        .take_while(|s| s.level > level)
-    {
-        goal_plans.extend(goal_plan(Some(subsection.title.clone()), subsection)?);
-    }
-
-    Ok(goal_plans)
-}
-
-fn goal_plan(subgoal: Option<Spanned<Title>>, section: &Section) -> Result<Option<GoalPlan>> {
-    match section.tables.len() {
-        0 => Ok(None),
-        1 => {
-            let table = &section.tables[0];
-            expect_headers(table, &["Task", "Owner(s) or team(s)", "Notes"])?;
-
-            let mut rows = table.rows.iter().peekable();
-            let mut plan_items = vec![];
-            while rows.peek().is_some() {
-                plan_items.push(extract_plan_item(&mut rows)?);
-            }
-
-            Ok(Some(GoalPlan {
-                subgoal,
-                plan_items,
-            }))
-        }
-        thats_too_many => {
-            let mut table_error = Vec::new();
-            for (idx, table) in section.tables.iter().enumerate() {
-                let header: Vec<_> = table.header.iter().map(|h| h.to_string()).collect();
-                table_error.push(format!("{}: {:?}", idx + 1, header.join(", ")));
-            }
-
-            spanned::bail!(
-                section.title,
-                "markdown parsing unexpectedly encountered multiple ({}) goal tables in section `{}`:\n{}",
-                thats_too_many,
-                section.title.content,
-                table_error.join("\n"),
-            );
-        }
-    }
-}
-
-fn extract_plan_item(
-    rows: &mut std::iter::Peekable<std::slice::Iter<Vec<Spanned<String>>>>,
-) -> Result<PlanItem> {
-    let Some(row) = rows.next() else {
-        spanned::bail_here!("unexpected end of table");
-    };
-
-    Ok(PlanItem {
-        text: row[0].clone(),
-        owners: row[1].to_string(),
-        notes: row[2].to_string(),
-    })
-}
-
-impl PlanItem {
-    /// Parses the owners of this plan item.
-    pub fn parse_owners(&self) -> Result<Option<ParsedOwners>> {
-        if self.owners.is_empty() {
-            Ok(None)
-        } else if self.is_team_ask() {
-            Ok(Some(ParsedOwners::TeamAsks(self.teams_being_asked()?)))
-        } else {
-            Ok(Some(ParsedOwners::Usernames(
-                owner_usernames(&self.owners)
-                    .iter()
-                    .map(|s| s.to_string())
-                    .collect(),
-            )))
-        }
-    }
-
-    /// True if the plan item is noted as being completed
-    pub fn is_complete(&self) -> bool {
-        self.notes.contains("![Complete]")
-    }
-
-    /// If true, this item is something being asked of a team.
-    /// If false, it's something the goal owner(s) are proposing to do.
-    pub fn is_team_ask(&self) -> bool {
-        self.owners.contains("![Team]")
-    }
-
-    /// Return the set of teams being asked to do things by this item, or empty vector if this is not a team ask.
-    pub fn teams_being_asked(&self) -> Result<Vec<&'static TeamName>> {
-        if !self.is_team_ask() {
-            return Ok(vec![]);
-        }
-
-        let mut teams = vec![];
-        for team_name in extract_team_names(&self.owners) {
-            let Some(team) = team::get_team_name(&team_name)? else {
-                let names = team::get_team_names()?;
-                spanned::bail!(
-                    self.text,
-                    "no Rust team named `{}` found (valid names are {})",
-                    team_name,
-                    commas(names),
-                );
-            };
-
-            teams.push(team);
-        }
-
-        if teams.is_empty() {
-            spanned::bail!(
-                self.text,
-                "team ask for \"{}\" does not list any teams",
-                self.text.content
-            );
-        }
-
-        Ok(teams)
-    }
-
-    /// Extract the usernames of task owners from the `owners` field.
-    /// Just treat it like a comma-separated list.
-    fn task_owners(&self) -> Vec<String> {
-        if self.is_team_ask() {
-            return vec![];
-        }
-
-        self.owners
-            .split(',')
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty())
-            .collect()
-    }
-
-    /// Return a vector of all the team-asks from this item and its children.
-    /// Invoked during `GoalDocument`.
-    ///
-    /// # Parameters
-    ///
-    /// * `link_path`, the path to the document this plan item is found within
-    /// * `goal_title`, the title of the goal (or subgoal) this plan item is a part of
-    /// * `goal_owners`, the owners of the goal (or subgoal) this plan item is a part of
-    fn team_asks(
-        &self,
-        link_path: &Arc<PathBuf>,
-        goal_titles: &Vec<Spanned<Title>>,
-        status: Status,
-        goal_owners: &str,
-    ) -> Result<Vec<TeamAsk>> {
-        let mut asks = vec![];
-
-        let teams = self.teams_being_asked()?;
-        if !teams.is_empty() {
-            let config = Configuration::get();
-            if !config.team_asks.contains_key(&*self.text) {
-                return Err(
-                    Error::new_str(self.text.as_ref().map(|_| "unrecognized team ask")).wrap_str(
-                        Spanned::here(format!(
-                            "team asks must be one of the following:\n{}",
-                            config
-                                .team_asks
-                                .iter()
-                                .map(|(ask, TeamAskDetails { about, .. })| {
-                                    format!("* {ask:?}, meaning team should {about}")
-                                })
-                                .collect::<Vec<_>>()
-                                .join("\n")
-                        )),
-                    ),
-                );
-            }
-
-            asks.push(TeamAsk {
-                link_path: link_path.clone(),
-                status,
-                ask_description: self.text.content.clone(),
-                goal_titles: goal_titles.clone(),
-                teams,
-                owners: goal_owners.to_string(),
-                notes: self.notes.clone(),
-            });
-        }
-
-        Ok(asks)
-    }
 }
 
 fn expect_headers(table: &Table, expected: &[&str]) -> Result<()> {
