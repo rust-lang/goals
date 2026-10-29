@@ -9,7 +9,7 @@ use rust_project_goals::{
 };
 
 pub(crate) fn generate_team_repo(
-    paths: &[std::path::PathBuf],
+    path: &std::path::Path,
     team_repo_path: &std::path::PathBuf,
 ) -> Result<()> {
     if !team_repo_path.is_dir() {
@@ -20,9 +20,7 @@ pub(crate) fn generate_team_repo(
     }
 
     let mut goal_documents = vec![];
-    for path in paths {
-        goal_documents.extend(goal::goals_in_dir(path)?);
-    }
+    goal_documents.extend(goal::goals_in_dir(path)?);
 
     let owners: BTreeSet<&str> = goal_documents
         .iter()

@@ -25,8 +25,6 @@ struct Opt {
 enum Command {
     /// Use `gh` CLI tool to create issues on the rust-lang/goals repository
     Issues {
-        path: PathBuf,
-
         /// Number of milliseconds to pause between github commands
         /// to avoid rate limiting
         #[arg(long, default_value = "500")]
@@ -37,12 +35,8 @@ enum Command {
         commit: bool,
     },
 
-    /// Generate the project-goal-owners team based on the owners found in `paths`.
+    /// Generate the goal-owners team.
     TeamRepo {
-        /// Paths to the directories containing the goals (e.g., `src/2024h2`)
-        #[arg(required = true /* , min_values = 1  */)]
-        path: Vec<PathBuf>,
-
         /// Paths to the teams repository checkout
         #[arg(required = true, long = "team-repo")]
         team_repo_path: PathBuf,
@@ -60,23 +54,18 @@ fn main() -> Result<()> {
             check()?;
         }
 
-        Command::Issues {
-            path,
-            commit,
-            sleep,
-        } => {
-            issues::generate(&opt.repository, path, *commit, *sleep).map_err(|e| {
-                e.wrap_str(Spanned::here(
-                    "failed to adjust issues; rerun command to resume",
-                ))
-            })?;
+        Command::Issues { commit, sleep } => {
+            issues::generate(&opt.repository, Path::new("src/2026"), *commit, *sleep).map_err(
+                |e| {
+                    e.wrap_str(Spanned::here(
+                        "failed to adjust issues; rerun command to resume",
+                    ))
+                },
+            )?;
         }
 
-        Command::TeamRepo {
-            path,
-            team_repo_path,
-        } => {
-            team_repo::generate_team_repo(path, team_repo_path)?;
+        Command::TeamRepo { team_repo_path } => {
+            team_repo::generate_team_repo(Path::new("src/2026"), team_repo_path)?;
         }
     }
 
