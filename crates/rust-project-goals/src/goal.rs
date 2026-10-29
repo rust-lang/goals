@@ -378,11 +378,6 @@ impl Themes {
         self.themes.iter().any(|t| t.content.trim() == value.trim())
     }
 
-    /// Iterate over all theme names as &str.
-    pub fn iter(&self) -> impl Iterator<Item = &str> {
-        self.themes.iter().map(|t| t.content.as_str())
-    }
-
     /// Returns the first theme name, if any.
     pub fn first(&self) -> Option<&str> {
         self.themes.first().map(|t| t.content.as_str())
@@ -758,7 +753,7 @@ pub fn validate_unique_tracking_issues(goals: &[GoalDocument]) -> Result<()> {
 
 /// Validate that every `| Roadmap | theme |` declared by a goal has a corresponding
 /// `roadmap-*.md` file whose short title matches. Skipped when no roadmap documents exist
-/// in the directory (e.g. older milestones that used `| Flagship |`).
+/// in the directory.
 pub fn validate_roadmap_references(
     goals: &[GoalDocument],
     roadmaps: &[RoadmapDocument],
@@ -1720,11 +1715,7 @@ fn extract_metadata(sections: &[Section]) -> Result<Option<Metadata>> {
     }
 
     // Parse roadmap and highlight theme rows
-    // Accept both "Roadmap" (new) and "Flagship" (old) for backward compatibility
-    let mut roadmap = parse_themed_rows(first_table, "Roadmap");
-    for theme in parse_themed_rows(first_table, "Flagship").iter() {
-        roadmap.push(Spanned::here(theme.to_string()));
-    }
+    let roadmap = parse_themed_rows(first_table, "Roadmap");
     let highlight = parse_themed_rows(first_table, "Highlight");
     let needs = parse_themed_rows(first_table, "Needs");
 

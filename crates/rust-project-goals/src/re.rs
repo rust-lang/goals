@@ -15,10 +15,8 @@ lazy_static! {
 }
 
 // List of roadmap goals (accepted or pending)
-// Accepts both "ROADMAP GOALS" (new) and "FLAGSHIP GOALS" (old) for backward compatibility
 lazy_static! {
-    pub static ref ROADMAP_GOALS_LIST: Regex =
-        Regex::new(r"\(\(\((?:ROADMAP|FLAGSHIP) GOALS\)\)\)").unwrap();
+    pub static ref ROADMAP_GOALS_LIST: Regex = Regex::new(r"\(\(\(ROADMAP GOALS\)\)\)").unwrap();
 }
 
 // List of non-roadmap goals (accepted or pending)
@@ -194,16 +192,6 @@ pub fn is_just(re: &Regex, s: &str) -> bool {
     let output = re.replace(s, "X");
     output == "X"
 }
-
-lazy_static! {
-    /// If a line within a comment begins with this text, it will be considered a request for help
-    pub static ref HELP_WANTED: Regex =
-        Regex::new(r"^[*-]?\s*(?i:help wanted:|\*\*help wanted:\*\*) (?P<text>.*)")
-            .unwrap();
-}
-
-/// If a comment begins with this text, it will be considered a summary.
-pub const TLDR: &str = "TL;DR:";
 
 lazy_static! {
     /// Metadata table rows like `[lang] champion` indicate the champion for the lang team
