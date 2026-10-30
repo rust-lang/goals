@@ -36,7 +36,7 @@ Length guidance:
 - FAQ: 2-3 cross-cutting questions
 -->
 
-> **Instructions:** Copy this template to `src/2026/roadmap-your-theme-name.md`.
+> **Instructions:** Copy this template to `book/2026/roadmap-your-theme-name.md`.
 > Give it a title that captures the capability or experience users will gain
 > (e.g., "Beyond the `&`" or "Constify all the things").
 >

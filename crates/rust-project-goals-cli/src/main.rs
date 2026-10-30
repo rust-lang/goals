@@ -54,7 +54,7 @@ fn main() -> Result<()> {
         }
 
         Command::Issues { commit, sleep } => {
-            issues::generate(&opt.repository, Path::new("src/2026"), *commit, *sleep).map_err(
+            issues::generate(&opt.repository, Path::new("book/2026"), *commit, *sleep).map_err(
                 |e| {
                     e.wrap_str(Spanned::here(
                         "failed to adjust issues; rerun command to resume",
@@ -64,7 +64,7 @@ fn main() -> Result<()> {
         }
 
         Command::TeamRepo { team_repo_path } => {
-            team_repo::generate_team_repo(Path::new("src/2026"), team_repo_path)?;
+            team_repo::generate_team_repo(Path::new("book/2026"), team_repo_path)?;
         }
     }
 
@@ -72,7 +72,7 @@ fn main() -> Result<()> {
 }
 
 fn check() -> Result<()> {
-    let path = Path::new("src/2026");
+    let path = Path::new("book/2026");
     let goals = rust_project_goals::goal::goals_in_dir(path)?;
     let roadmaps = rust_project_goals::goal::roadmaps_in_dir(path)?;
     rust_project_goals::goal::validate_username_consistency(&goals)?;

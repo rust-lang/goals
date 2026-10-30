@@ -107,7 +107,7 @@ The [Sized hierarchy](./scalable-vectors.md) work establishes the pattern: Rust 
 
 ### How does this relate to the "pin ergonomics" initiative?
 
-This work is an alternative to [Project Goal 2025H2: Continue Experimentation with Pin Ergonomics](https://github.com/rust-lang/goals/blob/main/src/2025h2/pin-ergonomics.md), which includes the following extensions:
+This work is an alternative to [Project Goal 2025H2: Continue Experimentation with Pin Ergonomics](../2025h2/pin-ergonomics.md), which includes the following extensions:
 
  - A new item family `pin` in lvalues, e.g. `&pin x`, `&pin mut x`, `&pin const x`.
  - A one-off overload of Rust's `Drop` trait, e.g. `fn drop(&pin mut self)`.
