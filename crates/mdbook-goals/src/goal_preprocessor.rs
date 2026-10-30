@@ -152,17 +152,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
     }
 
     fn replace_goal_lists(&mut self, chapter: &mut Chapter) -> anyhow::Result<()> {
-        // Handle unfiltered roadmap goals
-        self.replace_goal_lists_helper(chapter, &re::ROADMAP_GOALS_LIST, |goal, _capture| {
-            goal.all_roadmaps().is_some() && goal.metadata.status.content.is_not_not_accepted()
-        })?;
-
-        self.replace_goal_lists_helper(chapter, &re::OTHER_GOALS_LIST, |goal, _capture| {
-            goal.all_roadmaps().is_empty() && goal.metadata.status.content.is_not_not_accepted()
-        })?;
-        self.replace_goal_lists_helper(chapter, &re::GOALS_LIST, |goal, _capture| {
-            goal.metadata.status.content.is_not_not_accepted()
-        })?;
         self.replace_goal_lists_helper(chapter, &re::GOALS_NOT_ACCEPTED_LIST, |goal, _capture| {
             !goal.metadata.status.content.is_not_not_accepted()
         })?;

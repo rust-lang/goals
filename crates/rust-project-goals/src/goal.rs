@@ -345,11 +345,6 @@ pub struct Themes {
 }
 
 impl Themes {
-    /// Returns true if no themes are present.
-    pub fn is_empty(&self) -> bool {
-        self.themes.is_empty()
-    }
-
     /// Returns true if any theme is present.
     pub fn is_some(&self) -> bool {
         !self.themes.is_empty()

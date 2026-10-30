@@ -9,21 +9,6 @@ lazy_static! {
     pub static ref CHAMPIONS: Regex = Regex::new(r"\(\(\(CHAMPIONS\)\)\)").unwrap();
 }
 
-// List of all goals, roadmap or otherwise
-lazy_static! {
-    pub static ref GOALS_LIST: Regex = Regex::new(r"\(\(\(GOALS\)\)\)").unwrap();
-}
-
-// List of roadmap goals (accepted or pending)
-lazy_static! {
-    pub static ref ROADMAP_GOALS_LIST: Regex = Regex::new(r"\(\(\(ROADMAP GOALS\)\)\)").unwrap();
-}
-
-// List of non-roadmap goals (accepted or pending)
-lazy_static! {
-    pub static ref OTHER_GOALS_LIST: Regex = Regex::new(r"\(\(\(OTHER GOALS\)\)\)").unwrap();
-}
-
 // List of not accepted goals
 lazy_static! {
     pub static ref GOALS_NOT_ACCEPTED_LIST: Regex =
