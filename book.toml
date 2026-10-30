@@ -56,4 +56,9 @@ level = 0
 "/about/provisional_goals.html" = "invited_goals.html"
 "/2026/reflection-and-comptime.html" = "min-type-reflection.html"
 
+[output.html.search.chapter]
+"2024h2" = { enable = false }
+"2025h1" = { enable = false }
+"2025h2" = { enable = false }
+
 [output.markdown]
