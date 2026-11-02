@@ -1,18 +1,18 @@
 use std::{collections::BTreeSet, fmt::Display, path::Path, process::Command, time::Duration};
 
-use rust_project_goals::{
+use crate::{
     gh::{
         issue_id::{IssueId, Repository},
         issues::{
-            change_milestone, change_title, create_comment, create_issue, fetch_issue,
+            CONTINUING_GOAL_PREFIX, LOCK_TEXT, ROADMAP_LABEL, change_milestone, change_title,
+            clear_milestone_issues_cache, create_comment, create_issue, fetch_issue,
             list_issues_in_milestone, lock_issue, sync_assignees, sync_labels, update_issue_body,
-            CONTINUING_GOAL_PREFIX, LOCK_TEXT, ROADMAP_LABEL,
         },
         labels::GhLabel,
     },
     goal::{self, GoalDocument},
     spanned::{self, Error, Result, Spanned},
-    team::{get_person_data, TeamName},
+    team::{TeamName, get_person_data},
 };
 
 fn validate_path(path: &Path) -> Result<String> {
@@ -106,8 +106,7 @@ pub fn generate(repository: &Repository, path: &Path, commit: bool, sleep: u64) 
             }
 
             // Clear the cached issues since we just modified them
-            if let Err(e) = rust_project_goals::gh::issues::clear_milestone_issues_cache(&timeframe)
-            {
+            if let Err(e) = clear_milestone_issues_cache(&timeframe) {
                 eprintln!("Warning: Failed to clear issues cache: {}", e);
             }
         } else {
@@ -454,7 +453,7 @@ fn zulip_topic_url(topic: &str) -> String {
 
 #[cfg(test)]
 mod zulip_tests {
-    use super::{zulip_topic, zulip_topic_url, MAX_ZULIP_TOPIC_LEN};
+    use super::{MAX_ZULIP_TOPIC_LEN, zulip_topic, zulip_topic_url};
 
     #[test]
     fn zulip_basic_topic() {

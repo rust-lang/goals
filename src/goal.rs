@@ -5,7 +5,7 @@ use std::sync::Arc;
 use spanned::{Error, Result, Spanned};
 
 use crate::gh::issue_id::{IssueId, Repository};
-use crate::gh::issues::{checkboxes, ExistingGithubIssue, GithubIssueState, Progress};
+use crate::gh::issues::{ExistingGithubIssue, GithubIssueState, Progress, checkboxes};
 use crate::markwaydown::{self, Section, Table};
 use crate::re::{self, CHAMPION_METADATA};
 use crate::team::{self, TeamName};
@@ -886,7 +886,9 @@ pub fn format_goal_table(
                         }
                     } else {
                         // No milestone issues provided - fall back to empty div for now
-                        format!("<div class='tracking-issue-progress' id='{milestone}:{org}:{repo}:{number}'></div>")
+                        format!(
+                            "<div class='tracking-issue-progress' id='{milestone}:{org}:{repo}:{number}'></div>"
+                        )
                     };
 
                     format!(
@@ -1550,11 +1552,7 @@ fn extract_funding(sections: &[Section]) -> Result<Vec<FundingItem>> {
         let cost = FundingCost::parse(row[1].trim()).unwrap_or(FundingCost::Tbd);
         let sponsors = {
             let s = row[3].trim().to_string();
-            if s.is_empty() {
-                None
-            } else {
-                Some(s)
-            }
+            if s.is_empty() { None } else { Some(s) }
         };
         items.push(FundingItem {
             purpose: row[0].to_string(),

@@ -10,3 +10,11 @@ pub mod team;
 pub mod util;
 pub use spanned;
 pub mod title;
+
+#[cfg(feature = "book")]
+pub mod goal_preprocessor;
+
+#[cfg(feature = "cli")]
+pub mod issues;
+#[cfg(feature = "cli")]
+pub mod team_repo;

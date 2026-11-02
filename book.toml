@@ -5,7 +5,7 @@ src = "book"
 title = "Rust Project Goals"
 
 [preprocessor.goals]
-command = "cargo run -p mdbook-goals --"
+command = "cargo run --no-default-features --features book --bin mdbook-goals --"
 ignore_users = ["@triagebot"]
 
 [preprocessor.goals.links]

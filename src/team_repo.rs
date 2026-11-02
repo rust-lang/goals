@@ -2,13 +2,13 @@ use std::collections::BTreeSet;
 use std::fmt::Write;
 use std::process::Command;
 
-use rust_project_goals::{
+use crate::{
     goal,
     spanned::{self, Context as _, Result},
     team,
 };
 
-pub(crate) fn generate_team_repo(
+pub fn generate_team_repo(
     path: &std::path::Path,
     team_repo_path: &std::path::PathBuf,
 ) -> Result<()> {

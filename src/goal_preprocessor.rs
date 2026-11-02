@@ -6,16 +6,20 @@ use anyhow::Context;
 use mdbook_preprocessor::book::{Book, BookItem, Chapter};
 use mdbook_preprocessor::{Preprocessor, PreprocessorContext};
 use regex::Regex;
-use rust_project_goals::config::{Configuration, GoalsConfig};
-use rust_project_goals::format_champions::format_champions;
 
-use rust_project_goals::format_team_support::format_team_support;
-use rust_project_goals::markdown_processor::{MarkdownProcessor, MarkdownProcessorState};
-use rust_project_goals::spanned::Spanned;
-use rust_project_goals::util;
-use rust_project_goals::{
+use crate::{
+    config::{Configuration, GoalsConfig},
+    format_champions::format_champions,
+    format_team_support::format_team_support,
+    gh::{
+        issue_id::Repository,
+        issues::{self, ExistingGithubIssue},
+    },
     goal::{self, GoalDocument, GoalSize, RoadmapDocument},
+    markdown_processor::{MarkdownProcessor, MarkdownProcessorState},
     re,
+    spanned::Spanned,
+    util,
 };
 
 /// Extension trait to convert `spanned::Result<T>` into `anyhow::Result<T>`.
@@ -23,7 +27,7 @@ trait IntoAnyhow<T> {
     fn into_anyhow(self) -> anyhow::Result<T>;
 }
 
-impl<T> IntoAnyhow<T> for rust_project_goals::spanned::Result<T> {
+impl<T> IntoAnyhow<T> for crate::spanned::Result<T> {
     fn into_anyhow(self) -> anyhow::Result<T> {
         self.map_err(|e| anyhow::anyhow!("{e}"))
     }
@@ -62,8 +66,7 @@ pub struct GoalPreprocessorWithContext<'c> {
     processor_state: MarkdownProcessorState,
     goal_document_map: BTreeMap<PathBuf, Arc<Vec<GoalDocument>>>,
     roadmap_document_map: BTreeMap<PathBuf, Arc<Vec<RoadmapDocument>>>,
-    milestone_issues_cache:
-        BTreeMap<String, Arc<Vec<rust_project_goals::gh::issues::ExistingGithubIssue>>>,
+    milestone_issues_cache: BTreeMap<String, Arc<Vec<ExistingGithubIssue>>>,
 }
 
 /// Returns the chapter's path, or an error if it has no path.
@@ -709,7 +712,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
     fn get_or_load_milestone_issues(
         &mut self,
         milestone: &str,
-    ) -> anyhow::Result<Arc<Vec<rust_project_goals::gh::issues::ExistingGithubIssue>>> {
+    ) -> anyhow::Result<Arc<Vec<ExistingGithubIssue>>> {
         if let Some(cached_issues) = self.milestone_issues_cache.get(milestone) {
             eprintln!("📦 Using cached issues for milestone: {}", milestone);
             return Ok(cached_issues.clone());
@@ -719,12 +722,10 @@ impl<'c> GoalPreprocessorWithContext<'c> {
             "🌐 Loading issues from GitHub API for milestone: {}",
             milestone
         );
-        let repository = rust_project_goals::gh::issue_id::Repository::new("rust-lang", "goals");
-        let issues =
-            rust_project_goals::gh::issues::list_issues_in_milestone(&repository, milestone)
-                .map_err(|e| {
-                    anyhow::anyhow!("Failed to load milestone issues for {}: {}", milestone, e)
-                })?;
+        let repository = Repository::new("rust-lang", "goals");
+        let issues = issues::list_issues_in_milestone(&repository, milestone).map_err(|e| {
+            anyhow::anyhow!("Failed to load milestone issues for {}: {}", milestone, e)
+        })?;
 
         eprintln!(
             "✅ Loaded {} issues for milestone: {}",
@@ -888,6 +889,8 @@ mod tests {
         // Test that inserting at this offset works correctly
         let mut test_content = content.to_string();
         test_content.insert_str(offset, "| New row | value |\n");
-        assert!(test_content.contains("| Teams | (none) |\n| New row | value |\n\nSome text after"));
+        assert!(
+            test_content.contains("| Teams | (none) |\n| New row | value |\n\nSome text after")
+        );
     }
 }

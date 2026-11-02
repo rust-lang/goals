@@ -24,4 +24,4 @@ jobs:
       with:
         key: compile
         cache-bin: false
-    - run: cargo check --workspace
+    - run: cargo check --locked --all-targets --all-features

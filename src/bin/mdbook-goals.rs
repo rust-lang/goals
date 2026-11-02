@@ -1,50 +1,23 @@
-use clap::Parser;
-use goal_preprocessor::GoalPreprocessor;
+use goals::goal_preprocessor::GoalPreprocessor;
 use mdbook_preprocessor::Preprocessor;
 use semver::{Version, VersionReq};
 use std::io;
 
-mod goal_preprocessor;
-
-#[derive(clap::Parser, Debug)]
-#[structopt(about = "Project goal preprocessor")]
-struct Opt {
-    #[command(subcommand)]
-    cmd: Option<Command>,
-}
-
-#[derive(clap::Subcommand, Debug)]
-enum Command {
-    /// Command used by mdbook to check if the preprocessor supports a renderer
-    Supports { renderer: String },
-}
-
 fn main() -> anyhow::Result<()> {
-    let opt = Opt::parse();
-
-    let Some(cmd) = &opt.cmd else {
-        return handle_preprocessing(&GoalPreprocessor);
-    };
-
-    match cmd {
-        Command::Supports { renderer } => {
-            handle_supports(&GoalPreprocessor, renderer)?;
+    let mut args = std::env::args().skip(1);
+    match (args.next(), args.next(), args.next()) {
+        (None, None, None) => handle_preprocessing(&GoalPreprocessor),
+        (Some(cmd), Some(renderer), None) if cmd == "supports" => {
+            handle_supports(&GoalPreprocessor, &renderer)
         }
+        _ => anyhow::bail!("Usage: mdbook-goals [supports <renderer>]"),
     }
-
-    Ok(())
 }
 
 // from https://github.com/rust-lang/mdBook/blob/master/examples/nop-preprocessor.rs
 fn handle_supports(pre: &dyn Preprocessor, renderer: &str) -> anyhow::Result<()> {
     let supported = pre.supports_renderer(renderer)?;
-
-    // Signal whether the renderer is supported by exiting with 1 or 0.
-    if supported {
-        Ok(())
-    } else {
-        anyhow::bail!("renderer `{}` unsupported", renderer)
-    }
+    std::process::exit(if supported { 0 } else { 1 });
 }
 
 // from https://github.com/rust-lang/mdBook/blob/master/examples/nop-preprocessor.rs

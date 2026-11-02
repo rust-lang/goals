@@ -1,13 +1,12 @@
 use clap::Parser;
 
-use rust_project_goals::{
+use goals::{
     gh::issue_id::Repository,
+    goal, issues,
     spanned::{Result, Spanned},
+    team_repo,
 };
 use std::path::{Path, PathBuf};
-
-mod issues;
-mod team_repo;
 
 #[derive(clap::Parser, Debug)]
 #[structopt(about = "Project goal preprocessor")]
@@ -73,11 +72,11 @@ fn main() -> Result<()> {
 
 fn check() -> Result<()> {
     let path = Path::new("book/2026");
-    let goals = rust_project_goals::goal::goals_in_dir(path)?;
-    let roadmaps = rust_project_goals::goal::roadmaps_in_dir(path)?;
-    rust_project_goals::goal::validate_username_consistency(&goals)?;
-    rust_project_goals::goal::validate_unique_tracking_issues(&goals)?;
-    rust_project_goals::goal::validate_roadmap_references(&goals, &roadmaps)?;
+    let goals = goal::goals_in_dir(path)?;
+    let roadmaps = goal::roadmaps_in_dir(path)?;
+    goal::validate_username_consistency(&goals)?;
+    goal::validate_unique_tracking_issues(&goals)?;
+    goal::validate_roadmap_references(&goals, &roadmaps)?;
 
     Ok(())
 }
