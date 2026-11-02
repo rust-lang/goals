@@ -1,159 +1,117 @@
-use lazy_static::lazy_static;
 use regex::Regex;
+use std::sync::LazyLock;
 
-lazy_static! {
-    pub static ref TEAM_ASKS: Regex = Regex::new(r"\(\(\(TEAM ASKS\)\)\)").unwrap();
-}
+pub static TEAM_ASKS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(TEAM ASKS\)\)\)").unwrap());
 
-lazy_static! {
-    pub static ref CHAMPIONS: Regex = Regex::new(r"\(\(\(CHAMPIONS\)\)\)").unwrap();
-}
+pub static CHAMPIONS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(CHAMPIONS\)\)\)").unwrap());
 
 // List of not accepted goals
-lazy_static! {
-    pub static ref GOALS_NOT_ACCEPTED_LIST: Regex =
-        Regex::new(r"\(\(\(GOALS NOT ACCEPTED\)\)\)").unwrap();
-}
+pub static GOALS_NOT_ACCEPTED_LIST: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(GOALS NOT ACCEPTED\)\)\)").unwrap());
 
 // List of large goals (goals with at least one Large team ask)
-lazy_static! {
-    pub static ref LARGE_GOALS_LIST: Regex = Regex::new(r"\(\(\(LARGE GOALS\)\)\)").unwrap();
-}
+pub static LARGE_GOALS_LIST: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(LARGE GOALS\)\)\)").unwrap());
 
 // List of medium goals (goals with at least one Medium ask, no Large asks)
-lazy_static! {
-    pub static ref MEDIUM_GOALS_LIST: Regex = Regex::new(r"\(\(\(MEDIUM GOALS\)\)\)").unwrap();
-}
+pub static MEDIUM_GOALS_LIST: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(MEDIUM GOALS\)\)\)").unwrap());
 
 // List of small goals (goals with only Small asks)
-lazy_static! {
-    pub static ref SMALL_GOALS_LIST: Regex = Regex::new(r"\(\(\(SMALL GOALS\)\)\)").unwrap();
-}
+pub static SMALL_GOALS_LIST: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(SMALL GOALS\)\)\)").unwrap());
 
 // Marker to create goal subchapters without rendering a table
-lazy_static! {
-    pub static ref GOAL_CHAPTERS: Regex = Regex::new(r"\(\(\(GOAL CHAPTERS\)\)\)").unwrap();
-}
+pub static GOAL_CHAPTERS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(GOAL CHAPTERS\)\)\)").unwrap());
 
 // Highlight table (header + rows) filtered by theme
-lazy_static! {
-    pub static ref HIGHLIGHT_TABLE_FILTERED: Regex =
-        Regex::new(r"\(\(\(HIGHLIGHT TABLE:\s*(.+?)\s*\)\)\)").unwrap();
-}
+pub static HIGHLIGHT_TABLE_FILTERED: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(HIGHLIGHT TABLE:\s*(.+?)\s*\)\)\)").unwrap());
 
 // Highlight credits (people list) filtered by theme
-lazy_static! {
-    pub static ref HIGHLIGHT_CREDITS_FILTERED: Regex =
-        Regex::new(r"\(\(\(HIGHLIGHT CREDITS:\s*(.+?)\s*\)\)\)").unwrap();
-}
+pub static HIGHLIGHT_CREDITS_FILTERED: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(HIGHLIGHT CREDITS:\s*(.+?)\s*\)\)\)").unwrap());
 
 // Help requests from goals with a "Help wanted" section
-lazy_static! {
-    pub static ref HELP_WANTED_TABLE: Regex =
-        Regex::new(r"\(\(\(HELP WANTED TABLE\)\)\)").unwrap();
-}
+pub static HELP_WANTED_TABLE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(HELP WANTED TABLE\)\)\)").unwrap());
 
-lazy_static! {
-    pub static ref GOALS_COUNT: Regex = Regex::new(r"\(\(\(#GOALS\)\)\)").unwrap();
-}
+pub static GOALS_COUNT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(#GOALS\)\)\)").unwrap());
 
-lazy_static! {
-    pub static ref VALID_TEAM_ASKS: Regex = Regex::new(r"\(\(\(VALID TEAM ASKS\)\)\)").unwrap();
-}
+pub static VALID_TEAM_ASKS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(VALID TEAM ASKS\)\)\)").unwrap());
 
 // List of all roadmap documents (the roadmap-*.md files themselves, not goals tagged with a roadmap)
-lazy_static! {
-    pub static ref ROADMAPS: Regex = Regex::new(r"\(\(\(ROADMAPS\)\)\)").unwrap();
-}
+pub static ROADMAPS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(ROADMAPS\)\)\)").unwrap());
 
 // Marker to create roadmap subchapters without rendering a table
-lazy_static! {
-    pub static ref ROADMAP_CHAPTERS: Regex = Regex::new(r"\(\(\(ROADMAP CHAPTERS\)\)\)").unwrap();
-}
+pub static ROADMAP_CHAPTERS: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(ROADMAP CHAPTERS\)\)\)").unwrap());
 
 // Summary table of goals needing funding, filtered by roadmap theme
-lazy_static! {
-    pub static ref FUNDING_TABLE_FILTERED: Regex =
-        Regex::new(r"\(\(\(FUNDING TABLE:\s*(.+?)\s*\)\)\)").unwrap();
-}
+pub static FUNDING_TABLE_FILTERED: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(FUNDING TABLE:\s*(.+?)\s*\)\)\)").unwrap());
 
 // Summary table of goals needing funding, grouped by roadmap with header rows
-lazy_static! {
-    pub static ref FUNDING_TABLE_GROUPED_BY_GOAL: Regex =
-        Regex::new(r"\(\(\(FUNDING TABLE GROUPED BY GOAL\)\)\)").unwrap();
-}
+pub static FUNDING_TABLE_GROUPED_BY_GOAL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(FUNDING TABLE GROUPED BY GOAL\)\)\)").unwrap());
 
 // Summary table of goals needing funding, grouped by funding contact
-lazy_static! {
-    pub static ref FUNDING_TABLE_GROUPED_BY_CONTACT: Regex =
-        Regex::new(r"\(\(\(FUNDING TABLE GROUPED BY CONTACT\)\)\)").unwrap();
-}
+pub static FUNDING_TABLE_GROUPED_BY_CONTACT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(FUNDING TABLE GROUPED BY CONTACT\)\)\)").unwrap());
 
 // Funding legend showing emoji meanings
-lazy_static! {
-    pub static ref FUNDING_LEGEND: Regex = Regex::new(r"\(\(\(FUNDING LEGEND\)\)\)").unwrap();
-}
+pub static FUNDING_LEGEND: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\(\(\(FUNDING LEGEND\)\)\)").unwrap());
 
 // Roadmap goal rows (no headers) filtered by roadmap name.
 // Used inside manually authored markdown tables: `| (((ROADMAP ROWS: Theme))) |`
-lazy_static! {
-    pub static ref ROADMAP_ROWS_FILTERED: Regex =
-        Regex::new(r"\|\s*\(\(\(ROADMAP ROWS:\s*(.+?)\s*\)\)\)\s*\|").unwrap();
-}
+pub static ROADMAP_ROWS_FILTERED: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\|\s*\(\(\(ROADMAP ROWS:\s*(.+?)\s*\)\)\)\s*\|").unwrap());
 
-lazy_static! {
-    /// GitHub username.
-    ///
-    /// According to [this random page I found with a google search](https://github.com/GrantBirki/github-username-regex-js):
-    /// * GitHub usernames may only contain alphanumeric characters or hyphens
-    /// * GitHub usernames cannot have multiple consecutive hyphens
-    /// * GitHub usernames cannot begin or end with a hyphen
-    /// * Usernames can have a maximum of 39 characters
-    pub static ref USERNAME: Regex = Regex::new(r"@([-_a-zA-Z0-9])+").unwrap();
-}
+/// GitHub username.
+///
+/// According to [this random page I found with a google search](https://github.com/GrantBirki/github-username-regex-js):
+/// * GitHub usernames may only contain alphanumeric characters or hyphens
+/// * GitHub usernames cannot have multiple consecutive hyphens
+/// * GitHub usernames cannot begin or end with a hyphen
+/// * Usernames can have a maximum of 39 characters
+pub static USERNAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"@([-_a-zA-Z0-9])+").unwrap());
 
-lazy_static! {
-    pub static ref REPOSITORY: Regex = Regex::new(r"([^#/]*)/([^#/]*)").unwrap();
-}
+pub static REPOSITORY: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"([^#/]*)/([^#/]*)").unwrap());
 
-lazy_static! {
-    pub static ref TRACKING_ISSUE: Regex = Regex::new(r"\[([^#/]*)/([^#/]*)#([0-9]+)\]").unwrap();
-}
+pub static TRACKING_ISSUE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\[([^#/]*)/([^#/]*)#([0-9]+)\]").unwrap());
 
-lazy_static! {
-    pub static ref GITHUB_ISSUE_URL: Regex =
-        Regex::new(r"https://github.com/([^#/]*)/([^#/]*)/issues/([0-9]+)").unwrap();
-}
+pub static GITHUB_ISSUE_URL: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"https://github.com/([^#/]*)/([^#/]*)/issues/([0-9]+)").unwrap());
 
-lazy_static! {
-    pub static ref CHECKBOX: Regex = Regex::new(r"\s*[-*] \[[ x]\] ").unwrap();
-}
+pub static CHECKBOX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*[-*] \[[ x]\] ").unwrap());
 
-lazy_static! {
-    pub static ref CHECKED_CHECKBOX: Regex = Regex::new(r"\s*[-*] \[x\] ").unwrap();
-}
+pub static CHECKED_CHECKBOX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\s*[-*] \[x\] ").unwrap());
 
-lazy_static! {
-    pub static ref TRACKED_ISSUES_QUERY: Regex =
-        Regex::new(r"^\| *Tracked +issues *\| *\[(?P<repo>[^ ]*) (?P<query>[^]]*)\]\(.*\) *\| *$")
-            .unwrap();
-}
+pub static TRACKED_ISSUES_QUERY: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^\| *Tracked +issues *\| *\[(?P<repo>[^ ]*) (?P<query>[^]]*)\]\(.*\) *\| *$")
+        .unwrap()
+});
 
-lazy_static! {
-    pub static ref SEE_ALSO_QUERY: Regex =
-        Regex::new(r"^\| *See also *\|(?P<issues>[^|]+)\| *$").unwrap();
-}
+pub static SEE_ALSO_QUERY: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^\| *See also *\|(?P<issues>[^|]+)\| *$").unwrap());
 
-lazy_static! {
-    pub static ref SEE_ALSO_ISSUE1: Regex =
-        Regex::new(r"(?P<org>[^#/]*)/(?P<repo>[^#/]*)#(?P<issue>[0-9]+)").unwrap();
-}
+pub static SEE_ALSO_ISSUE1: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?P<org>[^#/]*)/(?P<repo>[^#/]*)#(?P<issue>[0-9]+)").unwrap());
 
-lazy_static! {
-    pub static ref SEE_ALSO_ISSUE2: Regex =
-        Regex::new(r"https://github.com/(?P<org>[^#/]*)/(?P<repo>[^#/]*)/issues/(?P<issue>[0-9]+)")
-            .unwrap();
-}
+pub static SEE_ALSO_ISSUE2: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"https://github.com/(?P<org>[^#/]*)/(?P<repo>[^#/]*)/issues/(?P<issue>[0-9]+)")
+        .unwrap()
+});
 
 /// True if the entire string `s` matches `re`
 pub fn is_just(re: &Regex, s: &str) -> bool {
@@ -161,19 +119,13 @@ pub fn is_just(re: &Regex, s: &str) -> bool {
     output == "X"
 }
 
-lazy_static! {
-    /// Metadata table rows like `[lang] champion` indicate the champion for the lang team
-    pub static ref CHAMPION_METADATA: Regex =
-        Regex::new(r"^\s*\[(?P<team>.*)\] champion\s*$")
-            .unwrap();
-}
+/// Metadata table rows like `[lang] champion` indicate the champion for the lang team
+pub static CHAMPION_METADATA: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^\s*\[(?P<team>.*)\] champion\s*$").unwrap());
 
-lazy_static! {
-    /// Matches a markdown link like `[link text](url)` and captures the link text.
-    pub static ref MARKDOWN_LINK: Regex =
-        Regex::new(r"^\[(?P<text>[^\]]+)\]\([^)]+\)$")
-            .unwrap();
-}
+/// Matches a markdown link like `[link text](url)` and captures the link text.
+pub static MARKDOWN_LINK: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^\[(?P<text>[^\]]+)\]\([^)]+\)$").unwrap());
 
 /// If `s` is a markdown link like `[text](url)`, return the link text.
 /// Otherwise return the original string (trimmed).
@@ -186,6 +138,4 @@ pub fn strip_markdown_link(s: &str) -> &str {
     }
 }
 
-lazy_static! {
-    pub static ref IDENTIFIERS: Regex = Regex::new(r"[-.A-Za-z]+").unwrap();
-}
+pub static IDENTIFIERS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[-.A-Za-z]+").unwrap());

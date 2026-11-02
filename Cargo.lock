@@ -468,7 +468,6 @@ dependencies = [
  "anyhow",
  "clap",
  "indexmap",
- "lazy_static",
  "mdbook-preprocessor",
  "progress_bar",
  "regex",

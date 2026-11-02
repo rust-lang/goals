@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::LazyLock;
 
 use anyhow::Context;
 use indexmap::IndexMap;
@@ -25,9 +26,7 @@ pub struct TeamAskDetails {
 
 impl Configuration {
     pub fn get() -> &'static Configuration {
-        lazy_static::lazy_static! {
-            static ref CONFIG: Configuration = Configuration::load().unwrap();
-        }
+        static CONFIG: LazyLock<Configuration> = LazyLock::new(|| Configuration::load().unwrap());
         &CONFIG
     }
 
