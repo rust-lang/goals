@@ -467,7 +467,6 @@ version = "0.0.0"
 dependencies = [
  "anyhow",
  "clap",
- "indexmap",
  "mdbook-preprocessor",
  "progress_bar",
  "regex",

@@ -8,7 +8,7 @@ use mdbook_preprocessor::{Preprocessor, PreprocessorContext};
 use regex::Regex;
 
 use crate::{
-    config::{Configuration, GoalsConfig},
+    config::GoalsConfig,
     format_champions::format_champions,
     format_team_support::format_team_support,
     gh::{
@@ -18,8 +18,6 @@ use crate::{
     goal::{self, GoalDocument, GoalSize, RoadmapDocument},
     markdown_processor::{MarkdownProcessor, MarkdownProcessorState},
     re,
-    spanned::Spanned,
-    util,
 };
 
 /// Extension trait to convert `spanned::Result<T>` into `anyhow::Result<T>`.
@@ -111,7 +109,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
                 self.replace_roadmaps(chapter)?;
                 self.replace_roadmap_chapters(chapter)?;
                 self.replace_team_asks(chapter)?;
-                self.replace_valid_team_asks(chapter)?;
                 self.replace_goal_lists(chapter)?;
                 self.replace_roadmap_goal_rows(chapter)?;
                 self.replace_goal_chapters(chapter)?;
@@ -639,31 +636,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
 
         chapter.content.replace_range(range, &formatted);
 
-        Ok(())
-    }
-
-    /// Look for `<!-- TEAM ASKS -->` in the chapter content and replace it with the team asks.
-    fn replace_valid_team_asks(&mut self, chapter: &mut Chapter) -> anyhow::Result<()> {
-        if !re::VALID_TEAM_ASKS.is_match(&chapter.content) {
-            return Ok(());
-        }
-        let config = Configuration::get();
-        let rows = std::iter::once(vec![
-            Spanned::here("Ask".to_string()),
-            Spanned::here("aka".to_string()),
-            Spanned::here("Description".to_string()),
-        ])
-        .chain(config.team_asks.iter().map(|(name, details)| {
-            vec![
-                Spanned::here(format!("{name:?}")),
-                Spanned::here(details.short.to_string()),
-                Spanned::here(details.about.to_string()),
-            ]
-        }))
-        .collect::<Vec<Vec<Spanned<String>>>>();
-        let table = util::format_table(&rows);
-        let new_content = re::VALID_TEAM_ASKS.replace_all(&chapter.content, table);
-        chapter.content = new_content.to_string();
         Ok(())
     }
 

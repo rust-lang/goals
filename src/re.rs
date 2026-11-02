@@ -42,9 +42,6 @@ pub static HELP_WANTED_TABLE: LazyLock<Regex> =
 pub static GOALS_COUNT: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\(\(\(#GOALS\)\)\)").unwrap());
 
-pub static VALID_TEAM_ASKS: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\(\(\(VALID TEAM ASKS\)\)\)").unwrap());
-
 // List of all roadmap documents (the roadmap-*.md files themselves, not goals tagged with a roadmap)
 pub static ROADMAPS: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\(\(\(ROADMAPS\)\)\)").unwrap());
