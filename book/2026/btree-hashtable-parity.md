@@ -3,7 +3,7 @@
 | Metadata        |                                                               |
 | :--             | :--                                                           |
 | Contact         | @clarfonthey                                                  |
-| Status          | Proposed                                                      |
+| Status          | Accepted                                                      |
 | What and why    | Make `BTree` types as robust as their `HashTable` equivalents |
 | [libs] champion | @clarfonthey                                                  |
 | Tracking issue  | [rust-lang/goals#852]                                         |

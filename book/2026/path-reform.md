@@ -3,7 +3,7 @@
 | Metadata        |                                           |
 | :--             | :--                                       |
 | Contact         | @clarfonthey                              |
-| Status          | Proposed                                  |
+| Status          | Accepted                                  |
 | What and why    | Overhaul the standard library `Path` APIs |
 | [libs] champion | @clarfonthey                              |
 | Tracking issue  | [rust-lang/goals#851]                     |

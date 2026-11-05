@@ -11,10 +11,6 @@ use crate::{
     config::GoalsConfig,
     format_champions::format_champions,
     format_team_support::format_team_support,
-    gh::{
-        issue_id::Repository,
-        issues::{self, ExistingGithubIssue},
-    },
     goal::{self, GoalDocument, GoalSize, RoadmapDocument},
     markdown_processor::{MarkdownProcessor, MarkdownProcessorState},
     re,
@@ -64,7 +60,6 @@ pub struct GoalPreprocessorWithContext<'c> {
     processor_state: MarkdownProcessorState,
     goal_document_map: BTreeMap<PathBuf, Arc<Vec<GoalDocument>>>,
     roadmap_document_map: BTreeMap<PathBuf, Arc<Vec<RoadmapDocument>>>,
-    milestone_issues_cache: BTreeMap<String, Arc<Vec<ExistingGithubIssue>>>,
 }
 
 /// Returns the chapter's path, or an error if it has no path.
@@ -89,7 +84,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
             processor_state: MarkdownProcessorState::default(),
             goal_document_map: Default::default(),
             roadmap_document_map: Default::default(),
-            milestone_issues_cache: Default::default(),
         })
     }
 
@@ -139,10 +133,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
 
         let goals = self.goal_documents(chapter_path)?;
 
-        let count = goals
-            .iter()
-            .filter(|g| g.metadata.status.is_not_not_accepted())
-            .count();
+        let count = goals.iter().count();
 
         chapter.content = re::GOALS_COUNT
             .replace_all(&chapter.content, &count.to_string())
@@ -152,10 +143,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
     }
 
     fn replace_goal_lists(&mut self, chapter: &mut Chapter) -> anyhow::Result<()> {
-        self.replace_goal_lists_helper(chapter, &re::GOALS_NOT_ACCEPTED_LIST, |goal, _capture| {
-            !goal.metadata.status.content.is_not_not_accepted()
-        })?;
-
         // Handle sized goal lists (Large, Medium, Small)
         self.replace_sized_goal_list(chapter, &re::LARGE_GOALS_LIST, GoalSize::Large)?;
         self.replace_sized_goal_list(chapter, &re::MEDIUM_GOALS_LIST, GoalSize::Medium)?;
@@ -206,10 +193,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
             let goals = self.goal_documents(chapter_path)?;
             let mut filtered_goals: Vec<&goal::GoalDocument> = goals
                 .iter()
-                .filter(|g| {
-                    g.metadata.status.content.is_not_not_accepted()
-                        && g.matches_roadmap_theme(filter_value)
-                })
+                .filter(|g| g.matches_roadmap_theme(filter_value))
                 .collect();
 
             filtered_goals.sort_by_key(|g| g.metadata.title.content.clone());
@@ -238,10 +222,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
             let goals = self.goal_documents(chapter_path)?;
             let mut filtered_goals: Vec<&GoalDocument> = goals
                 .iter()
-                .filter(|g| {
-                    g.metadata.status.content.is_not_not_accepted()
-                        && g.metadata.highlight.contains(filter_value)
-                })
+                .filter(|g| g.metadata.highlight.contains(filter_value))
                 .collect();
 
             filtered_goals.sort_by_key(|g| g.metadata.title.content.clone());
@@ -270,10 +251,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
             let goals = self.goal_documents(chapter_path)?;
             let mut filtered_goals: Vec<&GoalDocument> = goals
                 .iter()
-                .filter(|g| {
-                    g.metadata.status.content.is_not_not_accepted()
-                        && g.metadata.highlight.contains(filter_value)
-                })
+                .filter(|g| g.metadata.highlight.contains(filter_value))
                 .collect();
 
             filtered_goals.sort_by_key(|g| g.metadata.title.content.clone());
@@ -292,7 +270,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         let chapter_path = chapter_path(chapter, "(((HELP WANTED TABLE)))")?;
         let goals = self.goal_documents(chapter_path)?;
         let mut filtered_goals: Vec<&GoalDocument> =
-            goals.iter().filter(|g| g.metadata.status.content.is_not_not_accepted() && g.needs_contributor()).collect();
+            goals.iter().filter(|g| g.needs_contributor()).collect();
         filtered_goals.sort_by_key(|g| g.metadata.title.content.clone());
 
         let output = goal::format_help_wanted_table(&filtered_goals);
@@ -321,11 +299,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
 
         let mut filtered_goals: Vec<&GoalDocument> = goals
             .iter()
-            .filter(|g| {
-                g.metadata.status.content.is_not_not_accepted()
-                    && g.needs_funding()
-                    && g.matches_roadmap_theme(&filter_value)
-            })
+            .filter(|g| g.needs_funding() && g.matches_roadmap_theme(&filter_value))
             .collect();
 
         filtered_goals.sort_by_key(|g| g.metadata.title.content.clone());
@@ -348,10 +322,8 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         let goals = self.goal_documents(chapter_path)?;
         let roadmaps = self.roadmap_documents(chapter_path)?;
 
-        let mut filtered_goals: Vec<&GoalDocument> = goals
-            .iter()
-            .filter(|g| g.metadata.status.content.is_not_not_accepted() && g.needs_funding())
-            .collect();
+        let mut filtered_goals: Vec<&GoalDocument> =
+            goals.iter().filter(|g| g.needs_funding()).collect();
 
         filtered_goals.sort_by_key(|g| &g.metadata.title);
 
@@ -373,10 +345,8 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         let chapter_path = chapter_path(chapter, "(((FUNDING TABLE GROUPED BY CONTACT)))")?;
         let goals = self.goal_documents(chapter_path)?;
 
-        let mut filtered_goals: Vec<&GoalDocument> = goals
-            .iter()
-            .filter(|g| g.metadata.status.content.is_not_not_accepted() && g.needs_funding())
-            .collect();
+        let mut filtered_goals: Vec<&GoalDocument> =
+            goals.iter().filter(|g| g.needs_funding()).collect();
 
         filtered_goals.sort_by_key(|g| &g.metadata.title);
 
@@ -411,10 +381,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         let chapter_path = chapter_path(chapter, &format!("{regex}"))?;
 
         let goals = self.goal_documents(chapter_path)?;
-        let goals_with_status: Vec<&GoalDocument> = goals
-            .iter()
-            .filter(|g| g.metadata.status.content.is_not_not_accepted())
-            .collect();
+        let goals_with_status: Vec<&GoalDocument> = goals.iter().collect();
 
         let output = goal::format_sized_goal_table(&goals_with_status, size).into_anyhow()?;
         chapter.content.replace_range(range, &output);
@@ -439,10 +406,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         }
 
         let goals = self.goal_documents(chapter_path)?;
-        let mut goals_with_status: Vec<&GoalDocument> = goals
-            .iter()
-            .filter(|g| g.metadata.status.content.is_not_not_accepted())
-            .collect();
+        let mut goals_with_status: Vec<&GoalDocument> = goals.iter().collect();
 
         goals_with_status.sort_by_key(|g| g.metadata.title.content.clone());
 
@@ -519,70 +483,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         Ok(())
     }
 
-    fn replace_goal_lists_helper(
-        &mut self,
-        chapter: &mut Chapter,
-        regex: &Regex,
-        filter: impl Fn(&GoalDocument, Option<&str>) -> bool,
-    ) -> anyhow::Result<()> {
-        loop {
-            let Some(m) = regex.find(&chapter.content) else {
-                return Ok(());
-            };
-            let range = m.range();
-
-            let chapter_path = chapter_path(chapter, &format!("{regex}"))?;
-
-            // Extract capture group if present
-            let capture_value = regex
-                .captures(&chapter.content[range.clone()])
-                .and_then(|caps| caps.get(1))
-                .map(|m| m.as_str().trim());
-
-            // Extract out the list of goals with the given filter.
-            let goals = self.goal_documents(chapter_path)?;
-            let mut goals_with_status: Vec<&GoalDocument> =
-                goals.iter().filter(|g| filter(g, capture_value)).collect();
-
-            goals_with_status.sort_by_key(|g| g.metadata.title.content.clone());
-
-            // Get milestone issues for progress generation
-            let milestone_issues = if let Some(first_goal) = goals_with_status.first() {
-                // Extract milestone from the first goal's path
-                let milestone = first_goal
-                    .path
-                    .parent()
-                    .and_then(|p| p.file_stem())
-                    .and_then(|s| s.to_str());
-
-                if let Some(milestone) = milestone {
-                    match self.get_or_load_milestone_issues(milestone) {
-                        Ok(issues) => Some(issues),
-                        Err(e) => {
-                            eprintln!(
-                                "⚠️ Failed to load milestone issues for {}: {}",
-                                milestone, e
-                            );
-                            None
-                        }
-                    }
-                } else {
-                    None
-                }
-            } else {
-                None
-            };
-
-            // Format the list of goals and replace the `<!-- -->` comment with that.
-            let output = goal::format_goal_table(
-                &goals_with_status,
-                milestone_issues.as_ref().map(|arc| arc.as_slice()),
-            )
-            .into_anyhow()?;
-            chapter.content.replace_range(range, &output);
-        }
-    }
-
     /// Look for `(((CHAMPIONS)))` in the chapter content and replace it with the champions table.
     fn replace_champions(&mut self, chapter: &mut Chapter) -> anyhow::Result<()> {
         let Some(m) = re::CHAMPIONS.find(&chapter.content) else {
@@ -628,10 +528,8 @@ impl<'c> GoalPreprocessorWithContext<'c> {
 
         let goals = self.goal_documents(path)?;
 
-        let goals: Vec<&GoalDocument> = goals
-            .iter()
-            .filter(|g| g.metadata.status.is_not_not_accepted())
-            .collect();
+        let goals: Vec<&GoalDocument> = goals.iter().collect();
+
         let formatted = format_team_support(&goals).into_anyhow()?;
 
         chapter.content.replace_range(range, &formatted);
@@ -677,37 +575,6 @@ impl<'c> GoalPreprocessorWithContext<'c> {
         self.roadmap_document_map
             .insert(milestone_path.to_path_buf(), roadmaps.clone());
         Ok(roadmaps)
-    }
-
-    /// Get or load milestone issues, caching the result for subsequent calls.
-    /// This eliminates redundant GitHub API calls within a single preprocessor run.
-    fn get_or_load_milestone_issues(
-        &mut self,
-        milestone: &str,
-    ) -> anyhow::Result<Arc<Vec<ExistingGithubIssue>>> {
-        if let Some(cached_issues) = self.milestone_issues_cache.get(milestone) {
-            eprintln!("📦 Using cached issues for milestone: {}", milestone);
-            return Ok(cached_issues.clone());
-        }
-
-        eprintln!(
-            "🌐 Loading issues from GitHub API for milestone: {}",
-            milestone
-        );
-        let repository = Repository::new("rust-lang", "goals");
-        let issues = issues::list_issues_in_milestone(&repository, milestone).map_err(|e| {
-            anyhow::anyhow!("Failed to load milestone issues for {}: {}", milestone, e)
-        })?;
-
-        eprintln!(
-            "✅ Loaded {} issues for milestone: {}",
-            issues.len(),
-            milestone
-        );
-        let issues = Arc::new(issues);
-        self.milestone_issues_cache
-            .insert(milestone.to_string(), issues.clone());
-        Ok(issues)
     }
 
     /// Find the end of a markdown table (first line that doesn't start with |).
@@ -817,9 +684,7 @@ impl<'c> GoalPreprocessorWithContext<'c> {
             let theme = &roadmap.short_title.content;
             let mut all_task_owners: BTreeSet<String> = BTreeSet::new();
             for goal in goals.iter() {
-                if goal.metadata.status.is_not_not_accepted()
-                    && goal.matches_roadmap_theme(theme.displayable())
-                {
+                if goal.matches_roadmap_theme(theme.displayable()) {
                     all_task_owners.extend(goal.task_owners.iter().cloned());
                 }
             }

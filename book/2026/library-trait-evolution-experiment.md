@@ -5,7 +5,7 @@
 | :--              | :--                                                                  |
 | Contact | @lcnr                                                                |
 | What and why     | Enable library authors to more easily change their trait definitions |
-| Status           | Proposed                                                             |
+| Status           | Accepted                                                             |
 | Tracking issue   | [rust-lang/goals#712]                                   |
 | Zulip channel    | N/A                                                                  |
 | [lang] champion  | @tmandry                                                             |

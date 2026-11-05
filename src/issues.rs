@@ -60,8 +60,7 @@ pub fn generate(repository: &Repository, path: &Path, commit: bool, sleep: u64) 
         }
         let timeframe = validate_path(path)?;
 
-        let mut goal_documents = goal::goals_in_dir(path)?;
-        goal_documents.retain(|gd| gd.is_not_not_accepted());
+        let goal_documents = goal::goals_in_dir(path)?;
 
         let teams_with_asks = teams_with_asks(&goal_documents);
         let mut actions = initialize_labels(repository, &teams_with_asks)?;

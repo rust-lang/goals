@@ -1,4 +1,4 @@
-use std::{collections::BTreeSet, fmt, fs, process::Command, str::FromStr, time::SystemTime};
+use std::{collections::BTreeSet, fs, process::Command, time::SystemTime};
 
 use serde::{Deserialize, Serialize};
 use spanned::{Context, Error, Result};
@@ -8,41 +8,13 @@ use super::{
     labels::GhLabel,
     milestone::GhMilestone,
 };
-use crate::{re, util::comma};
+use crate::util::comma;
 
 #[derive(Copy, Clone, Debug, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
 #[serde(rename_all = "UPPERCASE")]
 pub enum GithubIssueState {
     Open,
     Closed,
-}
-
-impl fmt::Display for GithubIssueState {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            GithubIssueState::Open => write!(f, "open"),
-            GithubIssueState::Closed => write!(f, "closed"),
-        }
-    }
-}
-
-#[derive(Serialize, Deserialize, Debug, Clone)]
-pub enum Progress {
-    /// We could not find any checkboxes or other details on the tracking issue.
-    /// So all we have is "open" or "closed".
-    Binary {
-        is_closed: bool,
-    },
-
-    /// We found checkboxes or issue listing.
-    Tracked {
-        completed: u32,
-        total: u32,
-    },
-
-    Error {
-        message: String,
-    },
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
@@ -101,44 +73,6 @@ struct ExistingGithubCommentJson {
 #[derive(Debug, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
 struct ExistingGithubAuthorJson {
     login: String,
-}
-
-pub struct CountIssues {
-    pub open: u32,
-    pub closed: u32,
-}
-
-pub fn count_issues_matching_search(repository: &Repository, search: &str) -> Result<CountIssues> {
-    #[derive(Deserialize)]
-    struct JustState {
-        state: GithubIssueState,
-    }
-
-    let output = Command::new("gh")
-        .arg("-R")
-        .arg(repository.to_string())
-        .arg("issue")
-        .arg("list")
-        .arg("-S")
-        .arg(search)
-        .arg("-s")
-        .arg("all")
-        .arg("--json")
-        .arg("state")
-        .output()?;
-
-    let existing_issues: Vec<JustState> = serde_json::from_slice(&output.stdout)?;
-
-    let mut count_issues = CountIssues { open: 0, closed: 0 };
-
-    for issue in &existing_issues {
-        match issue.state {
-            GithubIssueState::Open => count_issues.open += 1,
-            GithubIssueState::Closed => count_issues.closed += 1,
-        }
-    }
-
-    Ok(count_issues)
 }
 
 pub fn fetch_issue(repository: &Repository, issue: u64) -> Result<ExistingGithubIssue> {
@@ -306,7 +240,9 @@ pub fn create_issue(
         }
     }
 
-    Err(Error::str("creating issue did not return a URL".to_string()))
+    Err(Error::str(
+        "creating issue did not return a URL".to_string(),
+    ))
 }
 
 pub fn change_title(repository: &Repository, number: u64, title: &str) -> Result<()> {
@@ -495,14 +431,13 @@ pub fn lock_issue(repository: &Repository, number: u64) -> Result<()> {
         .arg(number.to_string())
         .output()?;
 
-    if !output.status.success()
-        && !output.stderr.starts_with(b"already locked") {
-            return Err(Error::str(format!(
-                "failed to lock issue `{}`: {}",
-                number,
-                String::from_utf8_lossy(&output.stderr)
-            )));
-        }
+    if !output.status.success() && !output.stderr.starts_with(b"already locked") {
+        return Err(Error::str(format!(
+            "failed to lock issue `{}`: {}",
+            number,
+            String::from_utf8_lossy(&output.stderr)
+        )));
+    }
 
     Ok(())
 }
@@ -529,94 +464,5 @@ impl From<ExistingGithubIssueJson> for ExistingGithubIssue {
             labels: e_i.labels,
             milestone: e_i.milestone,
         }
-    }
-}
-
-/// Identify how many sub-items have been completed.
-/// These can be encoded in two different ways:
-///
-/// * Option A, the most common, is to have checkboxes in the issue. We just count the number that are checked.
-/// * Option B is to include a metadata line called "Tracked issues" that lists a search query. We count the number of open vs closed issues in that query.
-///
-/// Returns a tuple (completed, total) with the number of completed items and the total number of items.
-pub fn checkboxes(issue: &ExistingGithubIssue) -> Progress {
-    match try_checkboxes(issue) {
-        Ok(pair) => pair,
-        Err(e) => Progress::Error {
-            message: e.to_string(),
-        },
-    }
-}
-
-fn try_checkboxes(issue: &ExistingGithubIssue) -> Result<Progress> {
-    let mut completed = 0;
-    let mut total = 0;
-
-    for line in issue.body.lines() {
-        // Does this match TRACKED_ISSUES?
-        if let Some(c) = re::TRACKED_ISSUES_QUERY.captures(line) {
-            let repo = Repository::from_str(&c["repo"]).map_err(|e| Error::str(e.to_string()))?;
-            let query = &c["query"];
-
-            let CountIssues { open, closed } = count_issues_matching_search(&repo, query)?;
-            completed += closed;
-            total += open + closed;
-            continue;
-        }
-
-        if let Some(c) = re::SEE_ALSO_QUERY.captures(line) {
-            let issue_urls = c["issues"].split(&[',', ' ']).filter(|s| !s.is_empty());
-
-            for issue_url in issue_urls {
-                let c = match (
-                    re::SEE_ALSO_ISSUE1.captures(issue_url),
-                    re::SEE_ALSO_ISSUE2.captures(issue_url),
-                ) {
-                    (Some(c), _) => c,
-                    (None, Some(c)) => c,
-                    (None, None) => {
-                        spanned::bail_here!("invalid issue URL `{issue_url}`");
-                    }
-                };
-                let repository = Repository::new(&c["org"], &c["repo"]);
-                let issue_number = c["issue"].parse::<u64>()?;
-                let issue = fetch_issue(&repository, issue_number)?;
-                match try_checkboxes(&issue)? {
-                    Progress::Binary { is_closed } => {
-                        if is_closed {
-                            completed += 1;
-                        }
-                        total += 1;
-                    }
-
-                    Progress::Tracked {
-                        completed: c,
-                        total: t,
-                    } => {
-                        completed += c;
-                        total += t;
-                    }
-
-                    Progress::Error { message } => {
-                        spanned::bail_here!("error parsing {repository}#{issue_number}: {message}");
-                    }
-                }
-            }
-        }
-
-        if re::CHECKED_CHECKBOX.is_match(line) {
-            total += 1;
-            completed += 1;
-        } else if re::CHECKBOX.is_match(line) {
-            total += 1;
-        }
-    }
-
-    if total == 0 && completed == 0 {
-        Ok(Progress::Binary {
-            is_closed: issue.state == GithubIssueState::Closed,
-        })
-    } else {
-        Ok(Progress::Tracked { completed, total })
     }
 }

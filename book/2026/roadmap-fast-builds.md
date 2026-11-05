@@ -41,7 +41,6 @@ The Rust compiler has made progress on compilation performance over the years, w
 | (((ROADMAP ROWS: Fast Builds))) |
 | Incremental, efficient linking with Wild | 2026 and beyond | Integrate support for Wild, an innovative, Rust-based linker focused on performance and incremental link times |
 | Better build parallelization | *Future* | Improve Cargo's ability to coordinate parallel compilation across and within crates |
-| Crate slicing | *Future* | Don't compile the entire crate, just the parts you need |
 
 **Alternative backends for debug builds.** The biggest opportunity for clean builds comes from using faster backends for unoptimized code. LLVM is optimized for heavyweight optimization but not ideal for debug builds where compilation speed matters more than runtime performance. Cranelift (cg_clif) is already functional and provides speedups for debug builds. TPDE is a newer backend framework that compiles 10-20x faster than LLVM -O0 with similar code quality, showing even more promise.
 
@@ -58,8 +57,6 @@ The Rust compiler has made progress on compilation performance over the years, w
 **Compiler performance optimizations.** Profiling shows that compilation time is dominated by phases like trait resolution and type checking. Targeted optimizations to these bottlenecks can provide improvements across all build types without requiring architectural changes.
 
 **Better build parallelization.** Better coordination between Cargo and rustc can enable more aggressive parallelization and reduce coordination overhead, especially important for large workspaces with complex dependency graphs.
-
-**Crate slicing.** The Rust compiler currently builds the entirety of your dependencies before it starts on your crate, even when you yourself only need a small part of that code. [Experiments suggest](https://yijunyu.github.io/cargo-slicer/) that compiling just the subset of dependencies that are actually used can improve build times anywhere from 1.4x to 30x, but doing this optimization well will require rearchitecting the compiler.
 
 ## Funding
 

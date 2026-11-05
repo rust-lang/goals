@@ -4,8 +4,7 @@ use std::sync::Arc;
 
 use spanned::{Error, Result, Spanned};
 
-use crate::gh::issue_id::{IssueId, Repository};
-use crate::gh::issues::{ExistingGithubIssue, GithubIssueState, Progress, checkboxes};
+use crate::gh::issue_id::IssueId;
 use crate::markwaydown::{self, Section, Table};
 use crate::re::{self, CHAMPION_METADATA};
 use crate::team::{self, TeamName};
@@ -673,8 +672,8 @@ impl GoalDocument {
         };
         let team_support = extract_team_support(&sections, team_asks_index, &link_path)?;
 
-        // Enforce that every goal has some team involvement (unless it is not accepted)
-        if metadata.status.is_not_not_accepted() && team_support.is_empty() {
+        // Enforce that every goal has some team involvement.
+        if team_support.is_empty() {
             spanned::bail!(
                 metadata.title,
                 "no team involvement in goal; did you include support entries in the `Team asks` section?"
@@ -768,11 +767,6 @@ impl GoalDocument {
         !self.help_wanted.is_empty()
     }
 
-    /// True if this goal is a candidate (may yet be accepted)
-    pub fn is_not_not_accepted(&self) -> bool {
-        self.metadata.status.is_not_not_accepted()
-    }
-
     /// Modify the goal document on disk to link to the given issue number in the metadata.
     pub fn link_issue(&self, number: &IssueId) -> Result<()> {
         let mut metadata_table = self.metadata.table.clone();
@@ -812,143 +806,6 @@ impl GoalDocument {
     pub fn all_roadmaps(&self) -> Themes {
         self.task_tree.all_roadmap_themes()
     }
-}
-
-/// Generate progress HTML based on issue progress and state
-fn generate_progress_html(progress: &Progress, state: &GithubIssueState) -> String {
-    match (progress, state) {
-        (Progress::Tracked { completed, total }, GithubIssueState::Closed) if completed == total => {
-            r#"<img src="https://img.shields.io/badge/Completed!%20%3D%29-green" alt="Completed">"#.to_string()
-        },
-        (Progress::Tracked { completed: _, total: _ }, GithubIssueState::Closed) => {
-            r#"<img src="https://img.shields.io/badge/Will%20not%20complete%20%3A%28-yellow" alt="Incomplete">"#.to_string()
-        },
-        (Progress::Tracked { completed, total }, _) => {
-            format!(r#"<progress value="{}" max="{}">{}/{}</progress>"#, completed, total, completed, total)
-        },
-        (Progress::Binary { is_closed: true }, _) => {
-            r#"<img src="https://img.shields.io/badge/Completed!%20%3D%29-green" alt="Completed">"#.to_string()
-        },
-        (Progress::Binary { is_closed: false }, _) => {
-            r#"<progress value="0" max="1">0/1</progress>"#.to_string()
-        },
-        (Progress::Error { message }, _) => {
-            format!(r#"<span title="{}">⚠️</span>"#, message)
-        }
-    }
-}
-
-pub fn format_goal_table(
-    goals: &[&GoalDocument],
-    milestone_issues: Option<&[ExistingGithubIssue]>,
-) -> Result<String> {
-    // If any of the goals have tracking issues, include those in the table.
-    let show_champions = goals.iter().any(|g| {
-        *g.metadata.status == Status::Proposed || *g.metadata.status == Status::NotAccepted
-    });
-
-    let mut table;
-
-    if !show_champions {
-        table = vec![vec![
-            Spanned::here("Goal".to_string()),
-            Spanned::here("Contact".to_string()),
-            Spanned::here("Progress".to_string()),
-        ]];
-
-        for goal in goals {
-            // Find the directory in which the goal document is located.
-            // That is our "milestone" directory (e.g., 2024h2).
-            let milestone: &str = goal
-                .path
-                .parent()
-                .unwrap()
-                .file_stem()
-                .unwrap()
-                .to_str()
-                .unwrap();
-
-            let progress_bar = match &goal.metadata.tracking_issue {
-                Some(
-                    issue_id @ IssueId {
-                        repository: Repository { org, repo },
-                        number,
-                    },
-                ) => {
-                    // Find the matching issue in milestone_issues and generate progress HTML
-                    let progress_html = if let Some(issues) = milestone_issues {
-                        if let Some(issue) = issues.iter().find(|issue| issue.number == *number) {
-                            let progress = checkboxes(issue);
-                            generate_progress_html(&progress, &issue.state)
-                        } else {
-                            // Issue not found - might be in different milestone or not exist
-                            r#"<span title="Issue not found in milestone">⚠️</span>"#.to_string()
-                        }
-                    } else {
-                        // No milestone issues provided - fall back to empty div for now
-                        format!(
-                            "<div class='tracking-issue-progress' id='{milestone}:{org}:{repo}:{number}'></div>"
-                        )
-                    };
-
-                    format!(
-                        "<a href='{url}' alt='Tracking issue'>{progress_html}</a>",
-                        url = issue_id.url(),
-                        progress_html = progress_html
-                    )
-                }
-                None => "(no tracking issue)".to_string(),
-            };
-
-            table.push(vec![
-                Spanned::here(format!(
-                    "[{}]({})",
-                    goal.title_with_status(),
-                    goal.link_path.display()
-                )),
-                Spanned::here(goal.contact_for_goal_list()),
-                Spanned::here(progress_bar),
-            ]);
-        }
-    } else {
-        table = vec![vec![
-            Spanned::here("Goal".to_string()),
-            Spanned::here("Contact".to_string()),
-            Spanned::here("Task Owners and Champions".to_string()),
-        ]];
-
-        for goal in goals {
-            // Collect task owners, excluding those who are already the contact
-            let mut contributors: Vec<String> = goal
-                .task_owners
-                .iter()
-                .filter(|owner| !goal.metadata.contacts.contains(owner.as_str()))
-                .cloned()
-                .collect();
-
-            // Collect champions with team affiliation
-            let mut champions: Vec<String> = goal
-                .metadata
-                .champions
-                .iter()
-                .map(|(team, champion)| format!("{} ({})", champion.content, team))
-                .collect();
-
-            // Combine task owners and champions
-            contributors.append(&mut champions);
-
-            table.push(vec![
-                Spanned::here(format!(
-                    "[{}]({})",
-                    goal.title_with_status(),
-                    goal.link_path.display()
-                )),
-                Spanned::here(goal.contact_for_goal_list()),
-                Spanned::here(contributors.join(", ")),
-            ]);
-        }
-    }
-    Ok(util::format_table(&table))
 }
 
 /// Format a summary table of goals needing funding.
@@ -1258,7 +1115,6 @@ pub fn format_roadmap_goal_rows(goals: &[&GoalDocument], filter_theme: &str) -> 
 pub enum Status {
     Proposed,
     Accepted,
-    NotAccepted,
     Completed,
     Discontinued,
 }
@@ -1269,7 +1125,7 @@ impl Status {
         match self {
             Status::Completed => Some("✅"),
             Status::Discontinued => Some("❌"),
-            Status::Proposed | Status::Accepted | Status::NotAccepted => None,
+            Status::Proposed | Status::Accepted => None,
         }
     }
 
@@ -1281,26 +1137,12 @@ impl Status {
         }
     }
 
-    /// True if this goal has not yet been rejected
-    pub fn is_not_not_accepted(&self) -> bool {
-        *self != Status::NotAccepted
-    }
-
-    /// True if this goal has ever been accepted.
-    pub fn is_post_accepted(&self) -> bool {
-        matches!(
-            self,
-            Status::Accepted | Status::Completed | Status::Discontinued
-        )
-    }
-
     pub fn try_from(value: Spanned<&str>) -> Result<Spanned<Self>> {
         let value = value.trim();
 
         let valid_values = [
-            ("Accepted", Status::Accepted),
             ("Proposed", Status::Proposed),
-            ("Not accepted", Status::NotAccepted),
+            ("Accepted", Status::Accepted),
             ("Completed", Status::Completed),
             ("Discontinued", Status::Discontinued),
         ];
@@ -1381,8 +1223,8 @@ fn extract_metadata(sections: &[Section]) -> Result<Option<Metadata>> {
         .iter()
         .find(|row| row[0] == TRACKING_ISSUE_ROW)
     {
-        let has_tracking_issue = !r[1].is_empty();
-        if status.is_post_accepted() && !has_tracking_issue {
+        let has_tracking_issue = !r[1].trim().is_empty();
+        if *status != Status::Proposed && !has_tracking_issue {
             spanned::bail!(
                 r[1],
                 "accepted/completed/discontinued goals cannot have an empty tracking issue"
@@ -1398,20 +1240,18 @@ fn extract_metadata(sections: &[Section]) -> Result<Option<Metadata>> {
             );
         }
 
-        // For the others, it's of course optional.
         if has_tracking_issue {
             Some(r[1].parse()?.content)
         } else {
             None
         }
-    } else {
-        if status.is_post_accepted() {
-            spanned::bail!(
-                title,
-                "accepted/completed/discontinued goals must have a `Tracking issue` row"
-            );
-        }
+    } else if *status == Status::Proposed {
         None
+    } else {
+        spanned::bail!(
+            title,
+            "accepted/completed/discontinued goals must have a `Tracking issue` row"
+        );
     };
 
     // We no longer require the Teams or Task owners rows to contain specific placeholders

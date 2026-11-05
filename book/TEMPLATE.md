@@ -11,8 +11,6 @@
 >
 > The **contact** is the person responsible for providing updates.
 >
-> The **status** should be **Proposed** for new goals or **Accepted** once approved.
->
 > If your goal needs a **contributor**, add a `## Help wanted` section (see below).
 >
 > If your goal needs **funding**, add a `## Funding` section (see below).
@@ -21,7 +19,6 @@
 | :--------------- | -------------------------------------------------------------------------------- |
 | Contact | *must be a single GitHub username like @ghost*                                   |
 | Status           | Proposed                                                                         |
-| Tracking issue   | *if this is a continuing goal, add the old tracking issue, else remove the row*     |
 | Zulip channel    | N/A (an existing stream can be re-used or new streams can be created on request) |
 
 ## Summary

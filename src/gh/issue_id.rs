@@ -51,14 +51,6 @@ impl IssueId {
         Self { repository, number }
     }
 
-    pub fn url(&self) -> String {
-        let IssueId {
-            repository: Repository { org, repo },
-            number,
-        } = self;
-        format!("https://github.com/{org}/{repo}/issues/{number}")
-    }
-
     pub fn from_url(url: &str) -> Option<Self> {
         let Some(c) = GITHUB_ISSUE_URL.captures(url) else {
             return None;

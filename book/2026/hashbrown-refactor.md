@@ -3,7 +3,7 @@
 | Metadata        |                                               |
 | :--             | :--                                           |
 | Contact         | @clarfonthey                                  |
-| Status          | Proposed                                      |
+| Status          | Accepted                                      |
 | What and why    | Refactor `hashbrown` and move it into `alloc` |
 | [libs] champion | @clarfonthey                                  |
 | Tracking issue  | [rust-lang/goals#853]                         |

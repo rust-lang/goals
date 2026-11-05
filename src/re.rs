@@ -7,10 +7,6 @@ pub static TEAM_ASKS: LazyLock<Regex> =
 pub static CHAMPIONS: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\(\(\(CHAMPIONS\)\)\)").unwrap());
 
-// List of not accepted goals
-pub static GOALS_NOT_ACCEPTED_LIST: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\(\(\(GOALS NOT ACCEPTED\)\)\)").unwrap());
-
 // List of large goals (goals with at least one Large team ask)
 pub static LARGE_GOALS_LIST: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\(\(\(LARGE GOALS\)\)\)").unwrap());
@@ -88,27 +84,6 @@ pub static TRACKING_ISSUE: LazyLock<Regex> =
 
 pub static GITHUB_ISSUE_URL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"https://github.com/([^#/]*)/([^#/]*)/issues/([0-9]+)").unwrap());
-
-pub static CHECKBOX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*[-*] \[[ x]\] ").unwrap());
-
-pub static CHECKED_CHECKBOX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\s*[-*] \[x\] ").unwrap());
-
-pub static TRACKED_ISSUES_QUERY: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^\| *Tracked +issues *\| *\[(?P<repo>[^ ]*) (?P<query>[^]]*)\]\(.*\) *\| *$")
-        .unwrap()
-});
-
-pub static SEE_ALSO_QUERY: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\| *See also *\|(?P<issues>[^|]+)\| *$").unwrap());
-
-pub static SEE_ALSO_ISSUE1: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"(?P<org>[^#/]*)/(?P<repo>[^#/]*)#(?P<issue>[0-9]+)").unwrap());
-
-pub static SEE_ALSO_ISSUE2: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"https://github.com/(?P<org>[^#/]*)/(?P<repo>[^#/]*)/issues/(?P<issue>[0-9]+)")
-        .unwrap()
-});
 
 /// True if the entire string `s` matches `re`
 pub fn is_just(re: &Regex, s: &str) -> bool {
