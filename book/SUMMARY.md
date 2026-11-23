@@ -2,14 +2,31 @@
 
 [Introduction](README.md)
 
-# Project goals
+# Browse
 
-- [Overview](2026/README.md)
-- [Highlights](2026/highlights.md)
-- [Looking to contribute?](2026/contributors.md)
-- [Looking to fund?](2026/funding.md)
+<!-- TODO: get rid of 2026/ -->
+
 - [Roadmaps](2026/roadmaps.md)
 - [Goals](2026/goals.md)
+- [Contribute to a goal](2026/contributors.md)
+- [Fund a goal](2026/funding.md)
+
+# Guide
+
+<!-- TODO: make these actual pages and sections in them -->
+
+- [What goals are and are not]()
+  - [How are goals different from RFC/MCP/ACP/...]()
+  - [What goals can and cannot do/promise]()
+- [Who is involved in goals]()
+- [How to develop a goal proposal]()
+- [How to ask for team support (team asks)]()
+- [How to ask for financial support (funding)]()
+- [How to ask for implementation support (help wanted)]()
+- [How to review and manage a goal proposal]()
+- [How to report progress]()
+- [How to end a goal (complete or discontinue)]()
+- [How to pause a goal]()
 
 # Archive
 
