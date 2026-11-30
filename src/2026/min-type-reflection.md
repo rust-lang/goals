@@ -13,8 +13,9 @@
 | Highlight            | Const and reflection               |
 | Zulip channel        | [#goals/reflection](https://rust-lang.zulipchat.com/#narrow/channel/572285-goals.2Freflection) |
 | [compiler] champion  | @oli-obk                           |
-| [lang] champion      | @nikomatsakis                          |
+| [lang] champion      | @nikomatsakis                      |
 | [libs] champion      | @joshtriplett                      |
+| [types] champion     | @oli-obk                           |
 
 
 ## Summary
@@ -91,7 +92,7 @@ Once we have reflection providing a stable interface to the compiler, we can ext
 | [compiler] | Medium        | Standard reviews                                         |
 | [lang]     | Large         | Design meeting, Stabilization                            |
 | [libs]     | Medium        | ACP discussion & approval                                |
-| [types]    | Small         | General discussion on any additional type-system changes |
+| [types]    | Medium        | Check design, Discussions                                |
 
 ## Funding
 
