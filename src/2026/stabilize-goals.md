@@ -35,15 +35,20 @@ There are two parts of the goals lifecycle we've talked about that we want to ha
 
 For both of these, there are, many details to hash out and feedback we need to gather from the Project members, people who used goals etc.
 
+Since 2026 was the year we added funded goals, we want to see how that went and improve it so there's more funding flowing to people and the sponsors are satisfied with what they're getting for their money.
+
+We will talk to both as well as the Funding team and figure out what is missing or could be done better.
+
 ### Work items over the next year
 
-| Task                                 | Owner(s) | Notes |
-|--------------------------------------|----------|-------|
-| Define the process for closing goals |          |       |
-| Figure out plans for goal cycles     |          |       |
-| Improve the Goals documentation      |          |       |
-| Write RFC                            |          |       |
-| TODO                                 | TODO     |       |
+| Task                                              | Owner(s) | Notes |
+|---------------------------------------------------|----------|-------|
+| Define the process for closing goals              |          |       |
+| Figure out plans for goal cycles                  |          |       |
+| Gather feedback on funded goals                   |          |       |
+| Improve the Goals documentation                   |          |       |
+| Set up system for regular updates on funded goals |          |       |
+| Write RFC                                         |          |       |
 
 TODO: what about the idea of only merging goals when they're ready to be worked on? We kind of do that now I think, but we merge codes that need help / need funding.
 
