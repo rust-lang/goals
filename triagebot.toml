@@ -1,5 +1,5 @@
 [rendered-link]
-trigger-files = ["src/"]
+trigger-files = ["book/"]
 
 [assign]
 

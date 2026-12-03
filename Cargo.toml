@@ -1,11 +1,39 @@
-[workspace]
-members = [
-    "crates/mdbook-goals",
-    "crates/rust-project-goals",
-    "crates/rust-project-goals-cli",
-    "crates/rust-project-goals-json",
-]
-resolver = "2"
+[package]
+name = "goals"
+authors = ["The Rust Project Goals contributors"]
+edition = "2024"
 
 [profile.dev]
 opt-level = 1
+
+[dev-dependencies]
+tempfile = "3.8.1"
+
+[dependencies]
+anyhow = "1.0.94"
+regex = "1.11.1"
+reqwest = { version = "0.12.9", features = ["blocking", "json"] }
+serde = "1.0.216"
+serde_json = "1.0.133"
+walkdir = "2.5.0"
+rust_team_data = { git = "https://github.com/rust-lang/team" }
+toml = "0.8.19"
+spanned = "0.6.1"
+
+progress_bar = { version = "1.0.6", optional = true }
+clap = { version = "4.5.23", features = ["derive"], optional = true }
+semver = { version = "1.0.23", optional = true }
+mdbook-preprocessor = { version = "0.5.2", optional = true }
+
+[features]
+default = ["cli", "book"]
+cli = ["dep:clap", "dep:progress_bar"]
+book = ["dep:semver", "dep:mdbook-preprocessor"]
+
+[[bin]]
+name = "goals"
+required-features = ["cli"]
+
+[[bin]]
+name = "mdbook-goals"
+required-features = ["book"]

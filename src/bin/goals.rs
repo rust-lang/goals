@@ -1,0 +1,82 @@
+use clap::Parser;
+
+use goals::{
+    gh::issue_id::Repository,
+    goal, issues,
+    spanned::{Result, Spanned},
+    team_repo,
+};
+use std::path::{Path, PathBuf};
+
+#[derive(clap::Parser, Debug)]
+#[structopt(about = "Project goal preprocessor")]
+struct Opt {
+    #[command(subcommand)]
+    cmd: Command,
+
+    /// Repository to use if applicable
+    #[arg(long, default_value = "rust-lang/goals")]
+    repository: Repository,
+}
+
+#[derive(clap::Subcommand, Debug)]
+enum Command {
+    /// Use `gh` CLI tool to create issues on the rust-lang/goals repository
+    Issues {
+        /// Number of milliseconds to pause between github commands
+        /// to avoid rate limiting
+        #[arg(long, default_value = "500")]
+        sleep: u64,
+
+        /// Without this option, no action is taken.
+        #[arg(long)]
+        commit: bool,
+    },
+
+    /// Generate the goal-owners team.
+    TeamRepo {
+        /// Paths to the teams repository checkout
+        #[arg(required = true, long = "team-repo")]
+        team_repo_path: PathBuf,
+    },
+
+    /// Checks that the goal documents are well-formed, intended for use within CI
+    Check {},
+}
+
+fn main() -> Result<()> {
+    let opt: Opt = Opt::parse();
+
+    match &opt.cmd {
+        Command::Check {} => {
+            check()?;
+        }
+
+        Command::Issues { commit, sleep } => {
+            issues::generate(&opt.repository, Path::new("book/2026"), *commit, *sleep).map_err(
+                |e| {
+                    e.wrap_str(Spanned::here(
+                        "failed to adjust issues; rerun command to resume",
+                    ))
+                },
+            )?;
+        }
+
+        Command::TeamRepo { team_repo_path } => {
+            team_repo::generate_team_repo(Path::new("book/2026"), team_repo_path)?;
+        }
+    }
+
+    Ok(())
+}
+
+fn check() -> Result<()> {
+    let path = Path::new("book/2026");
+    let goals = goal::goals_in_dir(path)?;
+    let roadmaps = goal::roadmaps_in_dir(path)?;
+    goal::validate_username_consistency(&goals)?;
+    goal::validate_unique_tracking_issues(&goals)?;
+    goal::validate_roadmap_references(&goals, &roadmaps)?;
+
+    Ok(())
+}
