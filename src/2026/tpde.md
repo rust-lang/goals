@@ -66,13 +66,16 @@ The duration of the project is 6 months.
 - Month 1-2 (Usable implementation in nightly)
   - This stage could already provide benefits for nightly users, at the cost of frequent failures to compile code, or to achieve speedups.
   - Some of the work is already done, needs review.
-- Month 3-6 (Usability and Performance improvements)
-  - Performance optimizations
+- Month 3 (Usability and Performance improvements)
+  - Verify MacOS usability, support TPDE developers where needed to address issues.
+- Month 4-6 (Usability and Performance improvements)
+  - Performance optimizations for TPDE
+  - Performance optimizations for the parallel frontend and rust compiler in general
   - Fixing some of the biggest issues encountered by nightly users
 
 | Purpose | Cost | Funded | Sponsor(s) |
 |---------|------|--------|------------|
-| Contributor - Nightly implementation | $6k + $1.2k overhead  | No | |
+| Contributor - Nightly implementation | $10k | No | |
 | Reviewer - Nightly implementation | covered | Full | |
 
 
