@@ -4,7 +4,7 @@
 |:---------------------|:-----------------------------------|
 | Contact              | @yara-blue                         |
 | Funding contact      | [Hexcat](https://hexcat.nl)        |
-| Status               | Proposed                           |
+| Status               | Accepted                           |
 | What and why         | Code-analysis in Wasm through reflection |
 | Timespan             | 2026-2027                          |
 | Roadmap              | First-class code analysis         |
@@ -13,7 +13,7 @@
 | [compiler] champion  | @oli-obk                           |
 | [lang] champion      | @nikomatsakis                      |
 | [libs] champion      | @joshtriplett                      |
-
+| Tracking issue       | [rust-lang/goals#894]              |
 
 ## Summary
 
