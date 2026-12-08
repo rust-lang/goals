@@ -1,9 +1,8 @@
-# Easily write code analysis
+# First-class code analysis
 
 | Metadata | |
 |:--|--|
-| Short title |  Easily write code analysis |
-| What and why | There are invariants which cannot be expressed in the type system, support user written code-analysis in the compiler to cover some of that |
+| What and why | Build and distribute custom model checkers, lints, and diagnostics more easily |
 | Contact | @yara-blue |
 
 ## Summary
@@ -44,14 +43,14 @@ With such powerful code-analysis in crates there will be features that can be ex
 
 | Goal | Timespan | What and why |
 | --- | --- | --- |
-| (((ROADMAP ROWS: Future of code analysis))) |
+| (((ROADMAP ROWS: First-class code analysis))) |
 | Cargo & Crates.io integration | Future | Easily distribute code analysis tools |
 
-`Reflect from Wasm` can be worked on in parallel to `Extended reflection` and `Min type reflection`, as it only enables the use of the APIs developed in those goals, without relying on which APIs exist there.
+[Reflect from Wasm](./reflect-from-wasm.md) can be worked on in parallel to [Extend reflection for custom code analysis](./extend-reflection-for-code-analysis.md) and [Min type reflection](./min-type-reflection.md), as it only enables the use of the APIs developed in those goals, without relying on which APIs exist there.
 
 ## Funding
 
-(((FUNDING TABLE: Future of code analysis)))
+(((FUNDING TABLE: First-class code analysis)))
 
 ## Frequently asked questions
 
