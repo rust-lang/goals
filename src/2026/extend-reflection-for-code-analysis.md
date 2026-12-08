@@ -7,7 +7,7 @@
 | Status               | Proposed                              |
 | What and why         | Extend the reflection API for code analysis |
 | Timespan             | 2026-2027                             |
-| Roadmap              | Easily write code analysis            |
+| Roadmap              | First-class code analysis            |
 | Highlight            | Const and reflection                  |
 | Zulip channel        | [#goals/reflection](https://rust-lang.zulipchat.com/#narrow/channel/572285-goals.2Freflection) |
 | [compiler] champion  | @oli-obk                              |
@@ -66,7 +66,7 @@ In the future, we want to expose the entire API to executable wasm blobs as part
 
 ### The "shiny future" we are working towards
 
-We're shooting for a future where it is easy to apply your own and third-party code analysis, such as model checkers, lints, and diagnostics, to any Rust project. See the [TODO: Code analysis roadmap](https://goals.rust-lang.org/2026/roadmap-code-analysis.html) for details.
+We're shooting for a future where it is easy to apply your own and third-party code analysis, such as model checkers, lints, and diagnostics, to any Rust project. See the [First-class code analysis roadmap](https://goals.rust-lang.org/2026/roadmap-first-class-code-analysis.html) for details.
 
 This is currently an open ended exploration as we could expose the entire compiler. The first milestone we work towards is a (limited) model-checker which can proof a piece of code cannot cause a panic. After that we will work towards supporting existing tools and finally we will expose APIs when requested. 
 
@@ -133,4 +133,4 @@ We'll take this into account while designing and experimenting with the interfac
 
 Const-eval allows for easier experimentation at this stage without much cost to maintenance (considering `rustc_comptime` already exists, it is trivial to extend it with `rustc_linttime`).
 
-We also want to compare running code analysis in const-eval with compiling to Wasm first, but that is part of the [reflect-from-wasm](https://goals.rust-lang.org/2026/reflect-from-wasm.html) goal.
+We also want to compare running code analysis in const-eval with compiling to Wasm first, but that is part of the [Reflect from Wasm](./reflect-from-wasm.html) goal.
