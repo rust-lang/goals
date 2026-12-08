@@ -1,4 +1,4 @@
-# Reflect-from-Wasm
+# Reflect from Wasm
 
 | Metadata             |                                    |
 |:---------------------|:-----------------------------------|
@@ -7,12 +7,12 @@
 | Status               | Proposed                           |
 | What and why         | Code-analysis in Wasm through reflection |
 | Timespan             | 2026-2027                          |
-| Roadmap              | Easily write code analysis         |
+| Roadmap              | First-class code analysis         |
 | Highlight            | Const and reflection               |
-| Zulip channel        | https://rust-lang.zulipchat.com/#narrow/channel/572285-goals.2Freflection |
+| Zulip channel        | [#goals/reflection](https://rust-lang.zulipchat.com/#narrow/channel/572285-goals.2Freflection) |
 | [compiler] champion  | @oli-obk                           |
 | [lang] champion      | @nikomatsakis                      |
-| [libs] champion      | ?????????                          |
+| [libs] champion      | @joshtriplett                      |
 
 
 ## Summary
@@ -90,7 +90,7 @@ We can then build an even shinier future where:
 
 | Purpose | Cost | Funded | Sponsor(s) |
 |---------|------|--------|------------|
-| Contributor | Ask | No | - |
+| Contributor | Ask | No |  |
 
 ## FAQ
 
