@@ -81,7 +81,7 @@ We can then build an even shinier future where:
 
 | Team       | Support level | Notes                                                    |
 |------------|---------------|--------------------------------------------------------- |
-| [compiler] | Large         | Standard reviews                                         |
+| [compiler] | Large         | Reviews of large new systems (code-analysis interface and Wasm runtime) |
 | [lang]     | Medium        | Design meeting, experiment                               |
 | [libs]     | Medium        | Reviews, design opinions                                 |
 
