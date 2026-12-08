@@ -8,6 +8,7 @@
 | What and why         | Compile-time type reflection to make `serialize(&my_struct)` work without derives |
 | Timespan             | 2026-2027                          |
 | Roadmap              | Constify all the things            |
+| Roadmap              | First-class code analysis          |
 | Tracking issue       | [rust-lang/goals#406]              |
 | Other Tracking issue | [rust-lang/rust#142577]            |
 | Highlight            | Const and reflection               |

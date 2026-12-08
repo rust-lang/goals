@@ -4,7 +4,7 @@
 |:---------------------|:--------------------------------------|
 | Contact              | @yara-blue                            |
 | Funding contact      | [Hexcat](https://hexcat.nl)           |
-| Status               | Proposed                              |
+| Status               | Accepted                              |
 | What and why         | Extend the reflection API for code analysis |
 | Timespan             | 2026-2027                             |
 | Roadmap              | First-class code analysis            |
@@ -13,6 +13,7 @@
 | [compiler] champion  | @oli-obk                              |
 | [lang] champion      | @nikomatsakis                         |
 | [types] champion     | @oli-obk                              |
+| Tracking issue       | [rust-lang/goals#893]                 |
 
 ## Summary
 
