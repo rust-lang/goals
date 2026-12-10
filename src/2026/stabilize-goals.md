@@ -8,7 +8,9 @@
 
 ## Summary
 
-Project Goals have experienced broader use as well as a lot of changes in the last year. It's time to take stock of where we are and how we can improve with the eye towards reducing disruptions and being useful and reliable. We want to do this as a Project goal to have stake in the process end-to-end.
+Project Goals are a project-wide system used to improve the legibility of the project. Its purpose is to track and communicate work happening in the project, both to its members and to the wider community. We are adapting it to the changing needs of the project - e.g. more directly using it for funding purposes - and are learning from our experience. We want to make sure the program is as effective as possible.
+
+For this, we're looking into ways to make it more useful and reliable while avoiding unnecessary disruptions. We intend to improve our communication via better documentation and by proactively reaching out to affected people.
 
 ## Motivation
 
@@ -16,7 +18,7 @@ Project Goals have experienced broader use as well as a lot of changes in the la
 
 The Project Goals program has changed a lot from the end of 2025 and throughout 2026. We switched from a six-moth to annual periods, we defined a process to add goals throughout the year and we added the Funding scaffolding which provided a way for people to ask for — and receive — money to work on a particular goal.
 
-However, these changes came really quickly, which made some people a bit wary of relying on the program for other things (such as running Lang experiments) and a lot of people are not aware of them altogether.
+These changes happened quite quickly while not being too visible. This resulted in a lot of people not being aware of them or the program in general while also making them a bit wary of relying on the program for other things (such as running Lang experiments).
 
 Given that we want to keep evolving the program (hopefully for the better!), we need to make the current processes more accessible, communicate any changes better and be mindful adding more churn.
 
@@ -26,7 +28,7 @@ In addition, it is important that the Goals team has a direct experience with th
 
 The goals should serve people in the Project (who are either proposing their own, supporting someone else's or requesting funding) as well as outside (people who want to drive changes in Rust or fund a particular effort).
 
-To that effect, they should be easy to find, easy to create and update, convenient to provide progress updates for, with all their processes and the full lifecycle easy to discover and follow.
+To that effect, they should be easy to find, convenient to provide progress updates for, easy to create and update, with all their processes and the full lifecycle easy to discover and follow.
 
 There are two parts of the goals lifecycle we've talked about that we want to have a proper discussion about and finalise:
 
@@ -35,9 +37,9 @@ There are two parts of the goals lifecycle we've talked about that we want to ha
 
 For both of these, there are, many details to hash out and feedback we need to gather from the Project members, people who used goals etc.
 
-Since we also added funded goals, we want to see how that went and make it easier discover goals sponsors would like to support, connect them to owners and make sure they're informed about the progress and effects the funds have.
+Since we also added funded goals, we want to see how that is going and make it easier discover goals sponsors would like to support, connect them to owners and make sure they're informed about the progress and effects the funds have.
 
-We will talk to goal owners (both funded and not), reach out to sponsors as well as well as the Funding team and figure out what is missing or could be done better.
+We will talk to goal owners (both funded and not), the affected teams, reach out to sponsors as well as well as the Funding team and figure out what is missing or could be done better.
 
 ### Work items over the next year
 
