@@ -17,7 +17,7 @@ Even with great design crates cannot express all their invariants in the type sy
 
 A newer development is users instructing an LLM to uphold a list of lints/rules, though this is non-deterministic and generally not as efficient as dedicated tooling.
 
-There are niche features highly valuable to a small group of users that we cannot add to Rust as the rise in complexity is not worth it (see: [minus 100 points](https://learn.microsoft.com/en-us/archive/blogs/ericgu/minus-100-points)). There are also complex features we want in the compiler but take long to stabilize. With sufficient access to the compiler some of these could be implemented outside the language and be available to everyone immediately, though opt-in. Examples would be an equivalent to  c++'s _noexcept_ or the concept of _pure functions_.
+There are niche features highly valuable to a small group of users that we cannot add to Rust as the rise in complexity is not worth it (see: [minus 100 points](https://learn.microsoft.com/en-us/archive/blogs/ericgu/minus-100-points)). There are also complex features we want in the compiler but take long to stabilize. With sufficient access to the compiler some of these could be implemented outside the language and be available to everyone immediately, though opt-in. For example you could add the concept of _pure functions_ to Rust this way.
 
 ### What we are shooting for
 
