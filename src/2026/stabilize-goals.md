@@ -9,21 +9,21 @@
 
 ## Summary
 
-Project Goals are a project-wide system used to improve the legibility of the project. Its purpose is to track and communicate work happening in the project, both to its members and to the wider community. We are adapting it to the changing needs of the project - e.g. more directly using it for funding purposes - and are learning from our experience. We want to make sure the program is as effective as possible.
+The Project Goals program aims to improve the legibility of the Rust Project. It provides a shared framework for proposing initiatives, requesting support from Project teams, tracking work, and communicating progress to the Project and the wider community. It also helps direct potential contributors and funding to the work that needs those resources.
 
-For this, we're looking into ways to make it more useful and reliable while avoiding unnecessary disruptions. We intend to improve our communication via better documentation and by proactively reaching out to affected people.
+Our goal is to establish a stable, well-defined baseline for the program. Specifically, we'll clarify the goal lifecycle, improve tooling and documentation, and make it easier for people to engage with goals. We'll work closely with contributors and Project teams (including the Funding team) to make sure that the program meets their needs and that future changes are communicated well and aren't unnecessarily disruptive.
 
 ## Motivation
 
 ### The status quo
 
-The Project Goals program has changed a lot from the end of 2025 and throughout 2026. We switched from a six-moth to annual periods, we defined a process to add goals throughout the year and we added the Funding scaffolding which provided a way for people to ask for — and receive — money to work on a particular goal.
+The Project Goals program has changed a lot from the end of 2025 and throughout 2026. We switched from six-month to annual periods, we defined a process to add goals throughout the year and we added the Funding scaffolding which provided a way for people to ask for — and receive — money to work on a particular goal.
 
 These changes happened quite quickly while not being too visible. This resulted in a lot of people not being aware of them or the program in general while also making them a bit wary of relying on the program for other things (such as running Lang experiments).
 
 Given that we want to keep evolving the program (hopefully for the better!), we need to make the current processes more accessible, communicate any changes better and be mindful of their impact.
 
-In addition, some of the changes are difficult to do with the way the current tooling is set up and some of the procedures are not exactly clear or underdocumented (e.g. what do we do with goals that seem to be stalled, what do we do with completed or cancelled goals, can we accept a goal that needs, but doesn't currently have funding?).
+In addition, some of the changes are difficult to do with the way the current tooling is set up and some of the procedures are not exactly clear or underdocumented. For example, what do we do with goals that seem to be stalled? What do we do with completed or cancelled goals? Can we accept a goal that needs funding but doesn't currently have it?
 
 It's important that the Goals team has a direct experience with the entire goal lifecycle process itself, so this goal is an attempt at "eating our own dog food".
 
