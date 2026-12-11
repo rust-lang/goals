@@ -4,7 +4,8 @@
 |:--------------|---------------|
 | Contact       | @nxsaken      |
 | Status        | Proposed      |
-| Zulip channel | [#goals/meta] |
+| Zulip channel | [#goals/meta](https://rust-lang.zulipchat.com/#narrow/channel/478266-goals.2Fmeta) |
+| [goals] champion | @tomassedovic |
 
 ## Summary
 
