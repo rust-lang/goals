@@ -17,15 +17,23 @@ Our goal is to establish a stable, well-defined baseline for the program. Specif
 
 ### The status quo
 
-The Project Goals program has changed a lot from the end of 2025 and throughout 2026. We switched from six-month to annual periods, we defined a process to add goals throughout the year and we added the Funding scaffolding which provided a way for people to ask for — and receive — money to work on a particular goal.
+Project Goals were [introduced in 2024][rfc-2024h1] as an experiment and have since gone through three six-month cycles: [2024H2][rfc-2024h2], [2025H1][rfc-2025h1], and [2025H2][rfc-2025h2]. In [2026][rfc-2026], the program moved to an annual cadence, with more explicit handling of funding and recruiting contributors, and it has been gaining traction across the Project and beyond. We're seeing more people rely on Goals, which suggests that they've outgrown their experimental phase. However, the way we run the program doesn't quite reflect that yet.
 
-These changes happened quite quickly while not being too visible. This resulted in a lot of people not being aware of them or the program in general while also making them a bit wary of relying on the program for other things (such as running Lang experiments).
+[rfc-2024h1]: https://rust-lang.github.io/rfcs/3614-project-goals.html
+[rfc-2024h2]: https://rust-lang.github.io/rfcs/3672-Project-Goals-2024h2.html
+[rfc-2025h1]: https://rust-lang.github.io/rfcs/3764-Project-Goals-2025h1.html
+[rfc-2025h2]: https://rust-lang.github.io/rfcs/3849-Project-Goals-2025h2.html
+[rfc-2026]: https://rust-lang.github.io/rfcs/3935-Project-Goals-2026.html
 
-Given that we want to keep evolving the program (hopefully for the better!), we need to make the current processes more accessible, communicate any changes better and be mindful of their impact.
+The program has mostly grown organically, with new elements being introduced in reaction to emerging needs. This worked for experimentation but has also led to considerable debt over time: inconsistent terminology, process gaps, outdated documentation, brittle tooling, and more. This is becoming more and more noticeable (and frustrating) as the program scales.
 
-In addition, some of the changes are difficult to do with the way the current tooling is set up and some of the procedures are not exactly clear or underdocumented. For example, what do we do with goals that seem to be stalled? What do we do with completed or cancelled goals? Can we accept a goal that needs funding but doesn't currently have it?
+Changes often happened quickly and weren't communicated effectively, which made it difficult for people to keep up with the program's evolution (or, sometimes, even be aware of its existence) and for teams to build their processes around it (e.g., using Goals for Lang experiments).
 
-It's important that the Goals team has a direct experience with the entire goal lifecycle process itself, so this goal is an attempt at "eating our own dog food".
+There are also some [questions and issues][goals-issues] about how the program should work that we need to address. What do we do with goals that seem to be stalled? How do we handle completed or discontinued goals? Should we accept goals that need funding or contributors but don't currently have these resources? Answering questions like this requires us to consider how the program works as a whole.
+
+[goals-issues]: https://github.com/rust-lang/goals/issues?q=is%3Aissue+state%3Aopen+label%3AC-goals-meta
+
+We want to make the program more reliable but also keep our ability to evolve it. Finally, we think it's important that the Goals team experiences the program from the perspective of its users, so this goal doubles as an exercise in "eating our own dog food".
 
 ### What we propose to do about it
 
