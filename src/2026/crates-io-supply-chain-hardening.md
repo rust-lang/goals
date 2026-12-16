@@ -62,7 +62,7 @@ We expect three phases of work.
 | Task | Owner(s) | Notes |
 | :-- | :-- | :-- |
 | Manual quarantine support for crates.io and Cargo | @jlizen | |
-| Offline testing for supply chain attack detection systems | @walterpearce | supported by @LawnGnome  |
+| Offline testing for supply chain attack detection systems | @walterhpearce | supported by @LawnGnome  |
 | Publish-time enforcement and related governance | @jlizen | |
 
 #### Manual quarantine support crates.io and Cargo
@@ -87,14 +87,14 @@ Expected to run roughly December 2026 - February 2027, though testing and data a
 
 | Task | Owner(s) | Notes |
 | :-- | :-- | :-- |
-| Write a design on "shadow mode" testing system | @walterpearce and @LawnGnome | Shadow mode = dry run the crates.io event feed through detection algorithms. Design will include signs of success and ways of sending synthetic attack traffic |
-| Implement testing systems | @walterpearce and @LawnGnome | stub out a detection system |
-| Wire up existing detection systems against testing system | @walterpearce and @LawnGnome |  |
-| Select and build 1-3 additional experimental detection systems | @walterpearce and @LawnGnome |  |
-| Research and implement further detection systems | @walterpearce and @LawnGnome | |
-| Operate systems for at least one month and gather data | @walterpearce and @LawnGnome | |
-| Write up technical analysis of data that includes recommendations which systems to enable | @walterpearce and @LawnGnome | |
-| Semi-technical blog post discussing high level findings | @walterpearce and @LawnGnome | |
+| Write a design on "shadow mode" testing system | @walterhpearce and @LawnGnome | Shadow mode = dry run the crates.io event feed through detection algorithms. Design will include signs of success and ways of sending synthetic attack traffic |
+| Implement testing systems | @walterhpearce and @LawnGnome | stub out a detection system |
+| Wire up existing detection systems against testing system | @walterhpearce and @LawnGnome |  |
+| Select and build 1-3 additional experimental detection systems | @walterhpearce and @LawnGnome |  |
+| Research and implement further detection systems | @walterhpearce and @LawnGnome | |
+| Operate systems for at least one month and gather data | @walterhpearce and @LawnGnome | |
+| Write up technical analysis of data that includes recommendations which systems to enable | @walterhpearce and @LawnGnome | |
+| Semi-technical blog post discussing high level findings | @walterhpearce and @LawnGnome | |
 
 #### Publish-time enforcement and related governance
 
