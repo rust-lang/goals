@@ -57,20 +57,17 @@ We will move our highest-confidence detection systems from being passive to acti
 
 ### Work items over the next year
 
-We expect three phases of work, spanning 4-6 months.
-
-I (@jlizen) am open to collaborating with others on subtasks - the second phase, offline testing, in particular would benefit from more
-hands coming up with detection algorithms. For now, I am listing myself for all tasks as I will anchor them in absence of other participants.
+We expect three phases of work.
 
 | Task | Owner(s) | Notes |
 | :-- | :-- | :-- |
 | Manual quarantine support for crates.io and Cargo | @jlizen | |
-| Offline testing for supply chain attack detection systems | @jlizen | building on systems created by @LawnGnome and @walterhpearce |
+| Offline testing for supply chain attack detection systems | @walterhpearce | supported by @LawnGnome  |
 | Publish-time enforcement and related governance | @jlizen | |
 
 #### Manual quarantine support crates.io and Cargo
 
-Expected to run roughly October 2026 - November 2026.
+Expected to run roughly October 2026 - January 2027.
 
 | Task | Owner(s) | Notes |
 | :-- | :-- | :-- |
@@ -90,18 +87,18 @@ Expected to run roughly December 2026 - February 2027, though testing and data a
 
 | Task | Owner(s) | Notes |
 | :-- | :-- | :-- |
-| Write a design on "shadow mode" testing system | @jlizen | Shadow mode = dry run the crates.io event feed through detection algorithms. Design will include signs of success and ways of sending synthetic attack traffic |
-| Implement testing systems | @jlizen | stub out a detection system |
-| Wire up existing detection systems against testing system | @jlizen | Supported by @walterhpearce and @LawnGnome, they might do some implementation too |
-| Select and build 1-3 additional experimental detection systems | | Supported by @walterhpearce and @LawnGnome, they might do some implementation too |
-| Research and implement further detection systems | | |
-| Operate systems for at least one month and gather data | @jlizen | |
-| Write up technical analysis of data that includes recommendations which systems to enable | @jlizen | |
-| Semi-technical blog post discussing high level findings | @jlizen | |
+| Write a design on "shadow mode" testing system | @walterhpearce and @LawnGnome | Shadow mode = dry run the crates.io event feed through detection algorithms. Design will include signs of success and ways of sending synthetic attack traffic |
+| Implement testing systems | @walterhpearce and @LawnGnome | stub out a detection system |
+| Wire up existing detection systems against testing system | @walterhpearce and @LawnGnome |  |
+| Select and build 1-3 additional experimental detection systems | @walterhpearce and @LawnGnome |  |
+| Research and implement further detection systems | @walterhpearce and @LawnGnome | |
+| Operate systems for at least one month and gather data | @walterhpearce and @LawnGnome | |
+| Write up technical analysis of data that includes recommendations which systems to enable | @walterhpearce and @LawnGnome | |
+| Semi-technical blog post discussing high level findings | @walterhpearce and @LawnGnome | |
 
 #### Publish-time enforcement and related governance
 
-Expected to run roughly January - March 2027. Design/discussions will start in parallel to offline testing (preceding subgoal).
+Expected to run roughly February 2027 - April 2027. Design/discussions will start in parallel to offline testing (preceding subgoal).
 
 | Task | Owner(s) | Notes |
 | :-- | :-- | :-- |
@@ -125,20 +122,6 @@ Expected to run roughly January - March 2027. Design/discussions will start in p
 | [social-media] | Small | Advice + edits for blog posts |
 
 Beyond Rust Project teams, we will also want to consult with the Rust Foundation, particularly its security team. We also will want to consult with outside build tools (Bazel, Buck2, Yocto). Our designs should maintain security boundaries without external build tool changes, but they could make UX improvements if they were aware of our new index states.
-
-## Help wanted
-
-| Task | Experience level | Time investment |
-| :-- | :-- | :-- |
-| Add new detection systems | Flexible | 2 weeks - 2 months |
-
-During phase two, offline testing for supply chain attack detection systems, we will be wiring up a stub and then a small assortment of further detections. There is an opportunity to dry run many more approaches for detection while we are at it. For instance, social dependency graph analysis, scanning for certain patterns in source, and more.
-
-Glad to collaborate with others on this stage in particular (though probably other parts too). This would be a good opportunity for any of:
-- data scientist
-- applied scientist
-- distributed systems engineer
-- security engineer
 
 ## Frequently asked questions
 
