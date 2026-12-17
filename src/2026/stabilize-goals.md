@@ -55,7 +55,8 @@ We will talk to goal owners (both funded and not), the affected teams, reach out
 
 #### The shiny future we're working towards
 
-* People can quickly tell what they can expect from a given goal
+* People are aware of the goals program and relevant goals
+* Peoplecan quickly tell what they can expect from a given goal
   * Updates/progress or lack thereof
   * Approximate timeline (where that's possible to show)
 * People can easily understand how a goal could be pushed forward
