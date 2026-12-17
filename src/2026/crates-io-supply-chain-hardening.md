@@ -67,7 +67,7 @@ We expect three phases of work.
 
 #### Manual quarantine support crates.io and Cargo
 
-Expected to run roughly October 2026 - January 2026.
+Expected to run roughly October 2026 - January 2027.
 
 | Task | Owner(s) | Notes |
 | :-- | :-- | :-- |
