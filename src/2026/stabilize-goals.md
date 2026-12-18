@@ -3,7 +3,7 @@
 | Metadata      |               |
 |:--------------|---------------|
 | Contact       | @nxsaken      |
-| Status        | Proposed      |
+| Status        | Accepted      |
 | Tracking issue | [rust-lang/goals#900] |
 | Zulip channel | [#goals/meta](https://rust-lang.zulipchat.com/#narrow/channel/478266-goals.2Fmeta) |
 | [goals] champion | @tomassedovic |
