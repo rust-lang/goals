@@ -66,12 +66,16 @@ I’ll be responsible for running the experiments, investigating failures and re
 
 ## Funding
 
-I’m seeking funding to work full-time (35–40 hours a week) on this goal throughout 2027.
-I'd also welcome partial funding or access to additional build machines, particularly for full toolchain builds.
+I'm seeking $75,000 in funding to work full-time (35–40 hours a week) on this goal throughout 2027. I've split the request into two six-month terms so that sponsors can fund either term independently.
 
 | Purpose | Cost | Funded | Sponsor(s) |
 | --- | --- | --- | --- |
-| @paradoxicalguy as goal owner (12 months, full-time) | TBD | No | |
+| @paradoxicalguy as goal owner (January–June, full-time) | $37,500 | No | |
+| @paradoxicalguy as goal owner (July–December, full-time) | $37,500 | No | |
+
+I intend to continue working on reproducibility in Rust regardless of funding. Sponsorship would allow me to give this goal my full attention and pursue investigations that require sustained engineering effort.
+
+I'd also welcome partial funding or access to additional build machines, particularly for full toolchain builds.
 
 ## Frequently asked questions
 
