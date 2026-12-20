@@ -6,7 +6,7 @@
 | Status | Proposed |
 | Timespan | 2027 |
 | What and why | Make reproducibility regressions easier to catch in rustc and give contributors a way to check the compiler Rust ships. |
-| Zulip channel | [#t-compiler > Checking reproducibility of rustc](https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler/topic/Checking.20reproducibility.20of.20rustc) |
+| Zulip channel | [#t-compiler > Checking reproducibility of rustc](https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler/topic/Checking.20reproducibility.20of.20rustc) , [#t-compiler > hermetic and reproducible builds for long term](https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler/topic/Hermetic.20and.20reproducible.20builds.20for.20the.20long.20term.3F/with/652967822)|
 
 ## Summary
 
