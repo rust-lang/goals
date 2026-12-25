@@ -2,7 +2,7 @@
 
 | Metadata       |                                                                                       |
 | :--            | :--                                                                                   |
-| Contact        | @jyn514                                                                               |
+| Contact        | @folkertdev                                                                               |
 | Status         | Accepted                                                                              |
 | Roadmap        | Binary size reduction                                                                 |
 | Roadmap        | Fast Builds |
@@ -12,7 +12,7 @@
 | [compiler] champion | @petrochenkov |
 | [wg-compiler-performance] champion | @Kobzol |
 | [infra] champion | @Kobzol |
-| Funding contact | @jyn514 |
+| Funding contact | [Tweede golf](https://tweedegolf.nl/) |
 
 ## Summary
 
